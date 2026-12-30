@@ -59,8 +59,6 @@
   --toque-tinta:#2C2C2C;                                          /* tinta apertada */
   --toque-leve:color-mix(in srgb,var(--y) 45%,transparent);       /* fundo suave ao apertar */
 
-  /* medida do disco do hero */
-  --d:min(40vw,58vh);
 
   /* barra inferior */
   --nav-opac:62%;        /* opacidade do cabeçalho (menor = mais transparente) */

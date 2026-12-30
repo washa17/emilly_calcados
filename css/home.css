@@ -1,37 +1,52 @@
 /* Emilly Calçados · home.css — tela inicial */
 
 /* ================= HERO ================= */
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;padding:92px 6vw calc(104px + env(safe-area-inset-bottom,0px));background:#0b0a08;color:#fff;overflow:hidden;--azul:#6AA6FF}
+.hero{position:relative;isolation:isolate;min-height:max(470px,calc(100svh - 180px));display:flex;flex-direction:column;padding:92px 6vw 24px;background:#0b0a08;color:#fff;overflow:hidden;--azul:#6AA6FF}
 html.anim .hero [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwards}
 @keyframes entra-falha{to{visibility:visible}}
 .hero__foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000c 0,#0006 26%,#0000 42%,#0000 62%,#000b 78%,#000e)}
 .hero__texto{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.hero h1{font-size:clamp(36px,12vw,54px);color:#fff;text-shadow:0 3px 18px #000c;text-wrap:nowrap}
+.hero h1{font-size:clamp(34px,min(12vw,6.3vh),128px);color:#fff;text-shadow:0 3px 18px #000c;text-wrap:nowrap}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
 .hero h1 .c{display:inline-block;will-change:transform}
 .hero h1 .marca{color:var(--y)}
-.hero__sub{max-width:22ch;margin:auto 0 18px;text-shadow:0 2px 8px #000}
+.hero__sub{max-width:22ch;margin:auto 0 18px;font-size:clamp(16px,4vw,30px);text-shadow:0 2px 8px #000}
 
 .hero__passos{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero__passos svg{position:absolute;fill:var(--y);opacity:var(--o);rotate:-27deg;filter:drop-shadow(0 2px 3px #000d)}
+.hero__passos svg{position:absolute;fill:#000;opacity:var(--o);rotate:22deg}
 html.anim .hero__passos svg{animation:passo .35s ease-in var(--d) backwards}
 @keyframes passo{from{opacity:0;scale:1.7}}
 
-.selo{position:absolute;z-index:3;right:4vw;top:82px;width:92px;aspect-ratio:1;border-radius:50%;background:var(--tinta);color:var(--y);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
+.selo{position:absolute;z-index:3;right:4vw;top:82px;width:clamp(92px,23vw,190px);aspect-ratio:1;border-radius:50%;background:var(--tinta);color:var(--y);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
 .selo__texto{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .selo__texto text{fill:var(--y);font:400 11.2px var(--fonte-titulo);letter-spacing:.14em;text-transform:uppercase}
 .selo__mono{width:34%;aspect-ratio:1;background:var(--y);-webkit-mask:url("../img/monograma.png") center/contain no-repeat;mask:url("../img/monograma.png") center/contain no-repeat}
 
-/* computador: foto à direita até chegar a imagem em paisagem */
-@media (min-width:861px){
-  .hero{padding:140px var(--pad-x) 64px}
-  .hero__foto{left:auto;width:52%}
-  .hero::before{background:linear-gradient(90deg,#0b0a08 48%,#0000 70%)}
-  .hero h1{font-size:clamp(56px,7vw,110px)}
-  .hero__sub{margin-top:32px;font-size:var(--t-lg)}
+/* tela deitada (computador): foto em paisagem. A proporção, e não a largura, decide,
+   para o "modo computador" do celular em pé continuar com a foto vertical. */
+@media (min-aspect-ratio:1/1){
+  .hero{min-height:max(520px,calc(100svh - 112px));padding:128px var(--pad-x) 40px}
+  .hero__foto{object-position:center 60%}
+  .hero::before{background:linear-gradient(90deg,#000d 0,#0008 28%,#0000 48%)}
+  .hero h1{font-size:clamp(40px,min(5.4vw,10vh),104px)}
+  .hero__sub{max-width:28ch;font-size:var(--t-lg)}
+  .selo{top:112px;width:128px}
+  .hero__passos svg:nth-child(1){left:91%!important;top:74%!important;rotate:0deg}
+  .hero__passos svg:nth-child(2){left:94%!important;top:66.5%!important;rotate:0deg}
+  .hero__passos svg:nth-child(3){left:91%!important;top:59%!important;rotate:0deg}
+  .hero__passos svg:nth-child(4){left:94%!important;top:51.5%!important;rotate:0deg}
+  .hero__passos svg:nth-child(5){left:91%!important;top:44%!important;rotate:0deg}
+}
+
+/* celular deitado: tudo cabe acima da barra de baixo */
+@media (min-aspect-ratio:1/1) and (max-height:500px){
+  .hero{min-height:100svh;padding:72px var(--pad-x) 88px}
+  .hero h1{font-size:min(5.4vw,10vh)}
+  .hero__sub{display:none}
+  .hero .btn{margin-top:auto}
+  .selo{top:72px;width:88px}
   .hero__passos{display:none}
-  .selo{top:120px;width:140px}
 }
 
 /* ================= RÉGUA DE NUMERAÇÃO ================= */
