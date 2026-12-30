@@ -1,0 +1,4 @@
+/* Esqueleto só em cima do número, enquanto o valor não chega. */
+[data-espera]{display:inline-block;min-width:2ch;color:transparent!important;background:rgb(128 128 128/.22);border-radius:8px;animation:valor-pulsa 1.1s ease-in-out infinite alternate}
+@keyframes valor-pulsa{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){[data-espera]{animation:none}}
