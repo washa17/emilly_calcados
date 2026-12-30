@@ -77,6 +77,7 @@ function montar() {
     <p class="hojed">${nome(hoje, { weekday: "long", day: "numeric", month: "long" })}</p>
     <div class="abas" id="abas">${ABAS.map(([k, t]) => `<button data-aba="${k}">${t} <b></b></button>`).join("")}</div>
     <div id="lista" aria-live="polite"></div>`;
+  tela.querySelector("#lista").innerHTML = document.querySelector("#sk-lista").innerHTML;
 }
 
 /* a busca nasce da lupa e cobre o título, igual à tela de cupons */
@@ -109,7 +110,7 @@ function cartao(p) {
 }
 
 function lista() {
-  if (!pronto) return `<div class="sk" role="status" aria-label="Abrindo os pedidos">${'<i class="esqueleto" style="height:88px;border-radius:20px"></i>'.repeat(3)}</div>`;
+  if (!pronto) return document.querySelector("#sk-lista").innerHTML;
   const l = todos(), q = limpa(tela.querySelector("#q").value.trim());
   if (q) return l.filter(p => limpa(`${p.cliente.nome} ${p.codigo}`).includes(q)).sort(ordem).map(item).join("") || '<p class="vazio">Nada encontrado. Tente só o primeiro nome.</p>';
   const grupo = l.filter(GRUPO[aba]).sort(ordem);

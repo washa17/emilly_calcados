@@ -1,0 +1,17 @@
+/* Esqueletos do painel: mesmas classes e medidas dos componentes reais. */
+[data-esq] i.esqueleto,.sk-pz i,.cartao i.esqueleto,.cupons-admin__lista i.esqueleto{display:block;border-radius:20px}
+[data-esq] .ft{width:100%;aspect-ratio:1;border-radius:28px}
+[data-esq] .ln{height:14px;width:90%;margin-top:8px;border-radius:6px}
+[data-esq] .ln--c{width:50%}
+[data-esq] i.bola44,[data-esq] i.bola48,[data-esq] i.bola52{flex:none;width:44px;height:44px;border-radius:50%}
+[data-esq] i.bola48{width:48px;height:48px}
+[data-esq] i.bola52{width:52px;height:52px}
+[data-esq] .vaga{flex:1}
+[data-esq] i.fim{margin-left:auto}
+[data-esq] .bloco{height:110px;border-radius:28px}
+i.esqueleto.sk-item{height:96px}
+i.esqueleto.sk-botao{height:48px;margin-top:6px;border-radius:999px}
+i.esqueleto.sk-cupom{height:104px}
+[data-esq] i.sk-filtro{height:72px;border-radius:24px}
+.sk-pz i{height:56px;margin-bottom:8px}
+#precisa:not([hidden])~#sk-pz,body:not(:has(#tela[data-esq] .vt i.esqueleto)) #sk-pz{display:none}
