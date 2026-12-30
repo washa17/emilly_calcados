@@ -63,3 +63,19 @@ textarea{padding:14px 18px}label{display:grid;gap:6px;font-weight:700;font-size:
 body:has(.tabbar--oculta) .salvar{translate:0 70px}
 .ed .bloco.pisca{outline:3px solid var(--y)}
 .mostrar{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:999px;background:var(--y);color:var(--tinta);font-weight:700;font-size:14px}
+/* lista do catálogo: medidas compactas (não vale para o editor de modelo) */
+#tela:has(>.g){padding-top:var(--e-2);padding-left:var(--e-4);padding-right:var(--e-4)}
+#tela:has(>.g)>h1{font-size:clamp(28px,7.2vw,48px);margin-bottom:var(--e-3)}
+#tela>#busca{min-height:48px}
+#tela>.chips{padding:var(--e-2) 0 var(--e-3)}
+#tela>.chips button{min-height:40px;padding:0 14px;font-size:13px}
+#tela>.g{gap:10px}
+.g .m{padding:6px 6px 10px;border-radius:20px}
+.g .m img{border-radius:14px}
+.g .ft{display:block;position:relative}
+.g .ft .tag{position:absolute;left:6px;bottom:6px;margin:0;padding:2px 8px;font-size:11px;line-height:1.4}
+.g .m b{margin:8px 4px 0;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .m small{display:block;margin:0 4px;font-size:12px;line-height:1.4}
+.g .m strong{display:block;margin:2px 4px 0;font-size:15px}
+.g .mostrar{min-height:40px;font-size:13px}
+.novo{width:56px;height:56px}
