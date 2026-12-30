@@ -4,7 +4,8 @@
   const raiz = document.documentElement;
   if (raiz.classList.contains("tr-entra")) return;            // o produto aberto pelo card já tem animação própria
   raiz.classList.add("esperando");
-  const inicio = performance.now();
+  const MINIMO = 500;   // ms que o esqueleto fica na tela, para dar tempo de ver
+  let inicio = 0;
   let camada, carregou = false;
   addEventListener("load", () => { carregou = true; });
 
@@ -37,11 +38,14 @@
 
   const surgir = main => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const itens = [...main.querySelectorAll("h1,h2,h3,p,img,.btn,button,input,select,li,.card")]
+    const todos = [...main.querySelectorAll("h1,h2,h3,p,img,.btn,button,input,select,li,.card,.c-stat,.c-abas")]
       .filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; });
+    // só o elemento de fora (o que está dentro dele vai junto), de cima para baixo
+    const itens = todos.filter(el => !todos.some(pai => pai !== el && pai.contains(el)))
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
     // "translate" soma com o "transform" que as animações da página usam, sem brigar com elas
-    itens.forEach((el, i) => el.animate([{ opacity: 0, translate: "0 10px" }, { translate: "0 0" }],
-      { duration: 360, delay: Math.min(i, 12) * 35, easing: "ease-out", fill: "backwards" }));
+    itens.forEach((el, i) => el.animate([{ opacity: 0, translate: "0 18px" }, { translate: "0 0" }],
+      { duration: 420, delay: Math.min(i, 14) * 90, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }));
   };
 
   const passo = () => {
@@ -49,7 +53,7 @@
     if (!main) return setTimeout(passo, 30);
     const tempo = performance.now() - inicio;
     const falta = [...main.querySelectorAll(".esqueleto,.esqueletos,.card--carregando,[aria-busy=true]")].some(el => el.getClientRects().length);
-    if ((carregou && !falta && tempo > 250) || tempo > 5000) {
+    if ((carregou && !falta && tempo > MINIMO) || tempo > 5000) {
       raiz.classList.remove("esperando");
       surgir(main);
       camada?.classList.add("sai");
@@ -60,5 +64,8 @@
     desenhar(main);
     setTimeout(passo, 120);
   };
-  requestAnimationFrame(passo);   // logo no primeiro quadro, sem esperar os outros scripts
+  const comecar = () => { inicio = performance.now(); requestAnimationFrame(passo); };
+  // página preparada com antecedência: só começa quando for mesmo exibida
+  if (document.prerendering) document.addEventListener("prerenderingchange", comecar, { once: true });
+  else comecar();
 })();
