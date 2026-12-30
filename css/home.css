@@ -1,28 +1,38 @@
 /* Emilly Calçados · home.css — tela inicial */
 
 /* ================= HERO ================= */
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad-x) clamp(32px,8vh,96px);background:var(--hero-bg);color:var(--hero-fg);overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;padding:92px 6vw calc(104px + env(safe-area-inset-bottom,0px));background:#0b0a08;color:#fff;overflow:hidden;--azul:#6AA6FF}
 html.anim .hero [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwards}
 @keyframes entra-falha{to{visibility:visible}}
+.hero__foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000c 0,#0006 26%,#0000 42%,#0000 62%,#000b 78%,#000e)}
+.hero__texto{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:clamp(36px,12vw,54px);color:#fff;text-shadow:0 3px 18px #000c;text-wrap:nowrap}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.hero h1 .c{display:inline-block;will-change:transform}
+.hero h1 .marca{color:var(--y)}
+.hero__sub{max-width:22ch;margin:auto 0 18px;text-shadow:0 2px 8px #000}
 
-.hero__tam{position:absolute;right:-2vw;bottom:-5vw;z-index:0;font:400 44vw/1 var(--fonte-titulo);color:transparent;-webkit-text-stroke:2px #14141433;pointer-events:none;font-variant-numeric:tabular-nums}
-.hero__trilha{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero__passos{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero__passos svg{position:absolute;fill:var(--y);opacity:var(--o);rotate:-27deg;filter:drop-shadow(0 2px 3px #000d)}
+html.anim .hero__passos svg{animation:passo .35s ease-in var(--d) backwards}
+@keyframes passo{from{opacity:0;scale:1.7}}
 
-.hero__disco{position:absolute;right:calc(var(--pad-x) + 14px);top:17vh;z-index:2;width:var(--d);aspect-ratio:1}
-.hero__disco .slot{position:absolute;inset:0;border-radius:50%}
-.hero__anel{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);overflow:visible;pointer-events:none}
-.hero__anel circle{fill:none;stroke:var(--tinta);stroke-width:3;stroke-dasharray:2 13;stroke-linecap:round}
-
-.selo{position:absolute;z-index:3;right:calc(var(--pad-x) + 14px + var(--d) - 78px);top:calc(17vh - 66px);width:150px;aspect-ratio:1;border-radius:50%;background:var(--tinta);color:var(--y);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
+.selo{position:absolute;z-index:3;right:4vw;top:82px;width:92px;aspect-ratio:1;border-radius:50%;background:var(--tinta);color:var(--y);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
 .selo__texto{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .selo__texto text{fill:var(--y);font:400 11.2px var(--fonte-titulo);letter-spacing:.14em;text-transform:uppercase}
 .selo__mono{width:34%;aspect-ratio:1;background:var(--y);-webkit-mask:url("../img/monograma.png") center/contain no-repeat;mask:url("../img/monograma.png") center/contain no-repeat}
 
-.hero__texto{position:relative;z-index:4}
-.hero h1{font-size:var(--t-d1);color:var(--hero-fg);text-wrap:nowrap}
-.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
-.hero h1 .c{display:inline-block;will-change:transform}
-.hero__sub{max-width:34ch;margin:var(--e-6) 0 var(--e-6);font-size:var(--t-lg);color:#141414c7}
+/* computador: foto à direita até chegar a imagem em paisagem */
+@media (min-width:861px){
+  .hero{padding:140px var(--pad-x) 64px}
+  .hero__foto{left:auto;width:52%}
+  .hero::before{background:linear-gradient(90deg,#0b0a08 48%,#0000 70%)}
+  .hero h1{font-size:clamp(56px,7vw,110px)}
+  .hero__sub{margin-top:32px;font-size:var(--t-lg)}
+  .hero__passos{display:none}
+  .selo{top:120px;width:140px}
+}
 
 /* ================= RÉGUA DE NUMERAÇÃO ================= */
 .regua{position:relative;background:var(--noite);color:var(--noite-fg);overflow:hidden;padding:var(--e-6) 0 var(--e-5);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -86,12 +96,6 @@ html.anim .hero [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwa
 
 /* ================= CELULAR ================= */
 @media (max-width:860px){
-  .hero{justify-content:flex-start;min-height:auto;padding:96px var(--pad-x) var(--e-8)}
-  .hero__disco{position:relative;right:auto;top:auto;width:70vw;margin:0 var(--e-4) calc(var(--e-5) * -1) auto}
-  .selo{left:var(--pad-x);right:auto;top:118px;width:104px}
-  .hero h1{font-size:17vw}
-  .hero__sub{font-size:var(--t-md)}
-  .hero__tam{font-size:70vw;bottom:-14vw}
   .pegada{width:clamp(22px,6vw,34px)}
 
   .regua__item{width:64px;font-size:var(--t-2xl)}
@@ -113,24 +117,3 @@ html.anim .hero [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwa
   .sobre .slot{max-width:340px}
   .final{padding:var(--e-9) var(--pad-x)}
 }
-/* ================= HERO NO CELULAR (foto) ================= */
-@media (min-width:861px){.hero__foto,.hero__passos,.hero .so-cel{display:none}}
-@media (max-width:860px){
-  .hero .so-pc,.hero__tam,.hero__disco,.hero__trilha{display:none}
-  .hero{min-height:100svh;background:#0b0a08;color:#fff;padding:92px 6vw calc(104px + env(safe-area-inset-bottom,0px));--azul:#6AA6FF}
-  .hero__foto,.hero__foto img{position:absolute;inset:0;width:100%;height:100%}
-  .hero__foto{z-index:-2}
-  .hero__foto img{object-fit:cover}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000c 0,#0006 26%,#0000 42%,#0000 62%,#000b 78%,#000e)}
-  .hero__texto{flex:1;display:flex;flex-direction:column;align-items:flex-start}
-  .hero h1{font-size:clamp(36px,12vw,54px);color:#fff;text-shadow:0 3px 18px #000c}
-  .hero h1 .marca{color:var(--y)}
-  .hero__sub{max-width:22ch;margin:auto 0 18px;color:#fff;text-shadow:0 2px 8px #000}
-  .hero .btn--tinta{background:var(--y);color:var(--tinta)}
-  .hero .btn--tinta:active{background:var(--toque-amarelo)}
-  .selo{left:auto;right:4vw;top:82px;width:92px}
-  .hero__passos{position:absolute;inset:0;z-index:1;pointer-events:none}
-  .hero__passos svg{position:absolute;fill:var(--y);opacity:var(--o);rotate:-27deg;filter:drop-shadow(0 2px 3px #000d)}
-  html.anim .hero__passos svg{animation:passo .35s ease-in var(--d) backwards}
-}
-@keyframes passo{from{opacity:0;scale:1.7}}
