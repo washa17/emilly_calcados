@@ -12,7 +12,14 @@ textarea{padding:14px 18px}label{display:grid;gap:6px;font-weight:700;font-size:
 .tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--s2);font-size:12px;font-weight:700}
 .pouco{background:var(--y);color:var(--tinta)}.zero{background:var(--err);color:var(--bg)}.m.oculto img{opacity:.35}
 .mais{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--tinta);color:var(--y);font-size:22px}
-.novo{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 8px 24px #0005}
+.novo{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:10;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--y);color:var(--tinta);box-shadow:0 8px 24px #0005;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--d-normal) var(--ease-mola)}
+.novo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;transition:rotate .42s var(--ease-mola)}
+.novo:active{transform:scale(.9);transition-duration:var(--toque-in)}
+.novo::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--y);opacity:0;pointer-events:none}
+.novo.abrindo svg{rotate:180deg}
+.novo.abrindo::after{animation:novo-onda .42s var(--ease-saida)}
+@keyframes novo-onda{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2)}}
+@media (prefers-reduced-motion:reduce){.novo,.novo svg{transition:none}.novo.abrindo::after{animation:none}}
 /* chave igual à dos cupons do painel */
 .chave{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin:0;padding:6px 0;font-weight:700;border-bottom:1px solid var(--line)}
 .chave span{flex:1}.chave input{position:absolute;opacity:0;width:1px;height:1px}
