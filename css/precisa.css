@@ -1,37 +1,39 @@
 /* "Precisa de você" no Início do painel: mesmo jeito das outras partes da página */
 .pz[hidden],.pz [hidden]{display:none!important}
-#precisa.pz{padding-top:16px;padding-bottom:64px;margin-bottom:0}   /* respiro antes da palavra "Início" */
-.pz-total{flex:none;display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border-radius:var(--r-pilula);background:var(--y);color:var(--tinta);font:400 var(--t-xl)/1 var(--fonte-titulo)}
+#precisa.pz{padding-top:0;padding-bottom:0;margin-bottom:0}   /* o título "Início" fica acima */
+#precisa .cab{min-height:44px}
+#precisa .cab h2{font-size:clamp(20px,5.4vw,28px)}
+.pz-total{flex:none;display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:var(--r-pilula);background:var(--y);color:var(--tinta);font:400 var(--t-md)/1 var(--fonte-titulo)}
 .pz-total:empty{display:none}
-.pz-conta{color:var(--m)}
-.pz-filtros{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.pz-filtros button{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-pilula);border:1.5px solid var(--line);font-weight:700;transition:transform .12s}
+.pz-conta{color:var(--m);font-size:var(--t-sm);margin-top:-8px}
+.pz-filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0;scrollbar-width:none}
+.pz-filtros button{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-pilula);border:1.5px solid var(--line);font-size:var(--t-sm);font-weight:700;transition:transform .12s}
 .pz-filtros button b{margin-left:8px}
 .pz-filtros button[aria-pressed=true]{background:var(--y);color:var(--tinta);border-color:var(--y)}
 .pz-filtros button:active{transform:scale(.9)}
-.pz-grupo h3{margin:16px 0 8px;font:700 var(--t-md)/1.4 var(--fonte-texto);text-transform:none}
+.pz-grupo h3{margin:16px 0 8px;font:700 var(--t-sm)/1.4 var(--fonte-texto);text-transform:none}
 .pz-grupo h3 span+span{margin-left:8px;color:var(--m)}
 .pz-grupo.urgente h3{color:var(--err)}
-.pz-grupo ul{background:var(--s1);border-radius:28px;padding:4px 16px}
+.pz-grupo ul{background:var(--s1);border-radius:20px;padding:0 12px}
 .pz-grupo li+li{border-top:1px solid var(--line)}
-.pz-grupo summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;list-style:none;cursor:pointer}
+.pz-grupo summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;font-size:15px;list-style:none;cursor:pointer}
 .pz-grupo summary::-webkit-details-marker{display:none}
 .pz-grupo summary b{flex:1;min-width:0;line-height:1.3}
-.pz-icone{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--tinta)}
-.pz-icone svg,.pz-seta{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pz-icone{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--tinta)}
+.pz-icone svg,.pz-seta{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pz .urgente .pz-icone{background:var(--err);color:var(--s1)}
 .pz-seta{flex:none;width:18px;color:var(--m);transition:transform var(--d-normal) var(--ease-saida)}
 .pz-grupo details[open] .pz-seta{transform:rotate(90deg)}
-.pz-dentro{padding:0 0 16px 52px}
+.pz-dentro{padding:0 0 16px 48px}
 .pz-dentro p{margin-bottom:12px;color:var(--m);font-size:var(--t-sm)}
 .pz-dentro .btn{min-height:44px}
 .pz-grupo details[open] .pz-dentro{animation:pz-abre var(--d-normal) var(--ease-saida)}
 @keyframes pz-abre{from{opacity:0;transform:translateY(-8px)}}
-.pz-fim{display:flex;align-items:center;gap:12px;padding:16px;margin-top:8px;background:var(--s1);border-radius:28px}
+.pz-fim{display:flex;align-items:center;gap:12px;padding:16px;margin-top:8px;background:var(--s1);border-radius:20px}
 .pz-fim p{color:var(--m);font-size:var(--t-sm)}
 .pz-fim div{display:grid}
 .pz-erro{padding:8px 0;color:var(--err);font-weight:700}
-.pz-esperando{display:block;padding:16px 0 0;color:var(--azul);font-weight:700;font-size:var(--t-sm)}
+.pz-esperando{display:block;padding:12px 0 0;color:var(--azul);font-weight:700;font-size:var(--t-sm)}
 @media (prefers-reduced-motion:reduce){.pz-grupo details[open] .pz-dentro{animation:none}}
 
 /* abertura do bloco e dos itens */

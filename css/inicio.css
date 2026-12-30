@@ -2,11 +2,11 @@
 h1{font-size:clamp(44px,13vw,92px);color:var(--hl);line-height:.95}
 .dia{margin:16px 0 8px;border-top:1px solid var(--line)}.dia button{display:flex;gap:14px;align-items:center;width:100%;min-height:56px;border-bottom:1px solid var(--line);text-align:left}
 .dia b{font-family:var(--fonte-titulo);font-size:28px;color:var(--hl);min-width:36px}
-.vt{margin-top:40px}.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.cab h2{font-size:clamp(22px,6vw,34px)}
-.lapis{flex:none;width:52px;height:52px;border-radius:50%;background:var(--y);color:var(--tinta);display:grid;place-items:center}.lapis svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.c{flex:0 0 46%;max-width:220px;scroll-snap-align:start}
-.c img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;background:#fff}.c b{display:block;line-height:1.2;margin-top:8px}.c small{color:var(--m)}
-.sobre{background:var(--s1);border-radius:28px;padding:20px}
+.vt{margin-top:32px}.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.cab h2{font-size:clamp(20px,5.4vw,28px)}
+.lapis{flex:none;width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--tinta);display:grid;place-items:center}.lapis svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.c{flex:0 0 40%;max-width:180px;scroll-snap-align:start}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#fff}.c b{display:block;line-height:1.2;margin-top:8px;font-size:var(--t-sm)}.c small{color:var(--m);font-size:13px}
+.sobre{background:var(--s1);border-radius:20px;padding:16px;font-size:15px}
 dialog{border:0;padding:24px 18px 32px;width:min(100%,560px);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:32px 32px 0 0;background:var(--s1);color:var(--fg)}dialog::backdrop{background:#0008}
 .l{display:grid;grid-template-columns:52px 1fr repeat(3,44px);gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .l img{width:52px;height:52px;border-radius:14px}.l button{height:44px;border-radius:50%;background:var(--s2);font-weight:700}.l button:disabled{opacity:.3}
@@ -14,10 +14,18 @@ dialog .btn{width:100%;justify-content:center;margin-top:12px}textarea{width:100
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:subir .35s cubic-bezier(.2,.9,.3,1)}}@keyframes subir{from{transform:translateY(100%)}}
 .dia a{display:flex;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
 
-/* mais espaço entre a palavra "Início" e os cards */
-#tela h1+.vt{margin-top:64px}
+/* título no topo da página, acima do "Precisa de você" */
+#topo-titulo{padding-bottom:0}
+#topo-titulo h1{font-size:clamp(34px,10vw,56px);margin-bottom:24px}
+#tela .vt:first-child{margin-top:40px}
+/* esqueleto com as mesmas medidas das vitrines */
+#tela .sk{gap:0}
+#tela .sk .c i{border-radius:20px}
+#tela .sk .c i:first-child{aspect-ratio:1}
+#tela .sk .c i+i{height:14px;margin-top:8px;border-radius:7px}
 /* abertura: as partes sobem uma depois da outra, e os cards entram em fila */
 @media(prefers-reduced-motion:no-preference){
+  #topo-titulo h1{animation:chegar .6s var(--ease-saida) both}
   .entrando>*{animation:chegar .6s var(--ease-saida) both}
   .entrando>:nth-child(2){animation-delay:.08s}.entrando>:nth-child(3){animation-delay:.16s}.entrando>:nth-child(4){animation-delay:.24s}.entrando>:nth-child(n+5){animation-delay:.32s}
   .entrando .c{animation:chegar .6s var(--ease-saida) both;animation-delay:.2s}
