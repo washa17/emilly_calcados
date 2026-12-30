@@ -25,7 +25,6 @@
 <script type="module" src="js/passos.js"></script>
 <link rel="stylesheet" href="css/paginas.css">
 <script src="js/paginas.js"></script>
-<link rel="stylesheet" href="css/valores.css">
 </head>
 <body data-aba="passos">
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -43,7 +42,7 @@
     <!-- ===== SALDO E TRILHA ===== -->
     <section class="saldo" id="saldo" aria-labelledby="t-saldo">
       <h2 class="sr-only" id="t-saldo">Seu saldo de pontos</h2>
-      <p class="saldo__num"><b id="saldo-pts" data-espera>0</b><span id="saldo-meta">de 100 pontos</span></p>
+      <p class="saldo__num"><b id="saldo-pts">0</b><span id="saldo-meta">de 100 pontos</span></p>
       <div class="saldo__trilha" id="trilha" role="img"></div>
       <p class="saldo__frase" id="frase" role="status"></p>
       <a class="btn saldo__convite" id="convite" href="entrar.html" hidden><span class="btn__corte"><span class="btn__txt" data-txt="Entrar para ganhar pontos">Entrar para ganhar pontos</span></span></a>
@@ -82,8 +81,8 @@
         <p class="p-vazio-txt" id="cupons-disp-vazio" hidden>Você ainda não tem cupons. Eles nascem a cada 100 pontos.</p>
 
 
-        <details class="grupo" id="grupo-usados"><summary>Usados <span id="n-usados" data-espera>0</span></summary><ul class="cupons" id="cupons-usados"></ul></details>
-        <details class="grupo" id="grupo-expirados"><summary>Expirados <span id="n-expirados" data-espera>0</span></summary><ul class="cupons" id="cupons-expirados"></ul></details>
+        <details class="grupo" id="grupo-usados"><summary>Usados <span id="n-usados">0</span></summary><ul class="cupons" id="cupons-usados"></ul></details>
+        <details class="grupo" id="grupo-expirados"><summary>Expirados <span id="n-expirados">0</span></summary><ul class="cupons" id="cupons-expirados"></ul></details>
       </div>
     </section>
 
@@ -95,6 +94,5 @@
   </div>
 </main>
 <script type="module" src="js/bloqueio.js"></script>
-<script src="js/valores.js"></script>
 </body>
 </html>

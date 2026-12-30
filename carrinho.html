@@ -27,7 +27,6 @@
 <script type="module" src="js/carrinho-tela.js"></script>
 <link rel="stylesheet" href="css/paginas.css">
 <script src="js/paginas.js"></script>
-<link rel="stylesheet" href="css/valores.css">
 </head>
 <body data-aba="carrinho">
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -73,7 +72,7 @@
         <dt id="r-pares">0 pares</dt><dd id="r-subtotal">R$ 0,00</dd>
         <dt id="r-cupom-nome" hidden></dt><dd id="r-cupom" hidden></dd>
       </dl>
-      <p class="resumo__total"><span>Total</span><b id="r-total" data-espera>R$ 0,00</b></p>
+      <p class="resumo__total"><span>Total</span><b id="r-total">R$ 0,00</b></p>
       <p class="resumo__pontos" id="r-pontos" hidden></p>
       <p class="resumo__dica" id="r-dica" role="status"></p>
       <button class="btn btn--tinta" id="comprar" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Comprar (0)">Comprar (0)</span></span></button>
@@ -83,7 +82,7 @@
 
   <!-- ===== BOTÃO FIXO (celular) ===== -->
   <div class="compra-fixa" id="compra-fixa" hidden>
-    <div class="compra-fixa__texto"><small>Total</small><b id="fixa-total" data-espera>R$ 0,00</b></div>
+    <div class="compra-fixa__texto"><small>Total</small><b id="fixa-total">R$ 0,00</b></div>
     <button class="btn" id="comprar-fixo" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Comprar (0)">Comprar (0)</span></span></button>
   </div>
 </main>
@@ -108,6 +107,5 @@
   </div>
 </dialog>
 <script type="module" src="js/bloqueio.js"></script>
-<script src="js/valores.js"></script>
 </body>
 </html>

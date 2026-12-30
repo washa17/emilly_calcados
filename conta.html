@@ -39,7 +39,6 @@
 <script type="module" blocking="render" src="js/conta.js"></script>
 <link rel="stylesheet" href="css/paginas.css">
 <script src="js/paginas.js"></script>
-<link rel="stylesheet" href="css/valores.css">
 </head>
 <body data-aba="perfil" data-menu="conta">
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -63,9 +62,9 @@
 
   <!-- ===== RESUMO: três atalhos ===== -->
   <nav class="c-stats" aria-label="Resumo da conta">
-    <a class="c-stat" href="passos.html"><b data-stat="pontos" data-espera>0</b><span>Pontos</span></a>
-    <a class="c-stat" href="carrinho.html"><b data-stat="carrinho" data-espera>0</b><span>No carrinho</span></a>
-    <a class="c-stat" href="#pedidos"><b data-stat="pedidos" data-espera>0</b><span>Pedidos</span></a>
+    <a class="c-stat" href="passos.html"><b data-stat="pontos">0</b><span>Pontos</span></a>
+    <a class="c-stat" href="carrinho.html"><b data-stat="carrinho">0</b><span>No carrinho</span></a>
+    <a class="c-stat" href="#pedidos"><b data-stat="pedidos">0</b><span>Pedidos</span></a>
   </nav>
 
   <!-- ===== ABAS: cada assunto numa tela curta, sem rolar a conta inteira ===== -->
@@ -112,9 +111,9 @@
     <!-- ===== ABA: PEDIDOS (os de verdade, de pedidos.js) ===== -->
     <section class="c-painel" id="p-pedidos" role="tabpanel" aria-labelledby="aba-pedidos" hidden>
       <div class="c-grupos" id="c-ped-grupos" role="group" aria-label="Grupos de pedidos" hidden>
-        <button type="button" data-grupo="andamento" aria-pressed="true"><b data-n="andamento" data-espera>0</b><span>Em andamento</span></button>
-        <button type="button" data-grupo="concluido" aria-pressed="false"><b data-n="concluido" data-espera>0</b><span>Concluídos</span></button>
-        <button type="button" data-grupo="cancelado" aria-pressed="false"><b data-n="cancelado" data-espera>0</b><span>Cancelados</span></button>
+        <button type="button" data-grupo="andamento" aria-pressed="true"><b data-n="andamento">0</b><span>Em andamento</span></button>
+        <button type="button" data-grupo="concluido" aria-pressed="false"><b data-n="concluido">0</b><span>Concluídos</span></button>
+        <button type="button" data-grupo="cancelado" aria-pressed="false"><b data-n="cancelado">0</b><span>Cancelados</span></button>
       </div>
       <ul class="pedidos" id="c-ped-lista" aria-label="Pedidos em andamento" hidden></ul>
       <div class="c-ped__vazio" id="c-ped-grupo-vazio" hidden>
@@ -216,6 +215,5 @@
   </div>
 </main>
 <script type="module" src="js/bloqueio.js"></script>
-<script src="js/valores.js"></script>
 </body>
 </html>

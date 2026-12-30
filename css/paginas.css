@@ -1,6 +1,6 @@
 /* Esqueleto de carregamento das páginas da cliente (desenhado por js/paginas.js a partir da própria página). */
 html.esperando main{opacity:0!important}
-html.esperando main{animation:esq-seguro 0s 9s forwards}   /* se algo falhar, a página aparece */
+html.esperando main{animation:esq-seguro 0s 6s forwards}   /* se algo falhar, a página aparece */
 @keyframes esq-seguro{to{opacity:1}}
 
 #esq{position:absolute;top:0;left:0;width:100%;height:0;z-index:5;pointer-events:none;transition:opacity .2s}

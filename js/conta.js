@@ -230,6 +230,7 @@ function montarResumo() {
     });
     anterior = agora;
   };
+  campos.forEach(b => { b.textContent = "0"; });
   atualizar();
 
   /* pontos, carrinho e pedidos mudam em outras telas e abas: o resumo acompanha */
