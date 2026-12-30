@@ -1,6 +1,11 @@
-/* Entrada suave só do conteúdo. Cabeçalho e barra de baixo não são animados, então o desfoque deles não muda.
-   Só opacidade: transform no <main> tiraria do lugar os botões fixos que ficam dentro dele. */
-@media (prefers-reduced-motion:no-preference){
-  html.pg-entra main{animation:pg-entra .22s ease-out backwards}
-  @keyframes pg-entra{from{opacity:0}}
-}
+/* Esqueleto de carregamento das páginas da cliente (desenhado por js/paginas.js a partir da própria página). */
+html.esperando main{opacity:0!important}
+html.esperando main{animation:esq-seguro 0s 6s forwards}   /* se algo falhar, a página aparece */
+@keyframes esq-seguro{to{opacity:1}}
+
+#esq{position:absolute;top:0;left:0;width:100%;height:0;z-index:5;pointer-events:none;transition:opacity .2s}
+#esq i{position:absolute;display:block;background:rgb(128 128 128/.22);animation:esq-pulsa 1.1s ease-in-out infinite alternate}
+#esq i.caixa{background:rgb(128 128 128/.09)}
+#esq.sai{opacity:0}
+@keyframes esq-pulsa{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){#esq i{animation:none}}
