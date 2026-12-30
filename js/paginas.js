@@ -4,21 +4,20 @@
   const raiz = document.documentElement;
   if (raiz.classList.contains("tr-entra")) return;            // o produto aberto pelo card já tem animação própria
   raiz.classList.add("esperando");
-  const MINIMO = 500;   // ms que o esqueleto fica na tela, para dar tempo de ver
+  const ESPERA = 120;   // carregou antes disso: nem mostra esqueleto
   let inicio = 0;
-  let camada, carregou = false, mudou = 0;
+  let camada, mudou = 0;
   /* o último desenho real de cada tela fica guardado: na próxima visita o esqueleto sai igual a ele */
-  const chave = `emilly-esq:${location.pathname}${location.hash}:${innerWidth}`;
+  const chave = `emilly-esq2:${location.pathname}${location.hash}:${innerWidth}`;
   let guardado = null;
   try { guardado = JSON.parse(localStorage.getItem(chave)); } catch {}
   const olho = new MutationObserver(() => { mudou = performance.now(); });
-  addEventListener("load", () => { carregou = true; });
 
   const medir = main => {
     const ossos = [];
     const por = (r, raio, classe = "") => {
       if (r.width < 4 || r.height < 4 || r.right <= 0 || r.left >= innerWidth || r.top > innerHeight * 1.5) return;
-      ossos.push(`<i class="${classe}" style="left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${Math.min(r.width, innerWidth - r.left)}px;height:${r.height}px;border-radius:${raio}"></i>`);
+      ossos.push({ x: r.left + scrollX, y: r.top + scrollY, l: Math.min(r.width, innerWidth - r.left), a: r.height, raio, classe });
     };
     for (const el of main.querySelectorAll("*")) {
       if (el.closest("svg") && el.tagName !== "svg") continue;
@@ -39,7 +38,14 @@
         for (const r of faixa.getClientRects()) por(new DOMRect(r.x, r.y + r.height * .19, r.width, r.height * .62), "6px");
       }
     }
-    return ossos.join("");
+    /* uma camada só: caixa que tem blocos dentro sai, e bloco em cima de outro também */
+    const cruza = (p, q) => Math.max(0, Math.min(p.x + p.l, q.x + q.l) - Math.max(p.x, q.x)) * Math.max(0, Math.min(p.y + p.a, q.y + q.a) - Math.max(p.y, q.y))
+      > .5 * Math.min(p.l * p.a, q.l * q.a);
+    const finais = [];
+    ossos.filter(o => o.classe !== "caixa").forEach(o => { if (!finais.some(f => cruza(f, o))) finais.push(o); });
+    ossos.filter(o => o.classe === "caixa").sort((p, q) => p.l * p.a - q.l * q.a)
+      .forEach(o => { if (!finais.some(f => cruza(f, o))) finais.push(o); });
+    return finais.map(o => `<i class="${o.classe}" style="left:${o.x}px;top:${o.y}px;width:${o.l}px;height:${o.a}px;border-radius:${o.raio}"></i>`).join("");
   };
 
   /* os componentes caem suavemente no lugar, de cima para baixo */
@@ -56,7 +62,7 @@
     itens.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
       // "translate" soma com o "transform" das outras animações, sem brigar
       .forEach((el, i) => el.animate([{ opacity: 0, translate: "0 -26px" }, { translate: "0 0" }],
-        { duration: 560, delay: Math.min(i, 12) * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+        { duration: 420, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
   };
 
   /* depois que a tela assenta, guarda o desenho dela para a próxima visita */
@@ -69,10 +75,12 @@
   const passo = () => {
     const main = document.querySelector("main");
     if (!main) return setTimeout(passo, 30);
+    olho.observe(main, { childList: true, subtree: true });
     const tempo = performance.now() - inicio;
     const falta = [...main.querySelectorAll(".esqueleto,.esqueletos,.card--carregando,.sk,.espera,main>[aria-busy=true],div[aria-busy=true]")].some(el => el.getClientRects().length);
-    const parado = performance.now() - mudou > 350;   // a tela terminou de se montar
-    if ((carregou && !falta && parado && tempo > MINIMO) || tempo > 5000) {
+    const parado = performance.now() - mudou > 120;   // a tela terminou de se montar
+    const lido = document.readyState !== "loading";   // não espera as fotos
+    if ((lido && !falta && parado) || tempo > 8000) {
       olho.disconnect();
       raiz.classList.remove("esperando");
       surgir(main);
@@ -81,10 +89,15 @@
       setTimeout(() => camada?.remove(), 220);
       return;
     }
-    if (!camada) { camada = document.createElement("div"); camada.id = "esq"; camada.setAttribute("aria-hidden", "true"); document.body.append(camada); olho.observe(main, { childList: true, subtree: true }); }
-    const ossos = guardado || medir(main);
-    if (ossos && camada.innerHTML === "" || !guardado && ossos) camada.innerHTML = ossos;
-    setTimeout(passo, 120);
+    if (!camada && lido && tempo > ESPERA) {
+      /* desenha uma vez só: o esqueleto não muda de forma enquanto carrega */
+      const ossos = guardado || medir(main);
+      if (ossos) {
+        camada = document.createElement("div"); camada.id = "esq"; camada.setAttribute("aria-hidden", "true");
+        camada.innerHTML = ossos; document.body.append(camada);
+      }
+    }
+    setTimeout(passo, 60);
   };
   const comecar = () => { inicio = performance.now(); requestAnimationFrame(passo); };
   // página preparada com antecedência: só começa quando for mesmo exibida
