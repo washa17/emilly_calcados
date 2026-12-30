@@ -76,13 +76,6 @@
     const main = document.querySelector("main");
     if (!main) return setTimeout(passo, 30);
     olho.observe(main, { childList: true, subtree: true });
-    /* só estas telas usam o desenho por cima; as outras têm o próprio esqueleto, um só */
-    if (!/\/(painel|painel-catalogo|loja)(\.html)?$/.test(location.pathname)) {
-      if (document.readyState === "loading") return setTimeout(passo, 30);
-      olho.disconnect();
-      raiz.classList.remove("esperando");
-      return surgir(main);
-    }
     const tempo = performance.now() - inicio;
     const falta = [...main.querySelectorAll(".esqueleto,.esqueletos,.card--carregando,.sk,.espera,main>[aria-busy=true],div[aria-busy=true]")].some(el => el.getClientRects().length);
     const parado = performance.now() - mudou > 120;   // a tela terminou de se montar

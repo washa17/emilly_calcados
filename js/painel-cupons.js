@@ -66,7 +66,6 @@ function montar() {
     <p class="cupons-admin__status" role="status"></p>
     <ul class="cupons-admin__lista"></ul>`;
   formDesenhado = null;
-  if (!chegou) tela.querySelector(".cupons-admin__lista").innerHTML = document.querySelector("#sk-lista").innerHTML;
 }
 
 /* cartão fidelidade com a regra salva: um ponto por par até ganhar o cupom */
