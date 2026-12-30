@@ -40,6 +40,19 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="topo" aria-label="Destaque">
+    <!-- celular: foto e pegadas (no computador ficam escondidas) -->
+    <picture class="hero__foto">
+      <source media="(max-width:860px)" srcset="img/hero-mobile.webp">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async">
+    </picture>
+    <div class="hero__passos" aria-hidden="true">
+      <svg viewBox="6.5 2.8 8 17.5" style="left:calc(90% + -28.0px);top:calc(87% + -25.8px);width:30px;--o:0.95;--d:0.60s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
+      <svg viewBox="6.5 2.8 8 17.5" style="left:calc(84.5% + -0.5px);top:calc(83% + -36.5px);width:27px;--o:0.81;--d:0.82s"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></svg>
+      <svg viewBox="6.5 2.8 8 17.5" style="left:calc(79% + -25.0px);top:calc(79% + -19.2px);width:24px;--o:0.67;--d:1.04s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
+      <svg viewBox="6.5 2.8 8 17.5" style="left:calc(73.5% + 2.5px);top:calc(75% + -30.0px);width:21px;--o:0.53;--d:1.26s"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></svg>
+      <svg viewBox="6.5 2.8 8 17.5" style="left:calc(68% + -22.5px);top:calc(71% + -13.8px);width:19px;--o:0.39;--d:1.48s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
+    </div>
+
     <div class="hero__tam" aria-hidden="true" data-entra><span id="tam-num">42</span></div>
     <div class="hero__trilha" aria-hidden="true" data-entra></div>
 
@@ -57,8 +70,9 @@
     </div>
 
     <div class="hero__texto" data-entra>
-      <h1 aria-label="Seu novo passo."><span class="l">Seu</span><span class="l">novo</span><span class="l">passo.</span></h1>
-      <p class="hero__sub">Mais que um tênis. Uma expressão do seu estilo.</p>
+      <h1 class="so-cel" aria-label="Seu estilo, suas regras."><span class="l">Seu</span><span class="l">estilo,</span><span class="l marca">suas</span><span class="l marca">regras.</span></h1>
+      <h1 class="so-pc" aria-label="Seu novo passo."><span class="l">Seu</span><span class="l">novo</span><span class="l">passo.</span></h1>
+      <p class="hero__sub"><span class="so-pc">Mais que um tênis. Uma expressão do seu estilo.</span><span class="so-cel">Calçados que acompanham sua atitude em qualquer lugar.</span></p>
       <a class="btn btn--tinta" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Explorar coleção">Explorar coleção</span></span></a>
     </div>
   </section>
