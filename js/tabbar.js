@@ -25,19 +25,12 @@ const ABAS = [
 
 /* "abas" troca destinos e nomes (painel da loja); os ícones e o desenho são os mesmos */
 export function montarBarraInferior({ ativo, abas } = {}) {
-  /* chegando por um toque na barra, ela já nasce no item de onde veio (a subida do atual vem depois) */
   const GUARDA = abas ? "emilly:barra-painel" : "emilly:barra";
-  let veio = "";
-  try {
-    const g = JSON.parse(localStorage.getItem(GUARDA));
-    if (g && Date.now() - g.t < 8000) veio = g.de;
-  } catch { /* sem armazenamento: sem a subida */ }
-  const origem = ativo && (abas || ABAS).some(a => a[0] === veio) ? veio : "";
   const nav = document.createElement("nav");
   nav.className = "tabbar";
   nav.setAttribute("aria-label", "Navegação inferior");
   nav.innerHTML = `<i class="tabbar__ind" aria-hidden="true"></i>` + (abas || ABAS).map(([chave, texto, href, icone]) =>
-    `<a class="tabbar__item" data-chave="${chave}" href="${!abas && chave === "perfil" && usuarioAtual() ? "conta.html" : href}" aria-label="${texto}"${chave === (origem || ativo) ? ' aria-current="page"' : ""}>
+    `<a class="tabbar__item" data-chave="${chave}" href="${!abas && chave === "perfil" && usuarioAtual() ? "conta.html" : href}" aria-label="${texto}"${chave === ativo ? ' aria-current="page"' : ""}>
       <svg viewBox="0 0 24 24" aria-hidden="true">${icone || ICONES[chave]}</svg><span>${texto}</span>
       ${!abas && (chave === "passos" || chave === "carrinho") ? `<b class="tabbar__contador" data-z="0">0</b>` : ""}
     </a>`).join("");
@@ -70,39 +63,43 @@ export function montarBarraInferior({ ativo, abas } = {}) {
   };
   posicionar();
 
-  /* No toque, o ícone só acende e encolhe. A subida acontece inteira na página nova: se começasse aqui,
-     congelaria na troca de página e terminaria com um salto. */
+  /* O ícone sobe na hora do toque e a página troca logo depois. A página nova já nasce com ele em cima,
+     sem repetir a animação. */
+  const ESPERA = 220;   // ms: tempo para a subida aparecer antes da troca
   const itens = $$(".tabbar__item", nav);
   const marcar = item => {
     itens.forEach(a => a === item ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     posicionar();
   };
-  const soltar = () => itens.forEach(a => a.classList.remove("tabbar__item--toque"));
-  const lembrar = () => {
-    try { localStorage.setItem(GUARDA, JSON.stringify({ de: $('[aria-current="page"]', nav)?.dataset.chave || "", t: Date.now() })); } catch { /* idem */ }
-  };
-  nav.addEventListener("pointerdown", lembrar);   // antes do clique: a próxima página já nasce sabendo de onde veio
+  const daPagina = $('[aria-current="page"]', nav);
+  let ida = 0;
   nav.addEventListener("click", e => {
-    const item = e.target.closest(".tabbar__item"), atual = $('[aria-current="page"]', nav);
-    if (!item || item === atual || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    soltar();
-    item.classList.add("tabbar__item--toque");
-    lembrar();
+    const item = e.target.closest(".tabbar__item");
+    if (!item || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (item === $('[aria-current="page"]', nav)) { if (ida) e.preventDefault(); return; }
+    e.preventDefault();
+    clearTimeout(ida);
+    marcar(item);
+    nav.classList.remove("tabbar--chegou");
+    try { sessionStorage.setItem(GUARDA, "1"); } catch { /* sem armazenamento: a página nova redesenha o ícone */ }
+    ida = setTimeout(() => { location.href = item.href; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ESPERA);
   });
-  addEventListener("pageshow", e => { if (e.persisted) soltar(); });
+  addEventListener("pageshow", e => { if (e.persisted) { ida = 0; marcar(daPagina); } });   // voltar: desfaz a marcação do toque
 
   const chegar = () => {
-    try { localStorage.removeItem(GUARDA); } catch { /* idem */ }
-    if (origem && origem !== ativo) requestAnimationFrame(() => requestAnimationFrame(() => marcar(itens.find(a => a.dataset.chave === ativo))));
+    try {
+      if (sessionStorage.getItem(GUARDA)) nav.classList.add("tabbar--chegou");
+      sessionStorage.removeItem(GUARDA);
+    } catch { /* idem */ }
   };
-  if (document.prerendering) document.addEventListener("prerenderingchange", chegar, { once: true });
+  if (document.prerendering) { nav.classList.add("tabbar--chegou"); document.addEventListener("prerenderingchange", chegar, { once: true }); }
   else chegar();
 
   /* o navegador começa a montar a página no toque do dedo (onde não há suporte, nada muda) */
   if (HTMLScriptElement.supports?.("speculationrules")) {
     const regras = document.createElement("script");
     regras.type = "speculationrules";
-    regras.textContent = JSON.stringify({ prerender: [{ where: { selector_matches: ".tabbar__item:not([aria-current])" }, eagerness: "conservative" }] });
+    regras.textContent = JSON.stringify({ prerender: [{ where: { selector_matches: ".tabbar__item" }, eagerness: "conservative" }] });
     document.head.append(regras);
   }
   addEventListener("resize", posicionar);
