@@ -1,0 +1,222 @@
+/* Emilly Calçados · carrinho.css — tela do Carrinho (lista, seleção, resumo, botão fixo e estado vazio) */
+
+[hidden]{display:none!important}
+
+/* ================= TOPO ================= */
+.cart{--nav-h:72px}   /* altura do cabeçalho fechado */
+.cart__topo{padding:calc(var(--nav-h) + var(--e-7)) var(--pad-x) var(--e-2)}
+.cart__topo h1{font-size:var(--t-d2);color:var(--hl)}
+
+/* grade da página: precisa de minmax(0,1fr) e min-width:0, senão a lista vaza para a direita */
+.cart__corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-6);align-items:start;padding:var(--e-4) var(--pad-x) var(--pad-secao);min-height:50vh}
+.cart__lista{min-width:0}
+
+/* ================= BARRA "SELECIONAR TODOS" ================= */
+.cart__barra{display:flex;align-items:center;justify-content:space-between;gap:var(--e-4);margin-bottom:var(--e-3);padding:0 var(--e-3)}
+.cart__contagem{color:var(--m);font-size:var(--t-sm);font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+
+/* ================= CAIXINHA DE SELEÇÃO (a pegada "carimba" quando marca) ================= */
+.marca{position:relative;display:inline-flex;align-items:center;gap:var(--e-3);min-height:44px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.marca input{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;opacity:0;cursor:pointer}
+.marca input:disabled{cursor:not-allowed}
+.marca__caixa{flex:none;position:relative;display:grid;place-items:center;width:28px;height:28px;margin:0 8px;border-radius:9px;border:2px solid var(--fg);transition:background var(--d-normal),border-color var(--d-normal),box-shadow var(--d-normal),transform var(--d-normal) var(--ease-mola)}
+.marca__caixa svg{width:11px;height:19px;fill:var(--tinta);opacity:0;transform:scale(.3) rotate(-24deg);transition:opacity var(--d-rapida),transform var(--d-lenta) var(--ease-mola)}
+.marca input:checked+.marca__caixa{background:var(--y);border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.marca input:checked+.marca__caixa svg{opacity:1;transform:none}
+.marca input:indeterminate+.marca__caixa{background:var(--y);border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.marca input:indeterminate+.marca__caixa::after{content:"";width:12px;height:3px;border-radius:2px;background:var(--tinta)}
+.marca input:active:not(:disabled)+.marca__caixa{transform:scale(.86);transition-duration:var(--toque-in)}
+.marca input:focus-visible+.marca__caixa{outline:3px solid var(--azul);outline-offset:3px}
+.marca input:disabled+.marca__caixa{opacity:.4;border-style:dashed}
+
+/* ================= ITENS ================= */
+.itens{display:grid;gap:var(--e-3);padding:0;margin:0;list-style:none}
+.item{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:start;gap:var(--e-3);padding:var(--e-3);background:var(--s1);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color var(--d-normal),box-shadow var(--d-lenta) var(--ease-suave)}
+/* a caixinha fica no canto da foto: o card perde uma coluna e o texto ganha largura */
+.item .marca{position:absolute;left:var(--e-3);top:var(--e-3);z-index:1;min-height:0;width:44px;height:44px;justify-content:center}
+.item .marca__caixa{margin:0;background:var(--s1)}
+.item .marca input:checked+.marca__caixa,.item .marca input:indeterminate+.marca__caixa{background:var(--y)}
+.item .marca>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item__img{display:block;border-radius:18px;overflow:hidden}
+.item__img .slot{aspect-ratio:1;border-radius:inherit}
+.item__img:active{opacity:.92}
+.item__corpo{min-width:0;display:grid;gap:var(--e-1);padding-right:var(--e-1)}
+.item__topo{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--e-2)}
+.item__topo h3{min-width:0;font-size:var(--t-xl);line-height:1.05;overflow-wrap:anywhere}
+.item__topo h3 a:active{color:var(--m)}
+.item__x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:var(--r-pilula);color:var(--m);transition:background var(--d-normal),color var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.item__x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.item__x:hover{background:var(--s2);color:var(--fg)}}
+.item__x:active{background:var(--s2);color:var(--err);transform:scale(.86);transition-duration:var(--toque-in)}
+.item__meta{color:var(--m);font-size:var(--t-sm)}
+.item__preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--e-1) var(--e-3)}
+.item__preco b{font-size:var(--t-lg);color:var(--hl);font-variant-numeric:tabular-nums}
+.item__preco s{color:var(--m);font-size:var(--t-sm);font-variant-numeric:tabular-nums}
+
+/* cor do item: nome e bolinhas (só aparecem em modelos com mais de uma cor) */
+.item__cores{display:grid;gap:var(--e-1)}
+.item__cor-nome{font-size:var(--t-sm);font-weight:700}
+.item__cor-nome--falta{color:var(--err)}
+.item__cores-lista{display:flex;flex-wrap:wrap;gap:0}
+.bolinha{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid transparent;transition:border-color var(--d-normal),background var(--d-normal),transform var(--d-normal) var(--ease-mola)}
+.bolinha::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--cor);box-shadow:inset 0 0 0 1px #14141433}
+.bolinha:not([aria-pressed=true])::before{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fg) 55%,transparent)}
+.bolinha[data-esgotada]::before{background:linear-gradient(135deg,transparent 45%,#14141499 45% 55%,transparent 55%),var(--cor);opacity:.6}
+@media (hover:hover){.bolinha:hover{border-color:var(--line)}}
+.bolinha:active{transform:scale(.9);transition-duration:var(--toque-in)}
+.bolinha[aria-pressed=true]{background:var(--y);border-color:var(--tinta)}
+.bolinha:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* botão do número: amarelo e chamativo quando falta escolher */
+.item__num{justify-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:var(--e-2);min-height:44px;padding:0 var(--e-4);border-radius:var(--r-pilula);border:1.5px solid var(--line);font-size:var(--t-sm);font-weight:700;font-variant-numeric:tabular-nums;transition:border-color var(--d-normal),background var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.item__num-txt{min-width:0;display:flex;align-items:center;gap:var(--e-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item__num-cor{flex:none;width:18px;height:18px;border-radius:50%;background:var(--cor);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fg) 55%,transparent)}
+.item__num::after{content:"";flex:none;width:7px;height:7px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--d-normal) var(--ease-mola)}
+@media (hover:hover){.item__num:hover{border-color:var(--fg)}}
+.item__num:active{transform:scale(.96);background:var(--toque-leve);transition-duration:var(--toque-in)}
+.item__num--falta{background:var(--y);color:var(--tinta);border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.item__num--falta:active{background:var(--toque-amarelo)}
+
+/* escolha do número, no lugar */
+.item__rotulo{display:flex;justify-content:space-between;gap:var(--e-2);margin-bottom:var(--e-1);font-size:var(--t-sm);font-weight:700}
+.item__tam{display:grid}
+.item__chips{display:flex;flex-wrap:wrap;gap:var(--e-2);padding:3px}
+.chip{min-width:48px;height:44px;padding:0 var(--e-3);border-radius:14px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums;transition:border-color var(--d-normal),background var(--d-normal),transform var(--d-normal) var(--ease-mola)}
+@media (hover:hover){.chip:hover:not(:disabled){border-color:var(--fg)}}
+.chip:active:not(:disabled){transform:scale(.9);background:var(--toque-leve);transition-duration:var(--toque-in)}
+.chip[aria-pressed=true]{background:var(--y);color:var(--tinta);border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+.chip:disabled{cursor:not-allowed;color:var(--m);opacity:.55;text-decoration:line-through;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}
+
+/* avisos do item */
+.item__aviso{font-size:var(--t-sm);font-weight:700}
+.item__aviso--erro{color:var(--err)}
+.item__aviso:empty{display:none}
+
+/* quantidade */
+.item__linha{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3)}
+.item__valor{min-width:0;display:grid;align-content:center}
+.item__qtd{display:inline-flex;align-items:center;height:44px;border:1.5px solid var(--line);border-radius:var(--r-pilula)}
+.item__qtd button{width:44px;height:100%;font-size:var(--t-xl);font-weight:700;border-radius:var(--r-pilula);transition:background var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+@media (hover:hover){.item__qtd button:hover:not(:disabled){background:var(--s2)}}
+.item__qtd button:active:not(:disabled){background:var(--y);color:var(--tinta);transform:scale(.88);transition-duration:var(--toque-in)}
+.item__qtd button:disabled{opacity:.3;cursor:not-allowed}
+.item__qtd output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.item__sub{color:var(--m);font-size:var(--t-sm);font-weight:700;font-variant-numeric:tabular-nums}
+.item__sub:empty{display:none}
+
+/* sem estoque: fica apagado (a foto, o nome e o preço), mas o aviso e o botão de remover continuam nítidos */
+.item--off .item__img,.item--off .item__topo h3,.item--off .item__meta,.item--off .item__preco{opacity:.45}
+.item--off .item__qtd{opacity:.5}
+
+/* esqueleto de carregamento */
+.item--carregando{display:block;padding:var(--e-3)}
+.item--carregando .slot{height:92px;border-radius:18px}
+
+/* ================= RESUMO (bloco amarelo da marca) ================= */
+.resumo{display:grid;gap:var(--e-4);padding:var(--e-5);border-radius:var(--r-card);background:var(--hero-bg);color:var(--hero-fg);box-shadow:0 0 0 2px var(--tinta)}
+.resumo h2{font-size:var(--t-xl);color:var(--hero-fg)}
+.resumo__linhas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e-2) var(--e-4);font-variant-numeric:tabular-nums}
+.resumo__linhas dd{margin:0;font-weight:700}
+.resumo__total{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e-4);padding-top:var(--e-4);border-top:2px solid var(--tinta)}
+.resumo__total span{font-weight:700}
+.resumo__total b{font:400 var(--t-d3)/1 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.resumo__pontos{display:flex;align-items:center;gap:var(--e-3);font-weight:700}
+.resumo__pontos svg{flex:none;width:12px;height:21px;fill:var(--tinta)}
+.resumo__dica{min-height:0;font-size:var(--t-sm);font-weight:700}
+.resumo__dica:empty{display:none}
+.resumo__nota{font-size:var(--t-sm);opacity:.8}
+.resumo .btn{width:100%}
+
+/* botão "Comprar" desligado: continua tocável (explica o motivo), só parece apagado */
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+
+/* ================= VAZIO ================= */
+.cart__vazio{display:grid;justify-items:start;gap:var(--e-4);max-width:520px;padding:var(--e-6) 0 var(--e-7)}
+.cart__vazio h2{font-size:var(--t-d3);color:var(--hl)}
+.cart__vazio p{color:var(--m)}
+
+/* trilha de pegadas: quatro passos já dados e o próximo, em amarelo, ainda por dar */
+.trilha{display:flex;align-items:flex-end;gap:var(--e-4);height:88px;margin-bottom:var(--e-3)}
+.trilha svg{flex:none;width:26px;height:56px;fill:var(--m);opacity:.4;overflow:visible;animation:passo .6s var(--ease-saida) backwards}
+.trilha svg:nth-child(odd){margin-bottom:var(--e-5)}
+.trilha svg:nth-child(2){animation-delay:.18s}
+.trilha svg:nth-child(3){animation-delay:.36s}
+.trilha svg:nth-child(4){animation-delay:.54s}
+.trilha svg:nth-child(5){animation-delay:.84s}
+.trilha svg:last-child{fill:var(--y);stroke:var(--tinta);stroke-width:.6;stroke-linejoin:round;opacity:1}
+@keyframes passo{from{opacity:0;translate:0 14px}}
+
+/* ================= BOTÃO FIXO (só no celular) ================= */
+.compra-fixa{display:none}
+
+/* ================= COMPUTADOR ================= */
+@media (min-width:861px){
+  .cart__corpo{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:var(--e-7)}
+  .resumo{position:sticky;top:96px}
+  .item{grid-template-columns:132px minmax(0,1fr);padding:var(--e-4);gap:var(--e-4)}
+  .item .marca{left:var(--e-4);top:var(--e-4)}
+  .item__img{border-radius:22px}
+}
+
+/* ================= CELULAR ================= */
+@media (max-width:860px){
+  .cart__corpo{padding-bottom:210px}
+  .compra-fixa{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:var(--z-tab);width:min(calc(100vw - 24px),400px);display:flex;align-items:center;gap:var(--e-3);padding:var(--e-2) var(--e-2) var(--e-2) var(--e-5);border-radius:var(--r-pilula);background:var(--tab-bg);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--tab-borda);box-shadow:0 14px 34px var(--tab-sombra);transform:translateX(-50%);transition:bottom var(--d-lenta) var(--ease-saida),opacity var(--d-normal)}
+  /* quando a barra de baixo se esconde ao rolar, o botão desce junto */
+  body:has(.tabbar--oculta) .compra-fixa,body:has(.nav__mais.aberto) .compra-fixa{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  body:has(.nav__mais.aberto) .compra-fixa{opacity:0;pointer-events:none}
+  .compra-fixa__texto{min-width:0;flex:1;display:grid}
+  .compra-fixa__texto small{color:var(--m);font-size:var(--t-xs)}
+  .compra-fixa__texto b{font-size:var(--t-lg);font-variant-numeric:tabular-nums}
+  .compra-fixa .btn{min-height:48px;padding:0 var(--e-5);box-shadow:0 0 0 2px var(--tinta)}
+  body.compra-on .toast{bottom:calc(164px + env(safe-area-inset-bottom,0px))}
+  /* no celular o botão fixo faz o papel do botão do resumo */
+  .resumo #comprar{display:none}
+}
+@media (max-width:380px){
+  .item{grid-template-columns:76px minmax(0,1fr);gap:var(--e-2)}
+}
+
+/* ================= POPUP DE COR E NÚMERO =================
+   No celular sobe de baixo (como a folha de filtros da loja); no computador vira uma janela no meio da tela. */
+/* overflow:clip (e não hidden): sem ele o navegador rola o popup por dentro para mostrar o botão focado e o painel pula, sem deslizar */
+.opcoes{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--fg);overflow:hidden;overflow:clip}
+.opcoes::backdrop{background:#000a;opacity:0;transition:opacity .4s ease}
+.opcoes.visivel::backdrop{opacity:1}
+.opcoes__painel{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:90dvh;background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:var(--r-card) var(--r-card) 0 0;overflow:hidden;box-shadow:0 -12px 32px #0004;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);will-change:transform}
+.opcoes.visivel .opcoes__painel{transform:none;transition-duration:.65s;transition-timing-function:cubic-bezier(.32,.72,0,1)}   /* entra devagar e assenta suave; sai um pouco mais rápido */
+.opcoes__alca{align-self:center;width:44px;height:5px;margin-top:var(--e-3);border-radius:3px;background:var(--line)}
+.opcoes__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e-4);padding:var(--e-3) var(--e-5)}
+.opcoes__topo h2{font-size:var(--t-xl);color:var(--hl)}
+.opcoes__modelo{margin-top:var(--e-1);color:var(--m);font-size:var(--t-sm);font-weight:700}
+.opcoes__fechar{flex:none;min-height:44px;padding:0 var(--e-5);border-radius:var(--r-pilula);background:var(--s2);font-weight:700;font-size:var(--t-sm);transition:transform var(--d-rapida) var(--ease-suave),background var(--d-normal),color var(--d-normal)}
+.opcoes__fechar:active{transform:scale(var(--toque-escala));background:var(--y);color:var(--tinta);transition-duration:var(--toque-in)}
+@media (hover:hover){.opcoes__fechar:hover{background:var(--y);color:var(--tinta)}}
+.opcoes__corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--e-2) var(--e-5) var(--e-5);display:grid;gap:var(--e-5);align-content:start}
+.opcoes__fotos{display:grid;gap:var(--e-2)}
+.opcoes__foto .slot{aspect-ratio:16/9;border-radius:18px}
+.opcoes__foto .slot img{transition:opacity .45s ease}
+.opcoes__minis{display:flex;gap:var(--e-2)}
+.opcoes__minis:empty{display:none}
+.opcoes__mini{flex:none;width:56px;height:56px;padding:0;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);transition:border-color var(--d-normal),box-shadow var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.opcoes__mini img{display:block;width:100%;height:100%;object-fit:cover}
+.opcoes__mini[aria-current=true]{border-color:var(--tinta);box-shadow:0 0 0 2px var(--y)}
+.opcoes__mini:active{transform:scale(.92);transition-duration:var(--toque-in)}
+.opcoes__mini:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.opcoes__ctl{display:grid;gap:var(--e-5)}
+.opcoes__rodape{display:grid;padding:var(--e-4) var(--e-5) calc(var(--e-4) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--s1)}
+@media (min-width:861px){
+  .opcoes__painel{left:50%;right:auto;top:50%;bottom:auto;width:min(440px,calc(100vw - 32px));max-height:min(90dvh,720px);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 24px 64px #0006;opacity:0;transform:translate(-50%,-46%) scale(.96);transition-property:transform,opacity}
+  .opcoes.visivel .opcoes__painel{opacity:1;transform:translate(-50%,-50%)}
+  .opcoes__alca{display:none}
+  .opcoes__topo{padding-top:var(--e-5)}
+  .opcoes__foto .slot{aspect-ratio:2/1}
+}
+
+/* ================= SEM ANIMAÇÃO ================= */
+@media (prefers-reduced-motion:reduce){
+  .trilha svg{animation:none}
+  .opcoes__painel,.opcoes::backdrop{transition:none}
+}
+/* vindo de outra tela, as pegadas já aparecem prontas */
+html.troca .trilha svg{animation:none}

@@ -1,0 +1,27 @@
+/* Tela de loja fechada (fechado.html): a porta de enrolar do box, igual nos dois temas. */
+html,body.fechado{background:#141414;color:#F4F4F0;overscroll-behavior:none}
+body.fechado{margin:0;padding:0}
+.fechado main{min-height:100dvh;display:flex;flex-direction:column;text-align:center}
+.fechado .porta{position:relative;flex:1;min-height:420px;display:grid;place-content:center;justify-items:center;gap:28px;padding:56px 24px 48px;cursor:pointer;color:#141414;
+  background:repeating-linear-gradient(#FFF66B 0 3px,#FFEF04 3px 22px,#E2D300 22px 27px,#8F8600 27px 28px);
+  animation:descer .9s cubic-bezier(.5,0,.7,.4) both,quique .35s .9s ease-out}
+.fechado .porta.treme{animation:treme .4s}
+.fechado .porta img{width:76px}
+.fechado .placa{position:relative;background:#141414;color:#FFEF04;border-radius:18px;padding:22px 30px;box-shadow:0 14px 24px #0004;transform-origin:50% -46px;animation:balanco 2.2s 1s ease-out both}
+.fechado .placa::before{content:"";position:absolute;left:22%;right:22%;bottom:100%;height:46px;
+  background:linear-gradient(to top right,#0000 49%,#141414 50%,#0000 51%) left/50% 100% no-repeat,linear-gradient(to top left,#0000 49%,#141414 50%,#0000 51%) right/50% 100% no-repeat}
+.fechado h1{margin:0;font:400 clamp(38px,12vw,60px)/1 "Dela Gothic One",sans-serif;color:#FFEF04}
+.fechado .placa small{display:block;margin-top:8px;color:#F4F4F0;font-size:14px}
+.fechado .trilho{position:absolute;left:0;right:0;bottom:0;height:22px;background:#141414}
+.fechado .trilho::after{content:"";position:absolute;left:50%;top:-9px;width:72px;height:14px;translate:-50% 0;border:4px solid #141414;border-radius:8px;background:#FFEF04}
+.fechado .chao{display:grid;justify-items:center;gap:12px;padding:24px 24px calc(20px + env(safe-area-inset-bottom,0px))}
+.fechado p{margin:0;max-width:32ch}
+.fechado .zap{box-sizing:border-box;width:100%;max-width:340px;background:#FFEF04;color:#141414;border-radius:99px;padding:15px;font-weight:700;text-decoration:none}
+.fechado .zap:active{scale:.96}
+.fechado .chao small{color:#A9A9A5}
+.fechado .eq-link{font-size:13px;color:#F4F4F0;text-decoration:underline;padding:8px}
+@keyframes descer{from{transform:translateY(-100%)}}
+@keyframes quique{40%{transform:translateY(-10px)}}
+@keyframes balanco{0%{rotate:9deg}20%{rotate:-6deg}40%{rotate:4deg}60%{rotate:-2deg}80%{rotate:1deg}100%{rotate:0deg}}
+@keyframes treme{20%,60%{transform:translateY(-5px)}40%,80%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.fechado *,.fechado *::after{animation:none!important}}

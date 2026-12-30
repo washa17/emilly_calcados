@@ -1,0 +1,91 @@
+/* Emilly Calçados · conta-pedidos.css — a lista de pedidos da tela Minha conta (seção "Seus pedidos") */
+
+[hidden]{display:none!important}
+
+/* cada pedido é um cartão; no computador ficam lado a lado. min(100%, …) e min-width:0 impedem de vazar para a direita */
+.pedidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:var(--e-4);margin:0;padding:0;list-style:none}
+.pedido{min-width:0;display:grid;align-content:start;gap:var(--e-4);padding:var(--e-5);border-radius:var(--r-card);background:var(--s1);border:1px solid var(--line)}
+
+.pedido__topo{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--e-3)}
+.pedido__topo>div{min-width:0;display:grid;gap:var(--e-1)}
+.pedido__cod{font:400 var(--t-xl)/1 var(--fonte-titulo);color:var(--hl);overflow-wrap:anywhere}
+.pedido__data{color:var(--m);font-size:var(--t-sm)}
+
+/* etiqueta do status: amarelo = esperando, escuro = andando bem, apagado = acabou sem compra */
+.pedido__selo{flex:none;padding:6px 12px;border-radius:var(--r-pilula);font-size:var(--t-xs);font-weight:700;text-align:center}
+.pedido__selo--pendente{background:var(--y);color:var(--tinta);box-shadow:0 0 0 1.5px var(--tinta)}
+.pedido__selo--ok{background:var(--fg);color:var(--bg)}
+.pedido__selo--fim{background:var(--s2);color:var(--m)}
+
+.pedido__itens{display:grid;gap:var(--e-1);margin:0;padding:0;list-style:none}
+.pedido__itens li{overflow-wrap:anywhere}
+.pedido__itens small{color:var(--m)}
+.pedido__mais{color:var(--m);font-size:var(--t-sm)}
+
+.pedido__info{display:grid;gap:var(--e-2);padding-top:var(--e-4);border-top:1px solid var(--line)}
+.pedido__info p{font-size:var(--t-sm);line-height:1.5;overflow-wrap:anywhere}
+.pedido__rastreio{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.pedido__pts{color:var(--m)}
+.pedido__pts b{color:var(--fg)}
+
+/* o caminho do pedido: uma pegada por passo; as já andadas ficam cheias, a de agora é amarela */
+.pedido__fluxo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--e-2);margin:0;padding:0;list-style:none}
+.pedido__fluxo li{display:grid;justify-items:start;gap:var(--e-2);padding-top:var(--e-3);border-top:3px solid var(--line);color:var(--m);font-size:var(--t-xs);font-weight:700;line-height:1.2}
+.pedido__fluxo i{display:block;width:10px;height:22px;background:currentColor;opacity:.35;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.5 2.8 8 17.5'%3E%3Cpath d='M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9zM8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6.5 2.8 8 17.5'%3E%3Cpath d='M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9zM8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pedido__fluxo li.feito{border-color:var(--fg);color:var(--fg)}
+.pedido__fluxo li.feito i{opacity:1}
+.pedido__fluxo li.atual{border-color:var(--y);color:var(--fg);box-shadow:0 -3px 0 var(--tinta) inset}
+.pedido__fluxo li.atual i{opacity:1;background:var(--y);filter:drop-shadow(0 0 0 var(--tinta)) drop-shadow(0 0 1px var(--tinta))}
+
+.pedido__rodape{display:grid;gap:var(--e-3);margin-top:var(--e-1)}
+.pedido__total{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e-3)}
+.pedido__total span{color:var(--m);font-size:var(--t-sm);font-weight:700}
+.pedido__total b{font:400 var(--t-xl)/1 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.pedido .btn{width:100%}
+
+/* pedido que acabou sem compra: fica mais discreto */
+.pedido--fim{opacity:.78}
+
+@media (max-width:380px){
+  .pedido{padding:var(--e-4)}
+  .pedido__fluxo{gap:var(--e-1)}
+}
+
+/* cancelar pedido ou reserva: botão discreto, sem competir com o do WhatsApp */
+.pedido__cancelar{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 var(--e-4);border-radius:var(--r-pilula);color:var(--err);font-size:var(--t-sm);font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:3px;transition:background var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.pedido__cancelar--neutro{color:var(--m)}
+@media (hover:hover){.pedido__cancelar:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+.pedido__cancelar:active{background:color-mix(in srgb,currentColor 14%,transparent);transform:scale(.97);transition-duration:var(--toque-in)}
+.pedido__cancelar:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+/* caixa de confirmação (cancelar) */
+.confirmar{margin:auto;width:min(calc(100vw - 32px),420px);max-width:none;padding:0;border:0;border-radius:var(--r-card);background:var(--s1);color:var(--fg);box-shadow:0 24px 60px #14141466}
+.confirmar::backdrop{background:#141414b3}
+.confirmar__caixa{display:grid;gap:var(--e-4);padding:var(--e-6) var(--e-5) var(--e-5)}
+.confirmar h2{font:400 var(--t-2xl)/1.1 var(--fonte-titulo);color:var(--hl);overflow-wrap:anywhere}
+.confirmar p{color:var(--m);line-height:1.5}
+.confirmar__botoes{display:grid;grid-template-columns:1fr 1fr;gap:var(--e-3);margin-top:var(--e-2)}
+.confirmar__botoes .btn{width:100%;padding:0 var(--e-3)}
+
+/* ================= GRUPOS: em andamento, concluídos e cancelados ================= */
+.c-grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:var(--r-pilula);background:var(--s2)}
+.c-grupos button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:6px 4px;border-radius:var(--r-pilula);color:var(--m);font-size:var(--t-xs);font-weight:700;line-height:1.15;text-align:center;transition:background var(--d-normal),color var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.c-grupos button b{font:400 var(--t-lg)/1 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.c-grupos button[aria-pressed=true]{background:var(--y);color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
+@media (hover:hover){.c-grupos button[aria-pressed=false]:hover{background:color-mix(in srgb,var(--y) 40%,transparent);color:var(--fg)}}
+.c-grupos button:active{transform:scale(.96);transition-duration:var(--toque-in)}
+.c-grupos button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+/* cartão de pedido cancelado ou vencido: sem apagar o botão de comprar de novo */
+.pedido--cancelado{opacity:1}
+.pedido--cancelado .pedido__cod{color:var(--m)}
+.pedido__total--riscado b{color:var(--m);text-decoration:line-through}
+@media (max-width:380px){.c-grupos button{font-size:11px}}
+/* 5 etapas não cabem numa linha no celular: quebra em 3 por linha */
+@media (max-width:600px){.pedido__fluxo{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* data da retirada */
+.quando{padding:var(--e-4);border-radius:20px;background:var(--y);color:var(--tinta)}.quando p{font-size:var(--t-lg);font-weight:700}.quando span{font-size:var(--t-sm)}
+
+/* resumo da reserva: data grande, depois o dinheiro */
+.resumo{border:2px solid var(--y);border-radius:20px;overflow:hidden;margin:8px 0}.resumo__data{display:grid;padding:12px 16px;background:var(--y);color:var(--tinta)}.resumo__data b{font-size:var(--t-xl);text-transform:capitalize}.resumo__data span{font-size:var(--t-sm);font-weight:700}.resumo dl{margin:0;padding:8px 16px}.resumo dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.resumo dd{margin:0;font-weight:700}.resumo__falta{border-top:1px dashed var(--line);font-size:var(--t-lg);font-weight:700}.resumo--urgente{border-color:var(--err)}.resumo--urgente .resumo__data{background:var(--err);color:#fff}
+.prazo{display:grid;gap:8px;margin-top:8px}.prazo .atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:0}.prazo .atalhos button{min-height:48px}.prazo .atalhos [aria-pressed=true]{background:var(--fg);color:var(--bg)}.prazo label{display:grid;gap:6px;font-weight:700}.prazo input{width:100%;min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}

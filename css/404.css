@@ -1,0 +1,15 @@
+/* Emilly Calçados · 404.css · tela de página não encontrada */
+.e404{--azul:#0047BA;min-height:100svh;background:var(--y);color:var(--tinta);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px var(--pad-x) 112px}
+.e404__n{font:400 clamp(100px,32vw,240px)/.85 var(--fonte-titulo);letter-spacing:-.04em}
+.e404__trilha{position:relative;width:min(320px,100%);height:120px;margin:var(--e-4) 0}
+.e404__trilha i{position:absolute;width:30px;height:54px;background:var(--tinta);-webkit-mask:url("../img/pegada.svg") center/contain no-repeat;mask:url("../img/pegada.svg") center/contain no-repeat;opacity:0;animation:pisar .4s var(--ease-mola) forwards}
+.e404__trilha i:nth-child(1){left:4%;top:54px;rotate:75deg;animation-delay:.2s}
+.e404__trilha i:nth-child(2){left:24%;top:18px;rotate:80deg;scale:-1 1;animation-delay:.5s}
+.e404__trilha i:nth-child(3){left:45%;top:48px;rotate:70deg;animation-delay:.8s}
+.e404__trilha i:nth-child(4){left:65%;top:4px;rotate:50deg;scale:-1 1;animation-delay:1.1s}
+.e404__trilha i:nth-child(5){left:84%;top:-4px;rotate:35deg;animation-delay:1.4s}
+@keyframes pisar{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+.e404 h1{font-size:var(--t-3xl);margin-bottom:var(--e-3);max-width:14ch}
+.e404 p{max-width:32ch;margin-bottom:var(--e-6)}
+.e404__acoes{display:grid;gap:var(--e-3);width:min(320px,100%)}
+@media (prefers-reduced-motion:reduce){.e404__trilha i{opacity:1}}

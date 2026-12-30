@@ -1,0 +1,143 @@
+/* Tela de cupons do painel: busca, cartão fidelidade, filtro único e lista. */
+.cupons-admin__status{min-height:24px;margin:0 0 12px;color:var(--m);font-size:var(--t-sm)}
+.cupons-admin__status.ok{color:#1e7f45;font-weight:700}.cupons-admin__status.erro{color:var(--err);font-weight:700}
+.cupom-form input,.cupom-form select{width:100%;min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.cupom-form input:focus,.cupom-form select:focus{outline:3px solid color-mix(in srgb,var(--y) 70%,transparent);outline-offset:1px}
+.cupom-form{display:grid;gap:12px;margin:18px 0 22px;padding:18px;border-radius:var(--r-card);background:var(--s1);border:2px solid var(--line)}
+.cupom-form h2{margin:0;color:var(--hl);font-size:var(--t-xl)}
+.cupom-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cupom-form label{position:relative;display:grid;gap:6px;font-weight:700}.cupom-form__acoes{display:flex;gap:10px;flex-wrap:wrap}.cupom-form__acoes .btn{width:auto;margin:0}.cupom-form [role=alert]{margin:0;color:var(--err);font-weight:700}
+.cupons-admin__lista{list-style:none;padding:0;display:grid;gap:10px;margin:18px 0 0}
+.cupom{border-radius:18px;background:var(--s1);border:1.5px solid var(--line);overflow:hidden}
+.cupom__topo{display:grid;grid-template-columns:minmax(84px,auto) 1fr 48px;align-items:center;width:100%;min-height:76px;padding:0;text-align:left}
+.cupom__v{align-self:stretch;display:grid;place-content:center;padding:4px;text-align:center;white-space:nowrap;background:var(--y);color:var(--tinta);border-right:2px dashed var(--tinta);font:400 var(--t-md) var(--fonte-titulo)}
+.cupom__i{display:grid;padding:8px 12px;min-width:0}
+.cupom__i b{font-size:var(--t-lg);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupom__i span,.cupom__painel p{color:var(--m);font-size:var(--t-xs)}
+.cupom__mais{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--s2);font-weight:700;transition:rotate var(--d-lenta) var(--ease-mola),background var(--d-normal),color var(--d-normal)}
+.cupom.aberto .cupom__mais{rotate:90deg;background:var(--tinta);color:var(--y)}
+.cupom.off .cupom__v{background:var(--s2);color:var(--m)}
+.cupom.off .cupom__i b{color:var(--m)}
+/* gaveta: a altura cresce de 0 até o tamanho do conteúdo */
+.cupom__gaveta{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--d-lenta) var(--ease-saida),visibility 0s var(--d-lenta)}
+.cupom__gaveta>div{min-height:0;overflow:hidden}
+.cupom.aberto .cupom__gaveta{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--d-lenta) var(--ease-saida),visibility 0s}
+.cupom__painel{display:grid;padding:4px 12px 10px;border-top:1.5px solid var(--line);opacity:0;translate:0 -10px;transition:opacity var(--d-normal),translate var(--d-lenta) var(--ease-mola)}
+.cupom.aberto .cupom__painel{opacity:1;translate:0 0}
+.cupom__painel p{padding:8px 0}
+.chave{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0;font-weight:700;border-bottom:1px solid var(--line)}
+.chave i{width:48px;height:28px;border-radius:99px;background:var(--m);position:relative;transition:background var(--d-normal)}
+.chave i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate var(--d-normal) var(--ease-mola)}
+.chave[aria-checked=true] i{background:var(--tinta);box-shadow:0 0 0 2px var(--y)}
+.chave[aria-checked=true] i::after{translate:20px;background:var(--y)}
+.cupom__acoes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding-top:10px}
+.cupom__acoes button{min-height:44px;border-radius:99px;background:var(--s2);font-size:13px;font-weight:700}
+.cupom__acoes .perigo{color:var(--err)}
+.cupons-admin__vazio{padding:26px 0;color:var(--m)}
+@media(max-width:560px){.cupom-form__grid{grid-template-columns:1fr}}
+
+.cupom.oculto .cupom__v{background:var(--tinta);color:var(--y);border-color:var(--y)}
+.selo{justify-self:start;padding:2px 10px;border-radius:99px;background:var(--s2);font-size:var(--t-xs);font-weight:700}
+
+/* Tela "Cupom dos pontos" */
+.rgd{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg)}
+.rgd[open]{animation:rg-sobe .3s var(--ease-saida)}@keyframes rg-sobe{from{translate:0 24px;opacity:0}}
+.rgd__corpo{max-width:480px;margin:auto;padding:24px 16px calc(48px + env(safe-area-inset-bottom,0px));display:grid;gap:32px}
+.rgd header{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.rgd h1{font:400 var(--t-3xl)/1.1 var(--fonte-titulo);color:var(--hl)}
+.rgd header button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:700}
+.rgd h2{font:700 var(--t-lg) var(--fonte-texto);margin:0 0 12px}
+.rgd .bilhete{border-radius:28px;overflow:hidden;background:var(--y);color:var(--tinta)}
+.rgd .topo{display:grid;justify-items:center;gap:12px;padding:24px 16px}
+.rgd .tipo{display:flex;padding:4px;border-radius:99px;background:#14141418}
+.rgd .tipo button{min-height:44px;padding:0 20px;border-radius:99px;font-weight:700}
+.rgd .tipo [aria-pressed=true]{background:var(--tinta);color:var(--y)}
+.rgd .num{display:flex;align-items:center;justify-content:space-between;width:100%}
+.rgd .num button{width:52px;height:52px;border-radius:50%;border:2px solid var(--tinta);font-size:24px;font-weight:700}
+.rgd .num b{font:400 clamp(40px,14vw,76px)/1 var(--fonte-titulo);white-space:nowrap}
+.rgd .base{padding:20px 16px;background:var(--tinta);color:#fff;text-align:center;font-weight:700;border-top:4px dashed var(--bg)}
+.rgd .qtd{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:99px;border:1.5px solid var(--line);background:var(--s1)}
+.rgd .qtd button{width:56px;height:56px;border-radius:50%;background:var(--s2);font-size:24px;font-weight:700}
+.rgd .qtd div{display:grid;justify-items:center}.rgd .qtd b{font:400 var(--t-2xl) var(--fonte-titulo)}.rgd .qtd span{color:var(--m);font-size:var(--t-sm)}
+.rgd .op{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rgd .op button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--s1);font-weight:700}
+.rgd .op [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--y)}
+.rgd .outro{width:100%;min-height:52px;margin-top:8px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--s1);color:var(--fg);font:inherit}
+.rgd__nota{margin:0;color:var(--m);font-size:var(--t-sm)}.rgd__erro{margin:0;color:var(--err);font-weight:700}.rgd__erro:empty{display:none}
+.rgd .bate{animation:rg-bate .35s var(--ease-mola)}@keyframes rg-bate{40%{scale:1.12}}
+@media(prefers-reduced-motion:reduce){.rgd,.rgd .bate{animation:none!important}}
+/* com a tela aberta, só ela rola: a página de trás fica parada */
+html:has(.rgd[open]){overflow:hidden}
+.rgd{height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* interruptor dentro do formulário de criar/editar */
+.cupom-form .chave{display:flex;gap:12px;padding:6px 0}
+.cupom-form .chave span{display:grid;flex:1}
+.cupom-form .chave small{color:var(--m);font-weight:500;font-size:var(--t-xs)}
+.cupom-form .chave i{flex:none}
+.cupom-form .chave input{position:absolute;opacity:0;width:1px;min-height:0;padding:0}
+.chave input:checked+i{background:var(--tinta);box-shadow:0 0 0 2px var(--y)}
+.chave input:checked+i::after{translate:20px;background:var(--y)}
+.cupom-form .chave:has(input:focus-visible){outline:3px solid var(--y)}
+.cupom__v{transition:background var(--d-normal),color var(--d-normal)}
+
+/* título com os dois botões: pesquisar e novo */
+.cab-c{position:relative;display:flex;align-items:center;gap:8px;min-height:56px}
+.cupons-admin .cab-c h1{flex:1;margin:0;font-size:var(--t-3xl)}
+.redondo{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--s2);transition:transform var(--toque-in)}
+.redondo:active{transform:scale(var(--toque-escala))}
+.redondo--novo{background:var(--y);color:var(--tinta)}
+.cab-c svg,.pontos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* a busca nasce do botão da lupa e cobre o título */
+.busca-c{position:absolute;z-index:2;top:4px;right:56px;width:48px;height:48px;display:flex;align-items:center;overflow:hidden;border-radius:var(--r-pilula);background:var(--s2);transition:width var(--d-lenta) var(--ease-saida),right var(--d-lenta) var(--ease-saida)}
+.busca-c input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--fg);font:inherit;padding:0;outline:0}
+.busca-c button{flex:none;display:grid;place-items:center;width:48px;height:48px}
+.busca-c [data-fecha],.busca-c input{visibility:hidden;width:0}
+.busca-c.aberta{right:0;width:100%;box-shadow:inset 0 0 0 2px var(--fg)}
+.busca-c.aberta input,.busca-c.aberta [data-fecha]{visibility:visible;width:auto}
+.busca-c.aberta [data-fecha]{width:48px}
+/* cupom dos pontos: cartão fidelidade, um ponto por par até ganhar o cupom */
+.fid{display:grid;gap:16px;width:100%;margin:16px 0;padding:20px;border-radius:28px;background:var(--noite);color:var(--noite-fg);border:1px solid var(--line);text-align:left;transition:transform var(--toque-in)}
+.fid:active{transform:scale(.98)}
+.fid__topo{display:flex;align-items:center;gap:16px}
+.fid__moeda{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--y);color:var(--tinta);font:400 var(--t-lg)/1 var(--fonte-titulo);box-shadow:0 0 0 4px var(--noite),0 0 0 6px var(--y)}
+.fid__t{flex:1;display:grid;gap:2px}
+.fid__t b{font:400 var(--t-lg)/1.2 var(--fonte-titulo)}
+.fid__t small{color:var(--noite-m);font-size:var(--t-sm)}
+.fid__acao{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #ffffff26;color:var(--y);font-weight:700;font-size:var(--t-sm)}
+.fid__acao svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* filtro: uma peça só, com o marcador amarelo que desliza até a escolha */
+.um-filtro{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.um-filtro__marca{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:20px;background:var(--y);transform:translateX(calc(var(--pos,0)*100%));transition:transform var(--d-lenta) var(--ease-saida)}
+.um-filtro button{position:relative;display:grid;justify-items:center;gap:4px;min-width:0;padding:10px 0;color:var(--m);font-size:11px;font-weight:700}
+.um-filtro b{font:400 var(--t-xl)/1 var(--fonte-titulo);color:var(--fg)}
+.um-filtro button[aria-pressed=true],.um-filtro button[aria-pressed=true] b{color:var(--tinta)}
+.um-filtro button:active b{transform:scale(.85)}
+.cab-c__vaga{width:48px;flex:none}
+.cupons-admin__status{margin-top:12px}
+.cupons-admin__lista{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.busca-c,.um-filtro__marca{transition:none}}
+/* botão +: gira com mola, solta um anel amarelo e vira × enquanto o formulário está aberto */
+.redondo--novo{position:relative;transition:transform var(--toque-in),background var(--d-normal),color var(--d-normal)}
+.redondo--novo svg{transition:rotate var(--d-lenta) var(--ease-mola)}
+.redondo--novo.aberto{background:var(--tinta);color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.redondo--novo.aberto svg{rotate:135deg}
+.redondo--novo::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--y);opacity:0;pointer-events:none}
+.redondo--novo.aberto::after{animation:anel .6s var(--ease-saida)}
+@keyframes anel{from{opacity:1}to{opacity:0;scale:1.7}}
+.cupons-admin.buscando :is(#fid,.um-filtro){display:none}
+@media(prefers-reduced-motion:reduce){.redondo--novo svg{transition:none}.redondo--novo.aberto::after{animation:none}}
+#form{scroll-margin-top:var(--topo,100px)}
+#form .cupom-form{margin:8px 0 0;animation:form-abre .35s var(--ease-saida)}
+@keyframes form-abre{from{opacity:0;translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){#form .cupom-form{animation:none}}
+/* edição: continuação do próprio card, abre e fecha como a gaveta dos três pontinhos */
+.cupom__edita{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--d-lenta) var(--ease-saida),visibility 0s var(--d-lenta)}
+.cupom__edita>div{min-height:0;overflow:hidden}
+.cupom__edita.aberta{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--d-lenta) var(--ease-saida),visibility 0s}
+.cupom__edita .cupom-form{margin:12px 0 0;padding:14px 3px 4px;border:0;border-top:2px dashed var(--line);border-radius:0;background:none;opacity:0;translate:0 -12px;transition:opacity var(--d-normal),translate var(--d-lenta) var(--ease-mola)}
+.cupom__edita.aberta .cupom-form{opacity:1;translate:0 0}
+.cupom__acoes [data-a=editar][aria-expanded=true]{background:var(--tinta);color:var(--y)}
+@media(prefers-reduced-motion:reduce){.cupom__edita,.cupom__edita .cupom-form{transition:none}}
+/* lista colada nos filtros; o aviso só ocupa espaço quando tem texto */
+.cupons-admin__status{min-height:0;margin:8px 0 0}
+.cupons-admin__status:empty{margin:0}
+.cupons-admin__lista{margin-top:10px}

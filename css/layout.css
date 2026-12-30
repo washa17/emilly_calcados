@@ -1,0 +1,165 @@
+/* Emilly Calçados · layout.css
+   Estruturas presentes em todas as telas: cabeçalho, menu, rodapé e barra inferior. */
+
+/* ---------- Cabeçalho ---------- */
+.nav{--nav-pl:var(--e-5);--nav-pr:var(--e-2);--nav-pv:var(--e-2);position:fixed;top:14px;left:3vw;right:3vw;z-index:var(--z-nav);display:flex;flex-direction:column;padding:var(--nav-pv) var(--nav-pr) var(--nav-pv) var(--nav-pl);border-radius:var(--r-pilula);transition:box-shadow var(--d-lenta) var(--ease-suave)}
+.nav__linha{display:flex;align-items:center;justify-content:space-between;min-width:0}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--s1) var(--nav-opac,80%),transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);pointer-events:none}
+.nav--solido{box-shadow:0 12px 32px #0003}
+
+/* cabeçalho que se expande: segunda linha com filtros rápidos (loja). Abre ao rolar para cima, fecha ao rolar para baixo. */
+.nav--filtros{border-radius:28px;padding-bottom:0}
+.nav--filtros .nav__linha{padding-bottom:var(--nav-pv)}   /* 28px = metade da altura fechada: continua pílula e, aberto, vira cartão. O respiro de baixo fica com a linha principal (fechado) e com a faixa (aberto) */
+.nav__expande{display:grid;grid-template-rows:0fr;margin:0 calc(var(--nav-pr) * -1) 0 calc(var(--nav-pl) * -1);visibility:hidden;transition:grid-template-rows var(--d-lenta) var(--ease-troca),visibility 0s var(--d-lenta)}
+.nav__expande-in{min-height:0;overflow:hidden}
+.nav--filtros-aberta .nav__expande{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--d-lenta) var(--ease-saida),visibility 0s}
+.nav:has(.nav__mais.aberto) .nav__expande{grid-template-rows:0fr;visibility:hidden;transition-duration:var(--d-normal)}
+@media (prefers-reduced-motion:reduce){.nav__expande,.nav--filtros-aberta .nav__expande{transition:none}}
+
+.nav__logo{display:flex;align-items:center;gap:var(--e-3);font:400 var(--t-lg)/1 var(--fonte-titulo);text-transform:uppercase;white-space:nowrap}
+.nav__mono{width:30px;height:30px;flex:none;background:var(--hl);-webkit-mask:url("../img/monograma.png") center/contain no-repeat;mask:url("../img/monograma.png") center/contain no-repeat;transition:transform var(--d-lenta) var(--ease-mola)}
+@media (hover:hover){.nav__logo:hover .nav__mono{transform:rotate(-24deg) scale(1.08)}}
+.nav__logo:active .nav__mono{transform:rotate(-24deg) scale(.92);transition-duration:var(--toque-in)}
+
+.nav__menu{display:flex;gap:var(--e-1)}
+.nav__menu a{padding:var(--e-2) var(--e-4);border-radius:var(--r-pilula);font-size:var(--t-sm);transition:background var(--d-normal),color var(--d-normal)}
+@media (hover:hover){.nav__menu a:hover{background:var(--y);color:var(--tinta)}}
+.nav__menu a[aria-current=page],.nav__menu a:active{background:var(--y);color:var(--tinta)}
+
+.nav__acoes{display:flex;gap:6px;align-items:center}
+.nav__botao{font-size:var(--t-sm);padding:var(--e-2) var(--e-4);border-radius:var(--r-pilula);background:var(--s2);transition:background var(--d-normal),color var(--d-normal)}
+@media (hover:hover){.nav__botao:hover{background:var(--tinta);color:var(--y)}}
+.nav__botao{transition:background var(--d-normal),color var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.nav__botao:active{background:var(--tinta);color:var(--y);transform:scale(.95);transition-duration:var(--toque-in)}
+.nav__botao--destaque{background:var(--y);color:var(--tinta);font-weight:700;box-shadow:0 0 0 2px var(--tinta)}
+@media (hover:hover){.nav__botao--destaque:hover{background:var(--tinta);color:var(--y)}}
+.nav__botao--destaque:active{background:var(--tinta);color:var(--y)}
+
+.nav__burger{display:none;min-height:44px;padding:0 var(--e-5);border-radius:var(--r-pilula);background:var(--y);color:var(--tinta);font-weight:700;font-size:var(--t-sm);box-shadow:0 0 0 2px var(--tinta);transition:transform var(--d-rapida) var(--ease-suave),background var(--d-normal),color var(--d-normal)}
+.nav__burger:active{transform:scale(.93);background:var(--tinta);color:var(--y);transition-duration:var(--toque-in)}
+.nav__mais{display:none}
+
+.contador[hidden]{display:none}
+.contador{display:inline-block;background:var(--y);color:var(--tinta);border-radius:20px;padding:0 7px;font-size:var(--t-xs);margin-left:var(--e-1);font-weight:700;min-width:20px;text-align:center}
+.contador--pulso,.tabbar__contador--pulso{animation:pulso .5s var(--ease-mola)}
+@keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* telas médias: o cabeçalho ficava apertado entre 861px e 1180px */
+@media (min-width:861px) and (max-width:1180px){
+  .nav{--nav-pl:var(--e-4)}
+  .nav__logo{font-size:15px}
+  .nav__mono{width:26px;height:26px}
+  .nav__menu a{padding:var(--e-2);font-size:12.5px}
+  .nav__botao{padding:var(--e-2) var(--e-3);font-size:13px}
+  .nav__acoes a[href*="busca"]{display:none}
+}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:color-mix(in srgb,var(--noite) var(--rodape-opac,84%),transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--noite-fg);padding:var(--e-9) var(--pad-x) var(--e-7);overflow:hidden;border-top:1px solid var(--line)}
+.rodape__marca{font:400 clamp(34px,11.2vw,240px)/.95 var(--fonte-titulo);text-transform:uppercase;color:var(--y);margin-bottom:var(--e-8);letter-spacing:-.02em}
+.rodape__marca .linha{display:block;white-space:nowrap;overflow:hidden;padding:.1em 0 .24em;margin:-.1em 0 -.24em}
+.rodape__marca .letra{display:inline-block}
+.rodape__grade{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--e-6)}
+.rodape a,.rodape p{display:block;color:var(--noite-m);margin:6px 0;font-size:var(--t-sm)}
+.rodape a{width:fit-content;background:linear-gradient(var(--y),var(--y)) 0 100%/0 2px no-repeat;transition:background-size var(--d-lenta) var(--ease-saida),color var(--d-normal)}
+@media (hover:hover){.rodape a:hover{color:var(--noite-fg);background-size:100% 2px}}
+.rodape a:active{color:var(--noite-fg);background-size:100% 2px;transition-duration:var(--toque-in)}
+.rodape h4{margin-bottom:var(--e-3);color:var(--y);font:400 var(--t-md)/1 var(--fonte-titulo);text-transform:uppercase}
+
+/* ---------- Barra de navegação inferior (só no celular) ---------- */
+.tabbar{display:none}
+
+/* ---------- Celular ---------- */
+@media (max-width:860px){
+  .nav{--nav-pl:var(--e-4);--nav-pr:6px;--nav-pv:6px}
+  .nav__logo{font-size:15px;gap:var(--e-2)}
+  .nav__mono{width:26px;height:26px}
+  .nav__botao{display:none}
+  .nav__burger{display:block}
+  .nav__menu{display:none}
+
+  /* "Mais": tela cheia com o que não está na barra inferior nem na loja */
+  .nav__mais{position:fixed;inset:0;z-index:-1;display:flex;background:var(--bg);flex-direction:column;justify-content:center;gap:var(--e-2);padding:84px 8vw calc(var(--e-6) + env(safe-area-inset-bottom,0px));overflow-y:auto;border-radius:0 0 var(--r-grande) var(--r-grande);
+    transform:translateY(-105%);visibility:hidden;transition:transform var(--d-lenta) var(--ease-troca),visibility 0s .5s}
+  .nav__mais.aberto{transform:none;visibility:visible;transition:transform var(--d-lenta) var(--ease-troca),visibility 0s}
+  .nav__mais>a{display:flex;align-items:center;padding:var(--e-4) 0;border-bottom:1px solid var(--line);
+    font:400 min(7.6vw,60px)/1.05 var(--fonte-titulo);text-transform:uppercase;color:var(--hl);
+    opacity:0;transform:translateY(24px);transition:opacity var(--d-lenta) var(--ease-saida),transform var(--d-lenta) var(--ease-saida),color var(--d-normal)}
+  .nav__mais>a:hover,.nav__mais>a:active{color:var(--m)}
+  .nav__mais.aberto>a{opacity:1;transform:none}
+  .nav__mais.aberto>a:nth-child(1){transition-delay:.12s}.nav__mais.aberto>a:nth-child(2){transition-delay:.17s}.nav__mais.aberto>a:nth-child(3){transition-delay:.22s}
+  
+  /* toque no link: responde na hora e o texto avança */
+  .nav__mais.aberto>a:active{transform:translateX(10px);color:var(--m);transition-delay:0s;transition-duration:var(--toque-in)}
+  body:has(.nav__mais.aberto) .tabbar{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+
+  .rodape{padding-bottom:120px}
+  .rodape__grade{grid-template-columns:1fr}
+
+  /* barra inferior */
+  .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:var(--z-tab);
+    width:min(calc(100vw - 24px),400px);height:64px;display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--r-pilula);
+    background:var(--tab-bg);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid var(--tab-borda);box-shadow:0 14px 34px var(--tab-sombra);
+    transition:transform var(--d-lenta) var(--ease-saida),opacity var(--d-normal)}
+  .tabbar--oculta{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+  .tabbar :focus-visible{outline-offset:-3px}
+  .tabbar__ind{position:absolute;top:-1px;left:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--y);box-shadow:0 0 0 .5px var(--tinta);transform:translateX(var(--x,0px));transition:transform var(--d-lenta) var(--ease-mola);pointer-events:none}
+  .tabbar__item{position:relative;display:grid;place-items:center;align-content:center;height:62px;border-radius:var(--r-pilula);color:var(--tab-icone);transition:color var(--d-normal),background var(--d-normal)}
+  @media (hover:hover){.tabbar__item:hover{color:var(--tab-hover)}}
+  .tabbar__item:active{color:var(--tab-hover);transition-duration:var(--toque-in)}
+  .tabbar__item[aria-current=page]{color:var(--tab-ativo)}
+  .tabbar__item.tabbar__item--toque{color:var(--tab-ativo)}
+  .tabbar__item--toque svg{transform:scale(.86)}
+  .tabbar__item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:transform var(--d-lenta) var(--ease-mola)}
+  .tabbar__item:active svg{transform:scale(.86)}
+  .tabbar__item span{position:absolute;bottom:9px;color:var(--tab-rotulo);font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:0;transform:translateY(4px);transition:opacity var(--d-normal),transform var(--d-normal)}
+  .tabbar__item[aria-current=page] svg{transform:translateY(-7px)}
+  .tabbar__item[aria-current=page] span{opacity:1;transform:none}
+  .tabbar__item[aria-current=page] svg :is(path,circle){stroke-dasharray:1;animation:tabbar-desenhar .6s .05s var(--ease-saida) both}
+  @keyframes tabbar-desenhar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .tabbar__corpo{fill:transparent;transition:fill var(--d-normal)}
+  .tabbar__item.tem .tabbar__corpo{fill:currentColor;fill-opacity:.16}
+  .tabbar__contador{position:absolute;top:10px;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--y);color:var(--tinta);box-shadow:0 0 0 1px var(--tinta);font:700 10px/16px var(--fonte-texto);text-align:center;transition:transform var(--d-normal) var(--ease-mola)}
+  .tabbar__item[aria-current=page] .tabbar__contador{transform:translateY(-7px)}
+  .tabbar__contador[data-z="0"]{display:none}
+}
+/* volta ao painel (só aparece para a equipe) */
+.nav__loja{min-height:40px;display:grid;place-items:center;padding:0 14px;border-radius:999px;background:var(--tinta);color:var(--y);font-size:13px;font-weight:700;white-space:nowrap}
+
+/* ---------- Conta da equipe no celular: "Modo loja" + "Mais" cabendo na mesma linha ---------- */
+@media (max-width:860px){
+  .nav__linha{gap:var(--e-2)}
+  .nav__logo{min-width:0}
+  .nav__acoes{flex:none;gap:var(--e-2)}
+  .nav__linha:has(.nav__loja) .nav__logo{font-size:13px}
+  .nav__linha:has(.nav__loja) .nav__logo>span:last-child{white-space:normal;width:min-content;line-height:1.1}
+  .nav__loja{min-height:44px;padding:0 var(--e-4)}
+  .nav__burger{padding:0 var(--e-4)}
+}
+@media (max-width:345px){
+  .nav__linha:has(.nav__loja) .nav__logo{font-size:11px}
+  .nav__loja,.nav__burger{padding:0 var(--e-3)}
+}
+/* painel: bolinha vermelha na aba Loja (site desativado) */
+.bola{position:relative;display:inline-block;width:11px;height:11px;margin-left:6px;border-radius:50%;background:#B3261E;border:2px solid #fff;box-sizing:border-box;animation:bola-entra .5s cubic-bezier(.34,1.56,.64,1) both}
+.bola::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #B3261E;animation:bola-onda 1.4s .5s 3 ease-out both}
+.tabbar__item .bola{position:absolute;top:10px;left:calc(50% + 7px);margin:0;transition:transform var(--d-normal) var(--ease-mola)}
+.tabbar__item[aria-current=page] .bola{transform:translateY(-7px)}
+@keyframes bola-entra{from{scale:0}}
+@keyframes bola-onda{from{opacity:.8}to{scale:2.6;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bola,.bola::after{animation:none}.bola::after{opacity:0}}
+
+/* ---------- cabeçalho mais fino ---------- */
+.nav{top:10px;--nav-pv:4px}
+.nav .nav__mono{width:22px;height:22px}
+.nav .nav__burger,.nav .nav__loja,.nav .nav__icone{position:relative;min-height:36px;height:36px}
+.nav .nav__icone{width:36px}
+/* o botão fica menor na tela, mas a área de toque continua grande */
+.nav .nav__burger::after,.nav .nav__loja::after,.nav .nav__icone::after{content:"";position:absolute;inset:-4px}
+/* botões "Mais" e "Modo loja" mais baixos (área de toque continua com 44px) */
+.nav .nav__burger,.nav .nav__loja{min-height:30px;height:30px;font-size:12px}
+.nav .nav__burger::after,.nav .nav__loja::after{inset:-7px -4px}
+/* o cabeçalho mantém a altura de antes, mesmo com os botões menores */
+.nav:has(.nav__burger) .nav__linha{min-height:36px}
+.nav.nav--filtros:has(.nav__burger) .nav__linha{min-height:40px}

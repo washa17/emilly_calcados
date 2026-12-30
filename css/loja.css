@@ -1,0 +1,153 @@
+/* Emilly Calçados · loja.css — tela da loja (busca, faixa de atalhos, resultado e folha de filtros) */
+
+[hidden]{display:none!important}
+
+/* ================= TOPO ================= */
+/* --topo-nav: espaço do cabeçalho com a segunda linha (filtros) aberta */
+.loja{--topo-nav:136px}
+.loja__topo{position:relative;isolation:isolate;overflow:hidden;padding:calc(var(--topo-nav) + var(--e-6)) var(--pad-x) var(--e-6)}
+.loja h1{position:relative;z-index:1;font-size:var(--t-d2);color:var(--hl)}
+
+/* número gigante: aparece atrás do título quando a pessoa escolhe uma numeração */
+.loja__tam{position:absolute;z-index:-1;right:calc(var(--pad-x) * -.4);bottom:-.14em;font:400 clamp(150px,34vw,440px)/.8 var(--fonte-titulo);color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--fg) 22%,transparent);pointer-events:none;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(12%);transition:opacity var(--d-lenta),transform var(--d-longa) var(--ease-saida)}
+.loja__tam.on{opacity:1;transform:none}
+
+/* ---------- campo de busca ---------- */
+.busca{position:relative;z-index:1;display:flex;align-items:center;gap:var(--e-2);max-width:640px;margin-top:var(--e-6);padding:0 var(--e-2) 0 var(--e-5);background:var(--s1);border:2px solid var(--fg);border-radius:var(--r-pilula);transition:border-color var(--d-normal),box-shadow var(--d-normal)}
+.busca:focus-within{border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 22%,transparent)}
+.busca__lupa{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.busca input{flex:1;min-width:0;height:54px;border:0;outline:0;background:transparent;color:var(--fg);font:500 var(--t-md) var(--fonte-texto)}
+.busca input::placeholder{color:var(--m);opacity:1}
+.busca input::-webkit-search-cancel-button,.busca input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.busca__limpar{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--s2);transition:transform var(--d-rapida) var(--ease-suave),background var(--d-normal),color var(--d-normal)}
+.busca__limpar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.busca__limpar:active{transform:scale(var(--toque-escala));background:var(--y);color:var(--tinta);transition-duration:var(--toque-in)}
+@media (hover:hover){.busca__limpar:hover{background:var(--y);color:var(--tinta)}}
+
+/* ================= CHIP (usado na faixa e na folha) ================= */
+.chip{flex:none;display:inline-flex;align-items:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-4);border-radius:var(--r-pilula);border:1.5px solid var(--line);background:var(--s1);color:var(--fg);font-size:var(--t-sm);font-weight:700;white-space:nowrap;transition:background var(--d-normal),color var(--d-normal),border-color var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+@media (hover:hover){.chip:hover{border-color:var(--fg)}}
+.chip:active{transform:scale(var(--toque-escala));background:var(--toque-leve);border-color:var(--fg);transition-duration:var(--toque-in)}
+.chip[aria-pressed=true],.chip--ativo{background:var(--y);color:var(--tinta);border-color:var(--tinta);box-shadow:0 0 0 1.5px var(--tinta)}
+.chip[aria-pressed=true]:active,.chip--ativo:active{background:var(--toque-amarelo)}
+.chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+/* ================= FAIXA RÁPIDA =================
+   Mora dentro do cabeçalho (segunda linha, ver header.js e layout.css).
+   Aparece descendo do cabeçalho ao rolar para cima; some ao rolar para baixo. */
+.faixa{display:flex;align-items:center;gap:var(--e-2);padding:var(--nav-pv,var(--e-2)) 0 var(--nav-pv,var(--e-2)) var(--nav-pl,var(--e-4));box-shadow:inset 0 1px 0 var(--line)}
+
+.faixa__filtrar{flex:none;display:inline-flex;align-items:center;gap:var(--e-2);min-height:44px;padding:0 var(--e-5) 0 var(--e-4);border-radius:var(--r-pilula);background:var(--tinta);color:var(--y);border:1px solid var(--line);font-weight:700;font-size:var(--t-sm);transition:transform var(--d-rapida) var(--ease-suave),background var(--d-normal)}
+.faixa__filtrar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.faixa__filtrar:active{transform:scale(var(--toque-escala));background:var(--toque-tinta);transition-duration:var(--toque-in)}
+.faixa__badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--y);color:var(--tinta);font-size:var(--t-xs);line-height:22px;text-align:center;box-shadow:0 0 0 1.5px var(--tinta)}
+.faixa__badge.pulso{animation:pulso .5s var(--ease-mola)}
+
+/* os itens descem um a um quando a faixa abre */
+@keyframes faixa-desce{from{opacity:0;transform:translateY(-14px)}}
+.nav--filtros-aberta .faixa__filtrar,
+.nav--filtros-aberta .faixa__lista>.chip{animation:faixa-desce .55s var(--ease-saida) backwards;animation-delay:calc(var(--i,0) * 45ms + 90ms)}
+.faixa__lista>.chip:nth-child(1){--i:1}.faixa__lista>.chip:nth-child(2){--i:2}.faixa__lista>.chip:nth-child(3){--i:3}
+.faixa__lista>.chip:nth-child(4){--i:4}.faixa__lista>.chip:nth-child(5){--i:5}.faixa__lista>.chip:nth-child(6){--i:6}
+@media (prefers-reduced-motion:reduce){
+  .nav--filtros-aberta .faixa__filtrar,.nav--filtros-aberta .faixa__lista>.chip{animation:none}
+}
+
+.faixa__lista{flex:1;min-width:0;display:flex;align-items:center;gap:var(--e-2);overflow-x:auto;padding:var(--e-1) 28px var(--e-1) 0;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.faixa__lista::-webkit-scrollbar{display:none}
+.faixa__ativos{display:contents}
+.faixa__limpar{flex:none;min-height:44px;padding:0 var(--e-3);font-size:var(--t-sm);font-weight:700;color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.faixa__limpar:active{opacity:.6}
+
+/* ================= RESULTADO ================= */
+.resultado{padding:var(--e-5) var(--pad-x) var(--pad-secao);min-height:70vh}
+.resultado__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e-4);margin-bottom:var(--e-5)}
+.resultado__contagem{font-weight:700;font-variant-numeric:tabular-nums}
+.resultado__contagem span{color:var(--m);font-weight:500}
+
+.ordem{position:relative;display:block}
+.ordem select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 var(--e-7) 0 var(--e-4);border-radius:var(--r-pilula);border:1.5px solid var(--line);background:var(--s1);color:var(--fg);font:700 var(--t-sm) var(--fonte-texto);cursor:pointer;transition:border-color var(--d-normal)}
+@media (hover:hover){.ordem select:hover{border-color:var(--fg)}}
+.ordem::after{content:"";position:absolute;right:var(--e-4);top:50%;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+/* ---------- nada encontrado / erro ---------- */
+.vazio-loja{grid-column:1/-1;display:grid;justify-items:start;gap:var(--e-4);max-width:520px;padding:var(--e-7) 0}
+.vazio-loja__pegadas{display:flex;gap:var(--e-2);margin-bottom:var(--e-2)}
+.vazio-loja__pegadas svg{width:22px;height:48px;fill:var(--m);opacity:.35}
+.vazio-loja__pegadas svg:nth-child(2){margin-top:var(--e-4)}
+.vazio-loja h2{font-size:var(--t-d3);color:var(--hl)}
+.vazio-loja p{color:var(--m)}
+
+/* a grade de cards e o card compacto (celular: 2 por linha) ficam em components.css, pois a loja e os favoritos usam os dois */
+
+/* ================= FOLHA DE FILTROS ================= */
+.folha{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--fg);overflow:hidden}
+.folha::backdrop{background:#000a;opacity:0;transition:opacity var(--d-normal)}
+.folha.visivel::backdrop{opacity:1}
+
+.folha__painel{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:90dvh;background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:0 -16px 48px #0005;transform:translateY(100%);transition:transform var(--d-normal) var(--ease-troca)}
+.folha.visivel .folha__painel{transform:none;transition-duration:var(--d-lenta);transition-timing-function:var(--ease-saida)}
+
+.folha__alca{align-self:center;width:44px;height:5px;margin-top:var(--e-3);border-radius:3px;background:var(--line)}
+.folha__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e-4);padding:var(--e-3) var(--e-5) var(--e-3)}
+.folha__topo h2{font-size:var(--t-2xl);color:var(--hl)}
+.folha__fechar{min-height:44px;padding:0 var(--e-5);border-radius:var(--r-pilula);background:var(--s2);font-weight:700;font-size:var(--t-sm);transition:transform var(--d-rapida) var(--ease-suave),background var(--d-normal),color var(--d-normal)}
+.folha__fechar:active{transform:scale(var(--toque-escala));background:var(--y);color:var(--tinta);transition-duration:var(--toque-in)}
+@media (hover:hover){.folha__fechar:hover{background:var(--y);color:var(--tinta)}}
+
+.folha__corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--e-2) var(--e-5) var(--e-5);display:grid;gap:var(--e-6);align-content:start}
+.grupo{border:0;padding:0;min-width:0}
+.grupo legend{padding:0;margin-bottom:var(--e-3);font-weight:700;font-size:var(--t-lg)}
+.opcoes{display:flex;flex-wrap:wrap;gap:var(--e-2)}
+
+/* régua de numeração: a mesma da tela inicial, agora para escolher o número */
+.regua-f{position:relative;display:flex;overflow-x:auto;padding:var(--e-5) var(--e-2) 0;background:var(--noite);color:var(--noite-fg);border:1px solid var(--line);border-radius:var(--e-5);scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;--azul:#6AA6FF}
+.regua-f::-webkit-scrollbar{display:none}
+.regua-f__item{position:relative;flex:none;scroll-snap-align:center;min-width:64px;height:88px;display:flex;justify-content:center;align-items:flex-start;padding-top:var(--e-1);font:400 var(--t-2xl)/1.2 var(--fonte-titulo);color:var(--noite-fg);opacity:.6;font-variant-numeric:tabular-nums;transition:opacity var(--d-normal),color var(--d-normal),transform var(--d-lenta) var(--ease-mola)}
+.regua-f__item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 16px);opacity:.8}
+.regua-f__item::before{content:"";position:absolute;left:50%;bottom:0;width:2px;height:22px;margin-left:-1px;background:currentColor;transition:height var(--d-normal) var(--ease-mola)}
+@media (hover:hover){.regua-f__item:not(:disabled):hover{opacity:1}}
+.regua-f__item:active:not(:disabled){transform:scale(.92);transition-duration:var(--toque-in)}
+.regua-f__item[aria-pressed=true]{opacity:1;color:var(--y);transform:translateY(-3px) scale(1.12)}
+.regua-f__item[aria-pressed=true]::before{height:34px}
+.regua-f__item:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+.regua-f__item--todos{min-width:76px;padding-top:var(--e-3);font:700 var(--t-sm)/1.2 var(--fonte-texto)}
+.regua-f :focus-visible{outline-offset:-4px}
+
+.folha__rodape{display:grid;grid-template-columns:auto 1fr;gap:var(--e-3);padding:var(--e-4) var(--e-5) calc(var(--e-4) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--s1)}
+.folha__rodape .btn{padding:0 var(--e-5)}
+.folha__rodape .btn__txt{white-space:nowrap}
+.folha__rodape .btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* computador: a folha entra pela direita */
+@media (min-width:861px){
+  .folha__painel{left:auto;top:0;width:min(460px,100vw);max-height:none;border:0;border-left:1px solid var(--line);border-radius:var(--r-card) 0 0 var(--r-card);box-shadow:-16px 0 48px #0005;transform:translateX(100%)}
+  .folha__alca{display:none}
+  .folha__topo{padding-top:var(--e-5)}
+  .folha__corpo{padding-bottom:var(--e-6)}
+}
+@media (max-width:860px){
+  .loja__topo{padding-top:calc(var(--topo-nav) + var(--e-5))}
+}
+
+/* ================= COMPUTADOR: lupa e filtros no cabeçalho (sem segunda linha) ================= */
+.nav__icone{display:none}
+@media (min-width:861px){
+  .loja{--topo-nav:84px}
+  .nav--filtros{border-radius:var(--r-pilula);padding-bottom:var(--nav-pv)}
+  .nav--filtros .nav__linha{padding-bottom:0}
+  .nav--filtros .nav__expande{display:none}
+  .nav--filtros .nav__acoes a[href*="busca"]{display:none}
+  .nav__icone{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--s2);color:inherit;transition:background var(--d-normal),color var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+  .nav__icone svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  @media (hover:hover){.nav__icone:hover{background:var(--tinta);color:var(--y)}}
+  .nav__icone:active{background:var(--tinta);color:var(--y);transform:scale(.93);transition-duration:var(--toque-in)}
+  .nav__icone .faixa__badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;line-height:18px}
+}
+/* faixa de filtros mais baixa (a área de toque continua com 44px) */
+.faixa .chip,.faixa__filtrar,.faixa__limpar{position:relative;min-height:36px;height:36px;font-size:13px}
+.faixa .chip{padding:0 var(--e-3)}
+.faixa__filtrar{padding:0 var(--e-4) 0 var(--e-3)}
+.faixa .chip::after,.faixa__filtrar::after,.faixa__limpar::after{content:"";position:absolute;inset:-4px 0}
+.faixa .faixa__filtrar svg{width:18px;height:18px}
+.faixa .faixa__badge{min-width:18px;height:18px;line-height:18px;font-size:11px}

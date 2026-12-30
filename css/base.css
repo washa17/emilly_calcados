@@ -1,1 +1,43 @@
+/* Emilly Calçados · base.css
+   Reset, tipografia, seleção, foco e acessibilidade. Nada de componentes aqui. */
 
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+html:not(.lenis){scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:500 var(--t-md)/1.55 var(--fonte-texto);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none;padding:0}
+
+h1,h2,h3,.fonte-titulo{font-family:var(--fonte-titulo);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* seleção de texto com a cor da marca */
+::selection{background:var(--y);color:var(--tinta)}
+
+/* foco visível e na cor da marca */
+/* ---------- Toque ----------
+   Sem o retângulo azul/cinza que o navegador do celular pinta ao tocar.
+   O retorno do toque é desenhado pelo próprio site (veja :active em cada peça). */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,input,select,textarea,[role=button]{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,[role=button]{touch-action:manipulation}  /* sem atraso de duplo toque */
+button,summary{-webkit-user-select:none;user-select:none}
+
+/* foco só para quem usa teclado: o anel acompanha o formato do botão (pílula, círculo...) */
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:99}
+.skip:focus{left:8px;background:var(--y);color:var(--tinta);padding:var(--e-2) var(--e-4);border-radius:var(--r-pilula);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* rolagem suave (Lenis) */
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

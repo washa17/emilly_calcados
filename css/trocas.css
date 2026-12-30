@@ -1,0 +1,107 @@
+/* Emilly Calçados · trocas.css — tela de trocas e devoluções (trocas.html)
+   Ideia: a escolha do caso é o menu da página (três linhas grandes) e o resultado sai numa etiqueta de caixa de sapato.
+   Peças: caso (linha-menu), etiqueta (prazo amarelo + corpo branco), caminho de 4 passos, painel amarelo de condições, faixa do reembolso. */
+
+.tr{--nav-h:72px;overflow-x:clip}
+.tr h1,.tr h2,.tr h3{font-weight:400}
+
+/* ================= CASOS + ETIQUETA ================= */
+.tr-hero{position:relative;padding:calc(var(--nav-h) + var(--e-7)) var(--pad-x) var(--e-8);background:var(--noite);color:var(--noite-fg);border-radius:0 0 var(--r-grande) var(--r-grande);--azul:#6AA6FF}
+.tr-hero h1{max-width:24ch;font-size:clamp(22px,3vw,38px);line-height:1.12;color:var(--noite-fg)}
+.tr-hero__sub{max-width:46ch;margin-top:var(--e-3);color:var(--noite-m)}
+
+/* as três linhas são o menu */
+.tr-casos{display:grid;margin-top:var(--e-7);border-top:1px solid #ffffff30}
+.tr-caso{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 var(--e-4);width:100%;padding:var(--e-4) 0;border-bottom:1px solid #ffffff30;text-align:left;color:var(--noite-fg)}
+.tr-caso__t{font:400 clamp(28px,6.6vw,104px)/1 var(--fonte-titulo);text-wrap:balance;color:var(--noite-fg);transition:color var(--d-normal)}
+.tr-caso[aria-selected=true] .tr-caso__t{color:var(--y)}
+@media (hover:hover){.tr-caso[aria-selected=false]:hover .tr-caso__t{color:var(--y)}}
+.tr-caso:active .tr-caso__t{color:var(--y);transition-duration:var(--toque-in)}
+.tr-caso:focus-visible{outline:3px solid var(--azul);outline-offset:-3px;border-radius:12px}
+
+/* a pegada "pisa" na linha escolhida */
+.tr-caso__pe{display:block;width:0;height:clamp(34px,5vw,64px);background:var(--y);opacity:0;-webkit-mask:url("../img/pegada.svg") center/contain no-repeat;mask:url("../img/pegada.svg") center/contain no-repeat;transform:scale(1.6) rotate(-8deg);transition:width var(--d-lenta) var(--ease-mola),opacity var(--d-normal),transform var(--d-lenta) var(--ease-mola)}
+.tr-caso[aria-selected=true] .tr-caso__pe{width:clamp(22px,3.2vw,44px);opacity:1;transform:none}
+.tr-caso:not([aria-selected=true]) .tr-caso__pe{margin-right:calc(var(--e-4) * -1)}
+
+.tr-caso__prazo{padding:6px 14px;border-radius:var(--r-pilula);box-shadow:inset 0 0 0 1.5px #ffffff59;color:var(--noite-m);font-weight:700;font-size:var(--t-sm);white-space:nowrap;transition:background var(--d-normal),color var(--d-normal),box-shadow var(--d-normal)}
+.tr-caso[aria-selected=true] .tr-caso__prazo{background:var(--y);color:var(--tinta);box-shadow:none}
+
+/* etiqueta do caso: painel escuro, no tom do fundo, só com um fio claro; o prazo é o número amarelo */
+.tr-etiqueta{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);margin-top:var(--e-7);border-radius:16px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff2e;color:var(--noite-fg);overflow:hidden}
+.tr-etiqueta[hidden]{display:none}
+.tr-etiqueta.imprime{animation:etiqueta-imprime .6s var(--ease-saida)}
+@keyframes etiqueta-imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0);transform:none}}
+
+.tr-etiqueta__prazo{display:grid;align-content:space-between;gap:var(--e-4);padding:var(--e-6);border-right:1px solid #ffffff2e}
+.tr-etiqueta__prazo small{color:var(--noite-m);font-size:var(--t-sm);font-weight:700}
+.tr-etiqueta__prazo b{display:block;font:400 clamp(96px,16vw,200px)/.82 var(--fonte-titulo);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--y)}
+.tr-etiqueta__prazo>span{color:var(--noite-m);font-size:var(--t-sm);line-height:1.45;font-weight:500}
+
+.tr-etiqueta__corpo{display:grid;align-content:start;gap:var(--e-5);padding:var(--e-6)}
+.tr-etiqueta dl{display:grid;margin:0}
+.tr-etiqueta dl>div{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:var(--e-4);padding:var(--e-4) 0;border-top:1px solid #ffffff26}
+.tr-etiqueta dl>div:first-child{border-top:0;padding-top:0}
+.tr-etiqueta dt{color:var(--noite-m);font-size:var(--t-sm);font-weight:700}
+.tr-etiqueta dd{margin:0;font-size:var(--t-lg);line-height:1.45;font-weight:500;color:var(--noite-fg)}
+.tr-etiqueta__nota{padding:var(--e-3) var(--e-4);border-radius:10px;background:#ffffff0d;color:var(--noite-m);font-size:var(--t-sm);line-height:1.5}
+.tr-etiqueta__pe{display:flex;align-items:center;margin-top:var(--e-2)}
+
+/* ================= COMO PEDIR ================= */
+.tr-como,.tr-volta,.tr-dinheiro,.tr-duvida{padding:clamp(56px,9vh,104px) var(--pad-x) 0}
+.tr-como h2{font-size:var(--t-d3);color:var(--hl)}
+.tr-passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e-5);margin:var(--e-7) 0 0;padding:0;list-style:none}
+.tr-passos li{position:relative;display:grid;gap:var(--e-2);align-content:start}
+.tr-passos li:nth-child(even){margin-top:var(--e-7)}       /* o caminho vai em zigue-zague, um pé de cada vez */
+.tr-passos i{display:block;width:26px;height:58px;margin-bottom:var(--e-3);background:var(--hl);-webkit-mask:url("../img/pegada.svg") center/contain no-repeat;mask:url("../img/pegada.svg") center/contain no-repeat}
+.tr-passos li:nth-child(even) i{transform:scaleX(-1)}
+.tr-passos h3{font-size:var(--t-2xl);line-height:1.1;color:var(--hl)}
+.tr-passos p{max-width:30ch;color:var(--m);line-height:1.55}
+
+/* ================= CONDIÇÕES ================= */
+.tr-volta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e-6) var(--e-8);align-items:start;margin:clamp(56px,9vh,104px) var(--e-3) 0;padding:var(--e-8) calc(var(--pad-x) - var(--e-3));border-radius:var(--r-grande);background:var(--hero-bg);color:var(--hero-fg);--azul:#0047BA}
+.tr-volta h2{font-size:clamp(34px,6vw,88px);line-height:.98;color:var(--hero-fg);text-wrap:balance}
+.tr-checks{display:grid;gap:var(--e-5);margin:0;padding:0;list-style:none}
+.tr-checks li{position:relative;display:grid;gap:2px;padding-left:calc(var(--e-6) + var(--e-3))}
+.tr-checks li::before{content:"";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--tinta)}
+.tr-checks li::after{content:"";position:absolute;left:9px;top:8px;width:10px;height:6px;border-left:3px solid var(--y);border-bottom:3px solid var(--y);transform:rotate(-45deg)}
+.tr-checks b{font-size:var(--t-xl);font-weight:700}
+.tr-checks span{color:#141414c7;line-height:1.5}
+.tr-volta__nota{grid-column:1/-1;max-width:60ch;padding-top:var(--e-5);border-top:2px solid #14141433;color:#141414c7;line-height:1.55}
+
+/* ================= REEMBOLSO ================= */
+.tr-dinheiro{padding-bottom:var(--e-3);display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e-6) var(--e-8);align-items:end}
+.tr-dinheiro__n{display:flex;align-items:baseline;gap:var(--e-3);font:400 clamp(110px,22vw,300px)/.8 var(--fonte-titulo);color:var(--hl);font-variant-numeric:tabular-nums}
+.tr-dinheiro__n small{font:400 clamp(20px,3vw,40px)/1 var(--fonte-titulo)}
+.tr-dinheiro__txt{display:grid;gap:var(--e-4);max-width:52ch;padding-top:var(--e-5);border-top:2px solid var(--fg);line-height:1.6}
+.tr-dinheiro__txt strong{font-size:var(--t-xl)}
+.tr-dinheiro__txt p+p{color:var(--m)}
+
+/* ================= DÚVIDA ================= */
+.tr-duvida{display:grid;justify-items:start;gap:var(--e-4);padding-bottom:var(--pad-secao)}
+.tr-duvida h2{max-width:20ch;font-size:var(--t-d3);line-height:1.05;color:var(--hl)}
+.tr-duvida p{max-width:46ch;color:var(--m);font-size:var(--t-lg)}
+
+/* ================= CELULAR ================= */
+@media (max-width:860px){
+  .tr-hero{padding-top:calc(var(--nav-h) + var(--e-6));padding-bottom:var(--e-7)}
+  .tr-caso{padding:var(--e-3) 0}
+  .tr-etiqueta{grid-template-columns:minmax(0,1fr)}
+  .tr-etiqueta__prazo{grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--e-2) var(--e-5);padding:var(--e-5);border-right:0;border-bottom:1px solid #ffffff2e}
+  .tr-etiqueta__prazo small{grid-column:1/-1}
+  .tr-etiqueta__prazo b{font-size:clamp(88px,26vw,140px)}
+  .tr-etiqueta__corpo{padding:var(--e-5)}
+  .tr-etiqueta dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tr-etiqueta__pe{align-items:stretch}
+  .tr-etiqueta__pe .btn{width:100%}
+  .tr-passos{grid-template-columns:minmax(0,1fr);gap:var(--e-6)}
+  .tr-passos li{grid-template-columns:auto minmax(0,1fr);column-gap:var(--e-4)}
+  .tr-passos li:nth-child(even){margin-top:0}
+  .tr-passos i{grid-row:1/3;margin:0}
+  .tr-volta{grid-template-columns:minmax(0,1fr);padding:var(--e-7) var(--e-5)}
+  .tr-dinheiro{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tr-etiqueta.imprime{animation:none}
+  .tr-caso__pe,.tr-caso__t,.tr-caso__prazo{transition:none}
+}

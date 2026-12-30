@@ -1,0 +1,127 @@
+/* Emilly Calçados · passos.css — tela Passos (saldo, trilha de pegadas, abas Pontos e Cupons, como funciona) */
+
+[hidden]{display:none!important}
+
+/* ================= TOPO ================= */
+.passos{--nav-h:72px}
+.p-topo{max-width:680px;margin:0 auto;padding:calc(var(--nav-h) + var(--e-7)) var(--pad-x) var(--e-4)}
+.p-topo h1{font-size:var(--t-d2);color:var(--hl)}
+.p-sub{max-width:44ch;margin-top:var(--e-4);color:var(--m)}
+
+/* uma coluna estreita: minmax(0,1fr) e min-width:0 evitam que algo vaze para a direita */
+.p-corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-5);max-width:680px;margin:0 auto;padding:var(--e-4) var(--pad-x) 140px}
+.p-corpo>*{min-width:0}
+
+/* ================= SALDO E TRILHA ================= */
+.saldo{display:grid;gap:var(--e-4);padding:var(--e-6) var(--e-5) var(--e-5);border-radius:var(--r-card);background:var(--s1);border:1px solid var(--line);overflow:hidden}
+.saldo__num{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--e-2) var(--e-3)}
+.saldo__num b{font:400 clamp(56px,17vw,96px)/.9 var(--fonte-titulo);color:var(--hl);font-variant-numeric:tabular-nums}
+.saldo__num span{color:var(--m);font-weight:700}
+
+/* cinco pegadas em zigue-zague: cheias (amarelas) são os pares já ganhos */
+.saldo__trilha{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:var(--e-2);padding:var(--e-4) 0 var(--e-2)}
+.passo{display:grid;justify-items:center;gap:var(--e-2)}
+.passo:nth-child(even) svg{margin-bottom:var(--e-5)}
+.passo:nth-child(even){order:0}
+.passo svg{width:clamp(24px,7vw,34px);height:auto;aspect-ratio:8/17.5;overflow:visible;fill:var(--m);opacity:.22;stroke:transparent;transition:fill var(--d-lenta),opacity var(--d-lenta)}
+.passo small{color:var(--m);font-size:var(--t-xs);font-weight:700;font-variant-numeric:tabular-nums}
+.passo--cheia svg{fill:var(--y);stroke:var(--tinta);stroke-width:.55;stroke-linejoin:round;opacity:1}
+.passo--cheia small{color:var(--fg)}
+.passo--proxima svg{opacity:.55;animation:p-respira 2.2s var(--ease-suave) infinite}
+@keyframes p-respira{50%{opacity:.25;transform:translateY(-3px)}}
+.passo--cupom small{color:var(--fg)}
+.saldo__frase{font-weight:700;font-size:var(--t-md)}
+.saldo__convite{justify-self:start}
+.saldo--visitante .passo svg{opacity:.14}
+
+/* ================= ABAS ================= */
+.p-abas{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:var(--r-pilula);background:var(--s2)}
+.p-abas__ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:var(--r-pilula);background:var(--y);box-shadow:0 0 0 2px var(--tinta);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--d-lenta) var(--ease-mola)}
+.p-aba{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--e-2);min-height:48px;border-radius:var(--r-pilula);font-weight:700;color:var(--m);transition:color var(--d-normal)}
+.p-aba[aria-selected=true]{color:var(--tinta)}
+.p-aba:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.p-aba__n{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r-pilula);background:var(--tinta);color:var(--y);font-size:var(--t-xs);font-variant-numeric:tabular-nums}
+.p-aba[aria-selected=false] .p-aba__n{background:var(--y);color:var(--tinta);box-shadow:0 0 0 1.5px var(--tinta)}
+
+.p-painel{min-width:0;display:grid;gap:var(--e-4);align-content:start}
+.p-titulo{font-size:var(--t-lg);color:var(--hl)}
+
+/* ================= EXTRATO ================= */
+.extrato{display:grid;gap:var(--e-2);margin:0;padding:0;list-style:none}
+.ex{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:var(--e-4);padding:var(--e-3) var(--e-4) var(--e-3) var(--e-3);border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.ex__ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--y);color:var(--tinta)}
+.ex__ic svg{width:12px;height:22px;fill:currentColor}
+.ex__ic b{font:400 var(--t-xl)/1 var(--fonte-titulo)}
+.ex--menos .ex__ic{background:var(--s2);color:var(--m)}
+.ex__txt{min-width:0;display:grid;gap:2px}
+.ex__txt b{overflow-wrap:anywhere}
+.ex__txt small{color:var(--m);font-size:var(--t-sm)}
+.ex__pts{font:400 var(--t-xl)/1 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.ex--menos .ex__pts{color:var(--m)}
+
+.p-vazio{display:grid;justify-items:start;gap:var(--e-3);padding:var(--e-5);border-radius:var(--r-card);border:1.5px dashed var(--line)}
+.p-vazio h3{font-size:var(--t-xl);color:var(--hl)}
+.p-vazio p,.p-vazio-txt{color:var(--m)}
+
+/* ================= CUPONS (mesmo cartão do painel) ================= */
+.cupons{display:grid;gap:var(--e-3);margin:0;padding:0;list-style:none}
+.tk{border-radius:18px;background:var(--s1);border:1.5px solid var(--line);overflow:hidden}
+.tk summary{display:grid;grid-template-columns:84px minmax(0,1fr) 48px;align-items:center;min-height:76px;list-style:none;cursor:pointer}
+.tk summary::-webkit-details-marker{display:none}
+.tk__v{align-self:stretch;display:grid;place-content:center;padding:4px;white-space:nowrap;background:var(--y);color:var(--tinta);border-right:2px dashed var(--tinta);font:400 var(--t-md) var(--fonte-titulo)}
+.tk__i{display:grid;padding:8px 12px;min-width:0}.tk__i b{font-size:var(--t-md);letter-spacing:.04em;overflow-wrap:anywhere}.tk__i span{color:var(--m);font-size:var(--t-xs)}
+.tk__mais{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--s2);font-weight:700;transition:rotate .4s var(--ease-mola),background .3s}
+.tk[open] .tk__mais{rotate:90deg;background:var(--tinta);color:var(--y)}
+.tk__p{display:grid;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);color:var(--m);font-size:var(--t-xs);animation:tk-abre .35s var(--ease-saida)}
+.tk__p button{min-height:44px;border-radius:99px;background:var(--s2);color:var(--fg);font-size:13px;font-weight:700}
+.tk--oculto .tk__v{background:var(--tinta);color:var(--y);border-color:var(--y)}
+:is(.tk--usado,.tk--expirado) .tk__v{background:var(--s2);color:var(--m)}:is(.tk--usado,.tk--expirado) b{text-decoration:line-through;color:var(--m)}
+@keyframes tk-abre{from{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.tk__p{animation:none}.tk__mais{transition:none}}
+.tk--destaque{animation:p-destaque 1.2s var(--ease-saida)}
+@keyframes p-destaque{0%{box-shadow:0 0 0 0 var(--y)}40%{box-shadow:0 0 0 7px var(--y)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* tenho um código */
+.codigo{display:grid;gap:var(--e-2);padding:var(--e-4) var(--e-5);border-radius:20px;background:var(--s2)}
+.codigo label{font-weight:700}
+.codigo__campo{display:flex;gap:var(--e-2)}
+.codigo__campo input{flex:1;min-width:0;min-height:52px;padding:0 var(--e-5);border-radius:var(--r-pilula);border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:500 var(--t-md) var(--fonte-texto);text-transform:uppercase}
+.codigo__campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 28%,transparent)}
+.codigo__campo .btn{flex:none;padding:0 var(--e-5)}
+.codigo__msg{font-size:var(--t-sm);font-weight:700}
+.codigo__msg:empty{display:none}
+.codigo__msg--erro{color:var(--err)}
+
+/* usados e expirados: abrem no lugar */
+.grupo{border-radius:20px;border:1.5px solid var(--line);overflow:hidden}
+.grupo summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 var(--e-5);font-weight:700;cursor:pointer;list-style:none}
+.grupo summary::-webkit-details-marker{display:none}
+.grupo summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--d-normal) var(--ease-mola)}
+.grupo[open] summary::after{transform:rotate(225deg)}
+.grupo summary span{margin-left:auto;margin-right:var(--e-3);color:var(--m);font-weight:500;font-variant-numeric:tabular-nums}
+.grupo .cupons{padding:0 var(--e-3) var(--e-3)}
+.grupo summary:active{background:var(--toque-leve)}
+#cupons-conteudo{display:grid;gap:var(--e-4)}
+
+/* ================= COMO FUNCIONA ================= */
+.como{display:grid;gap:var(--e-4);padding:var(--e-5);border-radius:var(--r-card);background:var(--s2)}
+.como h2{font-size:var(--t-xl);color:var(--hl)}
+.como ol{display:grid;gap:var(--e-4);margin:0;padding:0;list-style:none;counter-reset:c}
+.como li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--e-3);align-items:start;counter-increment:c}
+.como li::before{content:counter(c);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--tinta);font:400 var(--t-md)/1 var(--fonte-titulo);box-shadow:0 0 0 2px var(--tinta)}
+.como li span{padding-top:6px}
+
+/* ================= COMPUTADOR ================= */
+@media (min-width:861px){
+  .p-corpo{padding-bottom:var(--pad-secao)}
+}
+@media (prefers-reduced-motion:reduce){
+  .passo--proxima svg,.tk--destaque{animation:none}
+  .p-abas__ind{transition:none}
+}
+
+
+/* o campo do código não passa mais da tela */
+#cupons-conteudo,.codigo{grid-template-columns:minmax(0,1fr)}
+.codigo__campo input{width:0}
+.codigo .codigo__campo .btn{width:auto;margin:0;padding:0 var(--e-4)}

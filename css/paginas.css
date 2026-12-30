@@ -1,0 +1,6 @@
+/* Entrada suave só do conteúdo. Cabeçalho e barra de baixo não são animados, então o desfoque deles não muda.
+   Só opacidade: transform no <main> tiraria do lugar os botões fixos que ficam dentro dele. */
+@media (prefers-reduced-motion:no-preference){
+  html.pg-entra main{animation:pg-entra .22s ease-out backwards}
+  @keyframes pg-entra{from{opacity:0}}
+}

@@ -1,0 +1,107 @@
+/* Emilly Calçados · auth.css — telas de conta (entrar, cadastro, recuperar senha) */
+
+.auth{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:var(--e-6);padding:120px var(--pad-x) var(--e-8);align-items:stretch}
+html.anim .auth [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwards}
+@keyframes entra-falha{to{visibility:visible}}
+
+/* ---------- painel da marca ---------- */
+.auth__marca{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--e-6);min-height:520px;padding:var(--e-8) var(--e-7);border-radius:var(--r-grande);background:var(--hero-bg);color:var(--hero-fg)}
+.auth__trilha{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.auth__mono{position:absolute;top:var(--e-7);left:var(--e-7);width:clamp(72px,9vw,128px);aspect-ratio:1;background:var(--tinta);-webkit-mask:url("../img/monograma.png") center/contain no-repeat;mask:url("../img/monograma.png") center/contain no-repeat}
+.auth__marca h2{font-size:clamp(34px,5vw,84px);max-width:9ch;color:var(--hero-fg)}
+.auth__lista{display:grid;gap:var(--e-3)}
+.auth__lista li{display:flex;align-items:center;gap:var(--e-3);font-size:var(--t-lg);font-weight:700}
+.auth__lista li::before{content:"";width:12px;height:26px;flex:none;background:var(--tinta);-webkit-mask:url("../img/pegada.svg") center/contain no-repeat;mask:url("../img/pegada.svg") center/contain no-repeat}
+
+/* ---------- cartão do formulário ---------- */
+.auth__painel{display:grid;align-content:center;justify-items:center}
+.auth__card{width:100%;max-width:560px;padding:clamp(24px,4vw,48px);border-radius:var(--r-grande);background:var(--s1);border:1px solid var(--line)}
+.auth__card h1{font-size:clamp(28px,3.1vw,46px);color:var(--hl)}
+.auth__sub{margin:var(--e-3) 0 var(--e-6);color:var(--m)}
+
+.seg{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:var(--e-6);padding:5px;border-radius:var(--r-pilula);background:var(--s2)}
+.seg__ind{position:absolute;z-index:-1;top:5px;bottom:5px;left:5px;width:calc((100% - 14px) / 2);border-radius:var(--r-pilula);background:var(--y);box-shadow:0 0 0 2px var(--tinta);pointer-events:none}
+.seg[data-ativa=cadastro] .seg__ind{transform:translateX(calc(100% + 4px))}
+html.anim .seg__ind{transition:transform var(--d-lenta) var(--ease-suave)}
+.seg button{display:grid;place-items:center;min-height:44px;border-radius:var(--r-pilula);font-weight:700;font-size:var(--t-sm);transition:background var(--d-normal),color var(--d-normal)}
+.seg button[aria-selected=true]{color:var(--tinta)}
+@media (hover:hover){.seg button[aria-selected=false]:hover{background:color-mix(in srgb,var(--y) 40%,transparent)}}
+.seg button[aria-selected=false]:active{background:var(--toque-leve);transition-duration:var(--toque-in)}
+
+/* painéis (entrar / criar conta) trocam de lugar dentro do mesmo cartão */
+.auth__paineis{position:relative}
+.auth__pane[hidden]{display:none}
+
+/* ---------- campos ---------- */
+.campo{display:grid;gap:6px;margin-bottom:var(--e-4)}
+.campo>label:not(.aceite){font-weight:700;font-size:var(--t-sm)}
+.campo input:not([type=checkbox]){width:100%;min-height:52px;padding:0 var(--e-5);border-radius:var(--r-pilula);border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:500 var(--t-md) var(--fonte-texto);transition:border-color var(--d-normal),box-shadow var(--d-normal)}
+@media (hover:hover){.campo input:not([type=checkbox]):hover{border-color:var(--m)}}
+.campo input:not([type=checkbox]):focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 28%,transparent)}
+.campo--erro input:not([type=checkbox]){border-color:var(--err)}
+.erro{color:var(--err);font-size:var(--t-sm);font-weight:700}
+.erro:empty{display:none}
+
+.senha{position:relative}
+.senha input{padding-right:104px!important}
+.senha__ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:40px;padding:0 var(--e-4);border-radius:var(--r-pilula);background:var(--s2);font-size:var(--t-xs);font-weight:700;transition:background var(--d-normal)}
+@media (hover:hover){.senha__ver:hover{background:var(--y);color:var(--tinta)}}
+.senha__ver{transition:background var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.senha__ver:active{background:var(--y);color:var(--tinta);transform:translateY(-50%) scale(.93);transition-duration:var(--toque-in)}
+
+.medidor{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.medidor i{height:5px;border-radius:5px;background:var(--s2);transition:background var(--d-normal)}
+.medidor i.on{background:var(--hl)}
+.dica{display:block;margin:6px 0 var(--e-4);color:var(--m);font-size:var(--t-sm)}
+
+.aceite{display:flex;gap:var(--e-3);align-items:flex-start;font-size:var(--t-sm);font-weight:500;line-height:1.45}
+.aceite input{width:22px;height:22px;flex:none;accent-color:var(--azul);margin-top:1px}
+.aceite a{color:var(--azul);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+.linha-link{display:flex;justify-content:flex-end;margin:-4px 0 var(--e-5)}
+.lnk{color:var(--azul);font-weight:700;font-size:var(--t-sm);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;transition:color var(--d-normal)}
+@media (hover:hover){.lnk:hover{color:var(--fg)}}
+.lnk:active{color:var(--fg);transition-duration:var(--toque-in)}
+
+.auth .btn{width:100%;box-shadow:0 0 0 2px var(--tinta)}
+.btn__passos{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:10px}
+.btn__passos svg{width:10px;height:22px;fill:currentColor;animation:passo 1s var(--ease-suave) infinite}
+.btn__passos svg:nth-child(2){animation-delay:.33s}.btn__passos svg:nth-child(3){animation-delay:.66s}
+@keyframes passo{0%,100%{opacity:.25;transform:translateY(6px)}50%{opacity:1;transform:translateY(-4px)}}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .btn__corte{visibility:hidden}
+.btn[aria-busy=true] .btn__passos{display:flex}
+
+.ou{display:flex;align-items:center;gap:var(--e-3);margin:var(--e-2) 0;color:var(--m);font-size:var(--t-xs);line-height:1}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-google{width:100%;min-height:52px;border-radius:var(--r-pilula);border:1.5px solid var(--line);background:var(--bg);font-weight:700;transition:border-color var(--d-normal),background var(--d-normal)}
+@media (hover:hover){.btn-google:hover{border-color:var(--fg)}}
+.btn-google{transition:border-color var(--d-normal),background var(--d-normal),transform var(--d-rapida) var(--ease-suave)}
+.btn-google:active{border-color:var(--fg);background:var(--s2);transform:scale(.97);transition-duration:var(--toque-in)}
+.trocar{margin-top:var(--e-5);text-align:center;font-size:var(--t-sm);color:var(--m)}
+.trocar a,.trocar button{color:var(--azul);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;transition:color var(--d-normal)}
+@media (hover:hover){.trocar a:hover,.trocar button:hover{color:var(--fg)}}
+.trocar a:active,.trocar button:active{color:var(--fg);transition-duration:var(--toque-in)}
+
+/* ---------- CEP e endereço (cadastro e Minha conta) ---------- */
+.opcional{font-weight:500;color:var(--m)}
+.campo .dica{margin:0}
+.campo .dica:empty{display:none}
+.dica--cep[data-tipo=busca]::before{content:"";display:inline-block;width:7px;height:15px;margin-right:var(--e-2);vertical-align:-2px;background:currentColor;-webkit-mask:url("../img/pegada.svg") center/contain no-repeat;mask:url("../img/pegada.svg") center/contain no-repeat;animation:passo 1s var(--ease-suave) infinite}
+.dica--cep[data-tipo=ok]{color:var(--fg);font-weight:700}
+.dica--cep[data-tipo=erro]{color:var(--err);font-weight:700}
+.cep-bloco[hidden]{display:none}
+.linha-campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--e-3)}
+.linha-campos--uf{grid-template-columns:minmax(0,1fr) 96px}
+.campo input[name=uf]{text-align:center;text-transform:uppercase}
+@media (max-width:380px){.linha-campos:not(.linha-campos--uf){grid-template-columns:1fr}}
+
+/* ---------- celular: o formulário vem primeiro ---------- */
+@media (max-width:860px){
+  .auth{grid-template-columns:1fr;padding:96px var(--pad-x) var(--e-8);min-height:0;gap:var(--e-5)}
+  .auth__painel{order:-1}
+  .auth__card{border-radius:var(--r-card)}
+  .auth__marca{min-height:0;padding:var(--e-8) var(--e-5) var(--e-6);border-radius:var(--r-card);gap:var(--e-5)}
+  .auth__mono{top:var(--e-5);left:var(--e-5);width:64px}
+  .auth__marca h2{font-size:clamp(34px,11vw,56px);margin-top:var(--e-8)}
+}

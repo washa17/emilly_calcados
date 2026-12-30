@@ -1,0 +1,115 @@
+/* Emilly Calçados · home.css — tela inicial */
+
+/* ================= HERO ================= */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad-x) clamp(32px,8vh,96px);background:var(--hero-bg);color:var(--hero-fg);overflow:hidden}
+html.anim .hero [data-entra]{visibility:hidden;animation:entra-falha 0s 4s forwards}
+@keyframes entra-falha{to{visibility:visible}}
+
+.hero__tam{position:absolute;right:-2vw;bottom:-5vw;z-index:0;font:400 44vw/1 var(--fonte-titulo);color:transparent;-webkit-text-stroke:2px #14141433;pointer-events:none;font-variant-numeric:tabular-nums}
+.hero__trilha{position:absolute;inset:0;z-index:1;pointer-events:none}
+
+.hero__disco{position:absolute;right:calc(var(--pad-x) + 14px);top:17vh;z-index:2;width:var(--d);aspect-ratio:1}
+.hero__disco .slot{position:absolute;inset:0;border-radius:50%}
+.hero__anel{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);overflow:visible;pointer-events:none}
+.hero__anel circle{fill:none;stroke:var(--tinta);stroke-width:3;stroke-dasharray:2 13;stroke-linecap:round}
+
+.selo{position:absolute;z-index:3;right:calc(var(--pad-x) + 14px + var(--d) - 78px);top:calc(17vh - 66px);width:150px;aspect-ratio:1;border-radius:50%;background:var(--tinta);color:var(--y);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
+.selo__texto{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.selo__texto text{fill:var(--y);font:400 11.2px var(--fonte-titulo);letter-spacing:.14em;text-transform:uppercase}
+.selo__mono{width:34%;aspect-ratio:1;background:var(--y);-webkit-mask:url("../img/monograma.png") center/contain no-repeat;mask:url("../img/monograma.png") center/contain no-repeat}
+
+.hero__texto{position:relative;z-index:4}
+.hero h1{font-size:var(--t-d1);color:var(--hero-fg);text-wrap:nowrap}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.hero h1 .c{display:inline-block;will-change:transform}
+.hero__sub{max-width:34ch;margin:var(--e-6) 0 var(--e-6);font-size:var(--t-lg);color:#141414c7}
+
+/* ================= RÉGUA DE NUMERAÇÃO ================= */
+.regua{position:relative;background:var(--noite);color:var(--noite-fg);overflow:hidden;padding:var(--e-6) 0 var(--e-5);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.regua__pista{display:flex;width:max-content;will-change:transform}
+.regua__item{position:relative;flex:none;width:76px;padding-bottom:var(--e-6);text-align:center;font:400 var(--t-3xl)/1 var(--fonte-titulo);opacity:.4;transition:opacity var(--d-normal),color var(--d-normal),transform var(--d-lenta) var(--ease-mola);font-variant-numeric:tabular-nums}
+.regua__item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 19px);opacity:.8}
+.regua__item::before{content:"";position:absolute;left:50%;bottom:0;width:2px;height:24px;margin-left:-1px;background:currentColor}
+.regua__item.on{opacity:1;color:var(--y);transform:translateY(-4px) scale(1.18)}
+.regua__marca{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-top:12px solid var(--y);border-bottom:0;z-index:2}
+.regua__rotulo{position:absolute;right:var(--pad-x);top:var(--e-3);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--noite-m);font-weight:700}
+
+/* ================= MAIS VENDIDOS ================= */
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--e-5)}
+.mosaico .card:nth-child(1){grid-column:span 3;grid-row:span 2}
+.mosaico .card:nth-child(1) .card__img{flex:1;display:flex}
+.mosaico .card:nth-child(1) .slot{aspect-ratio:auto;flex:1;min-height:420px}
+.mosaico .card:nth-child(n+2){grid-column:span 3;display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto;column-gap:var(--e-4)}
+.mosaico .card:nth-child(n+2) .card__img{grid-row:1/3}
+.mosaico .card:nth-child(n+2) .slot{aspect-ratio:auto;height:100%;min-height:260px}
+.mosaico .card:nth-child(n+2) .card__info{align-self:center;padding:var(--e-3) var(--e-2)}
+.mosaico .card:nth-child(n+2) .card__ir{align-self:end;margin:var(--e-1) var(--e-2) var(--e-2) 0}
+
+/* ================= FILA HORIZONTAL (lançamentos e ofertas) ================= */
+.fila{display:flex;gap:var(--e-5);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad-x);padding:0 var(--pad-x) var(--e-3);scrollbar-width:none;overscroll-behavior-x:contain}
+.fila::-webkit-scrollbar{display:none}
+.fila .card{flex:0 0 min(78vw,360px);scroll-snap-align:start}
+.progresso{height:3px;margin:var(--e-5) var(--pad-x) 0;background:var(--line);border-radius:3px;overflow:hidden}
+.progresso i{display:block;height:100%;background:var(--hl);transform-origin:left;transform:scaleX(var(--prog,0))}
+
+/* filas dentro de uma seção com margem: vão de ponta a ponta */
+.secao>.fila{margin:0 calc(var(--pad-x) * -1)}
+.secao>.progresso{margin-left:0;margin-right:0}
+
+/* ================= LANÇAMENTOS ================= */
+.lancamentos{background:var(--s1);border-block:1px solid var(--line);overflow:hidden}
+.lancamentos__palco{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:var(--e-7);padding:var(--e-10) 0 var(--e-8);background:var(--s1)}
+.lancamentos__topo{display:flex;justify-content:space-between;align-items:end;gap:var(--e-5);padding:0 var(--pad-x)}
+.lancamentos__titulo{position:relative;font-size:var(--t-d2);line-height:.95}
+.lancamentos__titulo span{display:block}
+.t-contorno{color:transparent;-webkit-text-stroke:2px var(--hl)}
+.t-cheio{position:absolute;inset:0;color:var(--hl);clip-path:inset(-.3em calc(100% - var(--p,1) * 100%) -.3em 0)}
+.modo-pino .fila{overflow:visible;width:max-content;scroll-snap-type:none;padding-right:var(--pad-x)}
+
+/* ================= SELEÇÃO DA SEMANA ================= */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-5)}
+.trio .card:nth-child(2){margin-top:var(--e-8)}
+.slot--paralaxe img{inset:auto;left:0;top:-9%;height:118%}
+
+/* ================= SOBRE ================= */
+.sobre{position:relative;background:var(--noite);color:var(--noite-fg);display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center;overflow:hidden;isolation:isolate}
+.sobre__marca{position:absolute;z-index:-1;left:-14vw;top:50%;width:76vw;aspect-ratio:3/2;margin-top:-26vw;background:var(--y);opacity:.07;-webkit-mask:url("../img/logo.png") center/contain no-repeat;mask:url("../img/logo.png") center/contain no-repeat}
+.sobre h2{font-size:var(--t-d2);color:var(--y);margin-bottom:var(--e-6)}
+.sobre__texto{max-width:30ch;font-size:clamp(22px,2.4vw,36px);line-height:1.3}
+.sobre__texto .w{display:inline-block}
+.sobre .slot{aspect-ratio:3/4;border-radius:999px 999px var(--e-7) var(--e-7);border:8px solid var(--y);background:var(--s2)}
+
+/* ================= CHAMADA FINAL ================= */
+.final{position:relative;isolation:isolate;background:var(--hero-bg);color:var(--hero-fg);padding:var(--e-10) var(--pad-x);overflow:hidden;display:grid;gap:var(--e-6);justify-items:start}
+.final h2{font-size:var(--t-d1);max-width:11ch;color:var(--hero-fg)}
+.final__trilha{position:absolute;inset:0;z-index:-1;pointer-events:none}
+
+/* ================= CELULAR ================= */
+@media (max-width:860px){
+  .hero{justify-content:flex-start;min-height:auto;padding:96px var(--pad-x) var(--e-8)}
+  .hero__disco{position:relative;right:auto;top:auto;width:70vw;margin:0 var(--e-4) calc(var(--e-5) * -1) auto}
+  .selo{left:var(--pad-x);right:auto;top:118px;width:104px}
+  .hero h1{font-size:17vw}
+  .hero__sub{font-size:var(--t-md)}
+  .hero__tam{font-size:70vw;bottom:-14vw}
+  .pegada{width:clamp(22px,6vw,34px)}
+
+  .regua__item{width:64px;font-size:var(--t-2xl)}
+  .regua__rotulo{display:none}
+
+  .mosaico,.trio,.sobre{grid-template-columns:1fr}
+  .mosaico .card:nth-child(n){grid-column:auto;grid-row:auto}
+  .mosaico .card:nth-child(1) .slot{aspect-ratio:1;min-height:0;flex:none}
+  .mosaico .card:nth-child(1) .card__img{display:block}
+  .mosaico .card:nth-child(n+2){display:flex;flex-direction:column}
+  .mosaico .card:nth-child(n+2) .card__img{grid-row:auto}
+  .mosaico .card:nth-child(n+2) .slot{aspect-ratio:1;height:auto;min-height:0}
+  .mosaico .card:nth-child(n+2) .card__info{padding:var(--e-4) var(--e-3) var(--e-2)}
+  .mosaico .card:nth-child(n+2) .card__ir{margin:var(--e-1) var(--e-2) var(--e-2)}
+  .trio .card:nth-child(2){margin-top:0}
+
+  .lancamentos__palco{min-height:0;padding:var(--e-8) 0}
+  .lancamentos__topo{flex-direction:column;align-items:flex-start}
+  .sobre .slot{max-width:340px}
+  .final{padding:var(--e-9) var(--pad-x)}
+}
