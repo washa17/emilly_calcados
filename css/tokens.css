@@ -13,15 +13,15 @@
   --y:#FFEF04;           /* amarelo do logo */
   --tinta:#141414;       /* preto do logo (levemente suavizado) */
 
-  /* tema claro */
-  --bg:#F6F6F3; --fg:#141414;
-  --s1:#FFFFFF; --s2:#ECECE8;
-  --line:#14141426; --m:#5B5B58;
-  --hl:var(--fg);        /* cor dos títulos (no escuro vira amarelo) */
-  --azul:#0052D9;        /* azul de apoio: foco do teclado, links de texto e avisos informativos */
-  --err:#B3261E;
+  /* tema escuro fixo (não segue o sistema) */
+  --bg:#121212; --fg:#F4F4F0;
+  --s1:#1B1B1B; --s2:#262626;
+  --line:#ffffff26; --m:#A3A3A0;
+  --hl:var(--y);        /* cor dos títulos */
+  --azul:#6AA6FF;        /* azul de apoio: foco do teclado, links de texto e avisos informativos */
+  --err:#FF8A80;
 
-  /* blocos que mantêm a cor da marca nos dois temas */
+  /* blocos que mantêm a cor da marca da página */
   --hero-bg:var(--y); --hero-fg:var(--tinta);
   --noite:var(--tinta); --noite-fg:#F4F4F0; --noite-m:#A9A9A5;
 
@@ -61,24 +61,12 @@
 
 
   /* barra inferior */
-  --nav-opac:62%;        /* opacidade do cabeçalho (menor = mais transparente) */
+  --nav-opac:74%;        /* opacidade do cabeçalho (menor = mais transparente) */
   --rodape-opac:68%;     /* opacidade do rodapé */
-  --tab-bg:#FFFFFFd9; --tab-borda:#14141426; --tab-sombra:#0002;
-  --tab-icone:#5B5B58; --tab-hover:#141414; --tab-ativo:#141414; --tab-rotulo:#141414;
+  --tab-bg:#141414d9; --tab-borda:#ffffff26; --tab-sombra:#0006;
+  --tab-icone:#A3A3A0; --tab-hover:#fff; --tab-ativo:var(--y); --tab-rotulo:#fff;
 }
 
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#121212; --fg:#F4F4F0;
-    --s1:#1B1B1B; --s2:#262626;
-    --line:#ffffff26; --m:#A3A3A0;
-    --hl:var(--y); --azul:#6AA6FF; --err:#FF8A80;
-
-    --nav-opac:74%;
-    --tab-bg:#141414d9; --tab-borda:#ffffff26; --tab-sombra:#0006;
-    --tab-icone:#A3A3A0; --tab-hover:#fff; --tab-ativo:var(--y); --tab-rotulo:#fff;
-  }
-}
 
 @media (max-width:860px){:root{--pad-x:5vw}}
 

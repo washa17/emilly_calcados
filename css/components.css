@@ -28,8 +28,8 @@
 .sh__link{font-weight:700;white-space:nowrap;padding:var(--e-3) 0;background:linear-gradient(var(--y),var(--y)) 0 100%/100% 6px no-repeat;background-position:0 88%;transition:background-size var(--d-lenta) var(--ease-saida);color:var(--fg)}
 @media (hover:hover){.sh__link:hover{background-size:100% 100%}}
 .sh__link:active{background-size:100% 100%;transition-duration:var(--toque-in)}
-@media (prefers-color-scheme:dark){.sh__link:active{color:var(--tinta)}}
-@media (prefers-color-scheme:dark) and (hover:hover){.sh__link:hover{color:var(--tinta)}}
+.sh__link:active{color:var(--tinta)}
+@media (hover:hover){.sh__link:hover{color:var(--tinta)}}
 
 /* linhas de título que sobem (animação feita no JS) */
 .palavra{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em 0 .22em;margin:-.16em 0 -.22em}
