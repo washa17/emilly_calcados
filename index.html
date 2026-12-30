@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home.css?v=2">
 <link rel="stylesheet" href="css/transicao.css">
 <script>
   /* Animações ligadas, a menos que a pessoa tenha pedido para reduzir movimento.
@@ -29,7 +29,7 @@
 <script defer src="js/lenis.min.js"></script>
 <link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
 <script type="module" blocking="render" src="js/barra-cliente.js"></script>
-<script type="module" src="js/home.js"></script>
+<script type="module" src="js/home.js?v=2"></script>
 <link rel="stylesheet" href="css/paginas.css">
 <script src="js/paginas.js"></script>
 </head>
@@ -40,25 +40,13 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="topo" aria-label="Destaque">
-    <!-- celular: foto e pegadas (no computador ficam escondidas) -->
-    <picture class="hero__foto">
-      <source media="(max-width:860px)" srcset="img/hero-mobile.webp">
-      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async">
-    </picture>
+    <img class="hero__foto" src="img/hero-mobile.webp" alt="" decoding="async" fetchpriority="high">
     <div class="hero__passos" aria-hidden="true">
       <svg viewBox="6.5 2.8 8 17.5" style="left:calc(90% + -28.0px);top:calc(87% + -25.8px);width:30px;--o:0.95;--d:0.60s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
       <svg viewBox="6.5 2.8 8 17.5" style="left:calc(84.5% + -0.5px);top:calc(83% + -36.5px);width:27px;--o:0.81;--d:0.82s"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></svg>
       <svg viewBox="6.5 2.8 8 17.5" style="left:calc(79% + -25.0px);top:calc(79% + -19.2px);width:24px;--o:0.67;--d:1.04s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
       <svg viewBox="6.5 2.8 8 17.5" style="left:calc(73.5% + 2.5px);top:calc(75% + -30.0px);width:21px;--o:0.53;--d:1.26s"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></svg>
       <svg viewBox="6.5 2.8 8 17.5" style="left:calc(68% + -22.5px);top:calc(71% + -13.8px);width:19px;--o:0.39;--d:1.48s"><g transform="translate(21 0) scale(-1 1)"><path d="M9 3.4c2.6-.5 4.6 1 4.6 3.6 0 2.3-.8 4-.9 5.4H8.3C7.9 11 7 9.5 7 7.3c0-2 .9-3.5 2-3.9z"/><path d="M8.4 15.2h4.2c.4 0 .7.3.7.7v.8c0 1.7-1.2 3-2.8 3s-2.8-1.3-2.8-3v-.8c0-.4.3-.7.7-.7z"/></g></svg>
-    </div>
-
-    <div class="hero__tam" aria-hidden="true" data-entra><span id="tam-num">42</span></div>
-    <div class="hero__trilha" aria-hidden="true" data-entra></div>
-
-    <div class="hero__disco" data-entra>
-      <svg class="hero__anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" vector-effect="non-scaling-stroke"/></svg>
-      <div class="slot"><span>Carregando foto…</span><img src="https://images.unsplash.com/photo-1457968867385-9f877f3f2bce?auto=format&fit=crop&q=80&w=1200" alt="Tênis em destaque" decoding="async" fetchpriority="high"></div>
     </div>
 
     <div class="selo" aria-hidden="true" data-entra>
@@ -70,10 +58,9 @@
     </div>
 
     <div class="hero__texto" data-entra>
-      <h1 class="so-cel" aria-label="Seu estilo, suas regras."><span class="l">Seu</span><span class="l">estilo,</span><span class="l marca">suas</span><span class="l marca">regras.</span></h1>
-      <h1 class="so-pc" aria-label="Seu novo passo."><span class="l">Seu</span><span class="l">novo</span><span class="l">passo.</span></h1>
-      <p class="hero__sub"><span class="so-pc">Mais que um tênis. Uma expressão do seu estilo.</span><span class="so-cel">Calçados que acompanham sua atitude em qualquer lugar.</span></p>
-      <a class="btn btn--tinta" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Explorar coleção">Explorar coleção</span></span></a>
+      <h1 aria-label="Seu estilo, suas regras."><span class="l">Seu</span><span class="l">estilo,</span><span class="l marca">suas</span><span class="l marca">regras.</span></h1>
+      <p class="hero__sub">Calçados que acompanham sua atitude em qualquer lugar.</p>
+      <a class="btn" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Explorar coleção">Explorar coleção</span></span></a>
     </div>
   </section>
 
