@@ -12,8 +12,7 @@ const pode = p => eu.papel !== "funcionaria" || eu.permissoes?.includes(p);
 
 function pintar() {
   const lapis = (nome, perm, rotulo) => pode(perm) ? `<button class="lapis" data-v="${nome}" aria-label="Editar ${rotulo}">${LAPIS}</button>` : "";
-  tela.innerHTML = `<h1>Início</h1>`
-    + Object.entries(NOMES).map(([n, titulo]) => `<section class="vt"><div class="cab"><h2>${titulo}</h2>${lapis(n, "inicio.editar-vitrines", titulo)}</div><div class="fila">${escolher(n, vitrines[n], modelos).map(m => `<div class="c"><img src="${esc(m.miniatura)}" alt=""><b>${esc(m.nome)}</b><small>${brl(m.preco)}</small></div>`).join("") || "<p>Vitrine vazia.</p>"}</div></section>`).join("")
+  tela.innerHTML = Object.entries(NOMES).map(([n, titulo]) => `<section class="vt"><div class="cab"><h2>${titulo}</h2>${lapis(n, "inicio.editar-vitrines", titulo)}</div><div class="fila">${escolher(n, vitrines[n], modelos).map(m => `<div class="c"><img src="${esc(m.miniatura)}" alt=""><b>${esc(m.nome)}</b><small>${brl(m.preco)}</small></div>`).join("") || "<p>Vitrine vazia.</p>"}</div></section>`).join("")
     + `<section class="vt"><div class="cab"><h2>Sobre</h2>${lapis("sobre", "inicio.editar-textos", "texto Sobre")}</div><p class="sobre">${esc(vitrines.sobre?.texto || "O site mostra o texto padrão.")}</p></section>`;
   tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => folha(b.dataset.v));
 }
@@ -60,10 +59,10 @@ function folha(nome) {
 (async () => {
   eu = await minhaFicha();
   if (eu.estado !== "ok") return location.replace("painel.html");
-  if (!pode("inicio.ver")) return tela.innerHTML = '<h1>Sem permissão</h1><a class="btn" href="painel.html">Voltar</a>';
+  if (!pode("inicio.ver")) return document.querySelector("#topo-titulo").hidden = true, tela.innerHTML = '<h1>Sem permissão</h1><a class="btn" href="painel.html">Voltar</a>';
   [modelos, vitrines] = await Promise.all([listarModelos(), lerVitrines()]);
   /* a animação de abertura só roda na primeira vez, não a cada salvamento */
   tela.classList.add("entrando");
   pintar();
   setTimeout(() => tela.classList.remove("entrando"), 1200);
-})().catch(e => { console.error(e); tela.innerHTML = "<h1>Ops</h1><p>Não consegui abrir o Início. Confira as regras do Firestore.</p>"; });
+})().catch(e => { console.error(e); document.querySelector("#topo-titulo").hidden = true; tela.innerHTML = "<h1>Ops</h1><p>Não consegui abrir o Início. Confira as regras do Firestore.</p>"; });
