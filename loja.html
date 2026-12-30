@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coleção — Emilly Calçados</title>
+<meta name="description" content="Veja toda a coleção da Emilly Calçados e filtre por numeração, marca, preço, lançamentos e ofertas.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/loja.css">
+<link rel="stylesheet" href="css/transicao.css">
+<script>
+  /* Animações ligadas, a menos que a pessoa tenha pedido para reduzir movimento.
+     Se o GSAP não carregar, a página remove esta marca e mostra tudo. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
+<script defer src="js/gsap.min.js"></script>
+<link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
+<script type="module" blocking="render" src="js/barra-cliente.js"></script>
+<script type="module" src="js/loja.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body data-aba="buscar">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main" class="loja">
+
+  <!-- ===== TOPO: título que acompanha o filtro + busca ===== -->
+  <section class="loja__topo" aria-label="Busca">
+    <div class="loja__tam" id="num-fundo" aria-hidden="true"></div>
+    <h1 id="titulo-loja">Coleção</h1>
+    <form class="busca" id="form-busca" role="search">
+      <svg class="busca__lupa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.8 4.8"/></svg>
+      <input id="busca" name="q" type="search" placeholder="Buscar por modelo ou marca" aria-label="Buscar por modelo ou marca" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60">
+      <button class="busca__limpar" id="busca-limpar" type="button" aria-label="Limpar busca" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ===== FAIXA RÁPIDA =====
+       O loja.js move esta faixa para dentro do cabeçalho (segunda linha que desce ao rolar para cima). -->
+  <section class="faixa" id="faixa" aria-label="Filtros">
+    <button class="faixa__filtrar" id="abrir-filtros" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <span>Filtrar</span><b class="faixa__badge" id="n-filtros" hidden>0</b>
+    </button>
+    <div class="faixa__lista" id="faixa-lista" role="group" aria-label="Atalhos">
+      <button class="chip" type="button" data-atalho="cat:Masculino" aria-pressed="false">Masculino</button>
+      <button class="chip" type="button" data-atalho="cat:Feminino" aria-pressed="false">Feminino</button>
+      <button class="chip" type="button" data-atalho="novo" aria-pressed="false">Lançamentos</button>
+      <button class="chip" type="button" data-atalho="oferta" aria-pressed="false">Ofertas</button>
+      <span class="faixa__ativos" id="faixa-ativos"></span>
+    </div>
+  </section>
+
+  <!-- ===== RESULTADO ===== -->
+  <section class="resultado" aria-labelledby="titulo-loja">
+    <div class="resultado__topo">
+      <p class="resultado__contagem" id="contagem" role="status">Carregando modelos…</p>
+      <label class="ordem">
+        <span class="sr-only">Ordenar por</span>
+        <select id="ordem">
+          <option value="">Mais relevantes</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="novos">Novidades</option>
+        </select>
+      </label>
+    </div>
+    <div class="grade" id="grade" aria-busy="true"></div>
+  </section>
+</main>
+
+<!-- ===== FOLHA DE FILTROS (sobe de baixo no celular, entra pela direita no computador) ===== -->
+<dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+  <div class="folha__painel">
+    <span class="folha__alca" aria-hidden="true"></span>
+    <header class="folha__topo">
+      <h2 id="folha-titulo">Filtrar</h2>
+      <button class="folha__fechar" id="folha-fechar" type="button">Fechar</button>
+    </header>
+
+    <div class="folha__corpo">
+      <fieldset class="grupo">
+        <legend>Numeração</legend>
+        <div class="regua-f" id="f-tam" role="group" aria-label="Numeração"></div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Categoria</legend>
+        <div class="opcoes" id="f-cat">
+          <button class="chip" type="button" data-g="cat" data-v="" aria-pressed="false">Todas</button>
+          <button class="chip" type="button" data-g="cat" data-v="Masculino" aria-pressed="false">Masculino</button>
+          <button class="chip" type="button" data-g="cat" data-v="Feminino" aria-pressed="false">Feminino</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo" id="grupo-marca">
+        <legend>Marca</legend>
+        <div class="opcoes" id="f-marca"></div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Preço</legend>
+        <div class="opcoes" id="f-preco">
+          <button class="chip" type="button" data-g="preco" data-v="" aria-pressed="false">Qualquer</button>
+          <button class="chip" type="button" data-g="preco" data-v="ate600" aria-pressed="false">Até R$ 600</button>
+          <button class="chip" type="button" data-g="preco" data-v="600a800" aria-pressed="false">R$ 600 a R$ 800</button>
+          <button class="chip" type="button" data-g="preco" data-v="acima800" aria-pressed="false">Acima de R$ 800</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Só mostrar</legend>
+        <div class="opcoes">
+          <button class="chip" type="button" data-g="novo" data-v="1" aria-pressed="false">Lançamentos</button>
+          <button class="chip" type="button" data-g="oferta" data-v="1" aria-pressed="false">Ofertas</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <footer class="folha__rodape">
+      <button class="btn btn--contorno" id="f-limpar" type="button"><span class="btn__corte"><span class="btn__txt" data-txt="Limpar tudo">Limpar tudo</span></span></button>
+      <button class="btn" id="f-aplicar" type="button"><span class="btn__corte"><span class="btn__txt" id="f-aplicar-txt" data-txt="Ver modelos">Ver modelos</span></span></button>
+    </footer>
+  </div>
+</dialog>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

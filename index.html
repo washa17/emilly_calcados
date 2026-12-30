@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emilly Calçados — Seu novo passo</title>
+<meta name="description" content="Emilly Calçados: tênis com lançamentos, edições limitadas e ofertas especiais.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/transicao.css">
+<script>
+  /* Animações ligadas, a menos que a pessoa tenha pedido para reduzir movimento.
+     Se o GSAP não carregar, a página remove esta marca e mostra tudo. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/ScrollTrigger.min.js"></script>
+<script defer src="js/lenis.min.js"></script>
+<link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
+<script type="module" blocking="render" src="js/barra-cliente.js"></script>
+<script type="module" src="js/home.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body data-aba="inicio" data-menu="inicio">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="topo" aria-label="Destaque">
+    <div class="hero__tam" aria-hidden="true" data-entra><span id="tam-num">42</span></div>
+    <div class="hero__trilha" aria-hidden="true" data-entra></div>
+
+    <div class="hero__disco" data-entra>
+      <svg class="hero__anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" vector-effect="non-scaling-stroke"/></svg>
+      <div class="slot"><span>Carregando foto…</span><img src="https://images.unsplash.com/photo-1457968867385-9f877f3f2bce?auto=format&fit=crop&q=80&w=1200" alt="Tênis em destaque" decoding="async" fetchpriority="high"></div>
+    </div>
+
+    <div class="selo" aria-hidden="true" data-entra>
+      <svg class="selo__texto" viewBox="0 0 150 150">
+        <defs><path id="selo-arco" d="M75 75 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs>
+        <text><textPath href="#selo-arco" textLength="372" lengthAdjust="spacing">Emilly Calçados · Seu novo passo · </textPath></text>
+      </svg>
+      <span class="selo__mono"></span>
+    </div>
+
+    <div class="hero__texto" data-entra>
+      <h1 aria-label="Seu novo passo."><span class="l">Seu</span><span class="l">novo</span><span class="l">passo.</span></h1>
+      <p class="hero__sub">Mais que um tênis. Uma expressão do seu estilo.</p>
+      <a class="btn btn--tinta" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Explorar coleção">Explorar coleção</span></span></a>
+    </div>
+  </section>
+
+  <!-- ===== RÉGUA DE NUMERAÇÃO ===== -->
+  <div class="regua" id="regua" aria-hidden="true">
+    <span class="regua__rotulo">Numeração</span>
+    <i class="regua__marca"></i>
+    <div class="regua__pista" id="pista"></div>
+  </div>
+
+  <!-- ===== MAIS VENDIDOS ===== -->
+  <section class="secao" aria-labelledby="t-mais">
+    <div class="sh"><h2 id="t-mais">Mais vendidos</h2><a class="sh__link" href="loja.html">Ver tudo</a></div>
+    <div class="mosaico" id="lista-mais" aria-busy="true"></div>
+  </section>
+
+  <!-- ===== LANÇAMENTOS (no computador, a seção gruda e os cards correm de lado) ===== -->
+  <section class="lancamentos" aria-labelledby="t-lanc">
+    <div class="lancamentos__palco">
+      <div class="lancamentos__topo">
+        <h2 class="lancamentos__titulo" id="t-lanc"><span class="t-contorno">Lançamentos</span><span class="t-cheio" aria-hidden="true">Lançamentos</span></h2>
+        <a class="btn" href="loja.html?novo=1"><span class="btn__corte"><span class="btn__txt" data-txt="Ver todos">Ver todos</span></span></a>
+      </div>
+      <div class="fila" id="lista-lancamentos" aria-busy="true"></div>
+      <div class="progresso" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ===== SELEÇÃO DA SEMANA ===== -->
+  <section class="secao" aria-labelledby="t-sel">
+    <div class="sh"><h2 id="t-sel">Seleção da semana</h2></div>
+    <div class="trio" id="lista-selecao" aria-busy="true"></div>
+  </section>
+
+  <!-- ===== OFERTAS ===== -->
+  <section class="secao" aria-labelledby="t-of">
+    <div class="sh"><h2 id="t-of">Ofertas especiais</h2><a class="sh__link" href="loja.html?oferta=1">Ver ofertas</a></div>
+    <div class="fila" id="lista-ofertas" aria-busy="true"></div>
+    <div class="progresso" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="sobre secao" id="sobre" aria-labelledby="t-sobre">
+    <div class="sobre__marca" aria-hidden="true"></div>
+    <div>
+      <h2 id="t-sobre">Estilo é atitude.</h2>
+      <p class="sobre__texto" id="texto-sobre">Encontrar o tênis certo vai além de escolher um modelo. É encontrar aquilo que representa seu movimento, sua personalidade e seu estilo.</p>
+    </div>
+    <div class="slot"><span>Carregando foto…</span><img src="https://images.unsplash.com/photo-1551747777-458b63c6ae38?auto=format&fit=crop&q=80&w=1200" alt="Pessoa usando tênis branco" loading="lazy" decoding="async"></div>
+  </section>
+
+  <!-- ===== CHAMADA FINAL ===== -->
+  <section class="final" aria-labelledby="t-final">
+    <div class="final__trilha" aria-hidden="true"></div>
+    <h2 id="t-final">Dê o seu próximo passo.</h2>
+    <a class="btn btn--tinta" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Ver a coleção">Ver a coleção</span></span></a>
+  </section>
+
+</main>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recuperar senha — Emilly Calçados</title>
+<meta name="description" content="Receba um link para criar uma nova senha.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+<script defer src="js/gsap.min.js"></script>
+<script type="module" blocking="render" src="js/recuperar.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<main id="main" class="auth">
+
+  <aside class="auth__marca" data-entra>
+    <div class="auth__trilha" aria-hidden="true"></div>
+    <span class="auth__mono" aria-hidden="true"></span>
+    <h2>Seu novo passo começa aqui.</h2>
+    <ul class="auth__lista">
+      <li>Acompanhe pedidos e rastreio</li>
+      <li>Endereço salvo para comprar em segundos</li>
+      <li>Pontos e cupons a cada par que você leva</li>
+    </ul>
+  </aside>
+
+  <div class="auth__painel">
+    <div class="auth__card" data-entra>
+      <h1>Recuperar senha</h1>
+      <p class="auth__sub">Digite seu e-mail e enviaremos um link para criar uma nova senha.</p>
+      <form id="form" novalidate>
+        <div class="campo" id="c-email"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-email"><small class="erro" id="e-email" role="alert"></small></div>
+        <button class="btn" type="submit"><span class="btn__corte"><span class="btn__txt" data-txt="Enviar link">Enviar link</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+      </form>
+      <p class="status" id="status" role="status"></p>
+      <p class="trocar">Lembrou a senha? <a href="entrar.html">Voltar ao login</a></p>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

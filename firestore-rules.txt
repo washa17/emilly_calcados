@@ -1,0 +1,265 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    function verificado() {
+      return logado() && request.auth.token.email_verified == true;
+    }
+
+    function meuEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function caminho() {
+      return /databases/$(database)/documents/equipe/$(meuEmail());
+    }
+
+    function gerencia() {
+      return verificado()
+        && exists(caminho())
+        && get(caminho()).data.ativo == true
+        && get(caminho()).data.papel in ['proprietaria', 'administradora'];
+    }
+
+    function valida() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nome', 'papel', 'ativo', 'permissoes'])
+        && d.nome is string
+        && d.ativo is bool
+        && d.permissoes is list
+        && d.papel in ['administradora', 'funcionaria'];
+    }
+
+    function daEquipe() {
+      return verificado()
+        && exists(caminho())
+        && get(caminho()).data.ativo == true;
+    }
+
+    function pode(p) {
+      return daEquipe()
+        && (get(caminho()).data.papel != 'funcionaria'
+          || p in get(caminho()).data.permissoes);
+    }
+
+    function mudou(campos) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(campos);
+    }
+
+    function soMudou(campos) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos);
+    }
+
+    // "2026-12-31" vira data
+    function dataDe(s) {
+      let p = s.split('-');
+      return timestamp.date(int(p[0]), int(p[1]), int(p[2]));
+    }
+
+    // Horário de Brasília
+    function agoraNaLoja() {
+      return request.time - duration.value(3, 'h');
+    }
+
+    // Data específica vale por cima da semana. 1 = segunda ... 7 = domingo.
+    function agenda() {
+      let ref = /databases/$(database)/documents/loja/calendario;
+      return exists(ref) ? get(ref).data : {};
+    }
+
+    function horarioDe(s) {
+      let a = agenda();
+      let d = string(dataDe(s).dayOfWeek());
+      let util = {'abre': '09:00', 'fecha': '18:00'};
+      let padrao = {'1': util, '2': util, '3': util, '4': util, '5': util,
+        '6': {'abre': '09:00', 'fecha': '14:00'}, '7': null};
+      return a.get('datas', {}).get(s, a.get('semana', {}).get(d, padrao[d]));
+    }
+
+    function lojaAberta(s) {
+      return s is string
+        && s.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && !(s in agenda().get('dias', []))
+        && horarioDe(s) != null;
+    }
+
+    function minutosDe(h) {
+      return int(h.split(':')[0]) * 60 + int(h.split(':')[1]);
+    }
+
+    // De hoje até 6 dias à frente. Hoje, só antes de fechar.
+    function dentroDoPrazo(s) {
+      let hoje = agoraNaLoja().date();
+      return dataDe(s) >= hoje
+        && dataDe(s) <= hoje + duration.value(6, 'd')
+        && (dataDe(s) > hoje
+          || agoraNaLoja().hours() * 60 + agoraNaLoja().minutes()
+            < minutosDe(horarioDe(s).fecha));
+    }
+
+    function retiradaValida() {
+      let d = request.resource.data;
+      return d.tipo == 'entrega'
+        || (d.tipo == 'retirada'
+          && lojaAberta(d.dataRetirada)
+          && dentroDoPrazo(d.dataRetirada));
+    }
+
+    // Cada mudança de status pede a sua permissão.
+    function passoDaLoja() {
+      let de = resource.data.status;
+      let para = request.resource.data.status;
+      return (de == 'solicitado' && para in ['aguardando', 'reservado'] && pode('pedidos.ver'))
+        || (de == 'aguardando' && para == 'pago' && pode('pedidos.pagar'))
+        || (de == 'pago' && para == 'enviado' && pode('pedidos.enviar'))
+        || (de == 'enviado' && para == 'entregue' && pode('pedidos.entregar'))
+        || (de == 'reservado' && para == 'retirado' && pode('pedidos.retirar'))
+        || (de in ['solicitado', 'aguardando', 'reservado', 'pago']
+          && para == 'cancelado' && pode('pedidos.cancelar'));
+    }
+
+    // Só a gerência muda o prazo e o sinal de uma reserva.
+    function aumentaPrazo() {
+      let d = request.resource.data;
+      return gerencia()
+        && resource.data.status == 'reservado'
+        && d.status == 'reservado'
+        && soMudou(['dataRetirada', 'dataAnterior', 'sinal', 'atualizadoEm'])
+        && d.dataRetirada >= resource.data.dataRetirada
+        && (d.dataRetirada == resource.data.dataRetirada || lojaAberta(d.dataRetirada))
+        && d.sinal >= 0
+        && d.sinal < d.total;
+    }
+
+    function cupomValido(codigoDocumento) {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'codigo', 'tipo', 'valor', 'validade', 'usoMax', 'minimo',
+          'clienteId', 'ativo', 'origem', 'criadoEm', 'demonstracao', 'oculto'
+        ])
+        && d.codigo is string
+        && d.codigo == codigoDocumento
+        && d.tipo in ['percentual', 'valor']
+        && d.valor is number
+        && d.valor > 0
+        && d.usoMax is number
+        && d.usoMax >= 1
+        && d.minimo is number
+        && d.minimo >= 0
+        && d.ativo is bool
+        && d.oculto is bool
+        && d.origem in ['pontos', 'loja'];
+    }
+
+    // Desativado pelo painel: clientes não veem modelos nem vitrines, nem fazem pedidos.
+    function siteNoAr() {
+      let ref = /databases/$(database)/documents/loja/site;
+      return !exists(ref) || get(ref).data.ativo != false;
+    }
+
+    match /modelos/{id} {
+      allow read: if (resource.data.publicado == true && (siteNoAr() || daEquipe()))
+        || pode('catalogo.ver');
+
+      allow create: if pode('catalogo.editar') && pode('catalogo.preco');
+
+      allow update: if (!mudou(['nome', 'marca', 'categoria', 'descricao', 'lancamento'])
+          || pode('catalogo.editar'))
+        && (!mudou(['preco', 'precoAntigo']) || pode('catalogo.preco'))
+        && (!mudou(['publicado']) || pode('catalogo.visibilidade'))
+        && (!mudou(['cores'])
+          || pode('catalogo.estoque')
+          || pode('catalogo.fotos')
+          || pode('pedidos.ver'))
+        && daEquipe();
+
+      allow delete: if pode('catalogo.excluir');
+    }
+
+    match /pedidos/{id} {
+      allow read: if (logado() && resource.data.clienteId == request.auth.uid)
+        || pode('pedidos.ver');
+
+      allow create: if logado()
+        && request.resource.data.clienteId == request.auth.uid
+        && request.resource.data.status == 'solicitado'
+        && request.resource.data.codigo == id
+        && !request.resource.data.keys().hasAny(['reservou', 'baixou', 'sinal', 'dataAnterior', 'pagoEm'])
+        && retiradaValida()
+        && (siteNoAr() || daEquipe());
+
+      allow update: if (logado()
+          && resource.data.clienteId == request.auth.uid
+          && resource.data.status == 'solicitado'
+          && request.resource.data.status == 'cancelado'
+          && request.resource.data.canceladoPor == 'cliente'
+          && soMudou(['status', 'canceladoPor', 'atualizadoEm']))
+        || (soMudou([
+            'status', 'reservou', 'baixou', 'rastreio',
+            'expiraEm', 'pagoEm', 'canceladoPor', 'atualizadoEm'
+          ])
+          && passoDaLoja())
+        || aumentaPrazo();
+    }
+
+    match /cupons/{codigo} {
+      allow get: if logado();
+
+      allow list: if (logado() && resource.data.oculto == false)
+        || pode('cupons.ver');
+
+      allow create, update: if pode('cupons.editar') && cupomValido(codigo);
+
+      allow delete: if pode('cupons.editar');
+    }
+
+    match /loja/{doc} {
+      allow read: if true;
+      allow write: if gerencia()
+        || (doc == 'calendario' && pode('loja.calendario'))
+        || (doc == 'passos' && pode('cupons.editar'));
+    }
+
+    match /vitrines/{nome} {
+      allow read: if siteNoAr() || daEquipe();
+
+      allow write: if (nome == 'sobre' && pode('inicio.editar-textos'))
+        || (nome != 'sobre' && pode('inicio.editar-vitrines'));
+    }
+
+    match /auditoria/{id} {
+      allow read: if gerencia();
+
+      allow create: if daEquipe()
+        && request.resource.data.quem == meuEmail()
+        && request.resource.data.quando == request.time;
+    }
+
+    match /clientes/{uid} {
+      allow read: if (logado() && request.auth.uid == uid) || pode('loja.lgpd');
+      allow write: if logado() && request.auth.uid == uid;
+    }
+
+    match /equipe/{email} {
+      allow get: if (verificado() && meuEmail() == email) || gerencia();
+
+      allow list: if gerencia();
+
+      // Ninguém mexe na própria ficha nem na da proprietária.
+      // Nada é apagado.
+      allow create: if gerencia()
+        && email == email.lower()
+        && valida();
+
+      allow update: if gerencia()
+        && meuEmail() != email
+        && resource.data.papel != 'proprietaria'
+        && valida();
+    }
+  }
+}

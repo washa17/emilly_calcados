@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#141414">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trocas e devoluções — Emilly Calçados</title>
+<meta name="description" content="Não serviu, veio com defeito ou você desistiu? Veja o prazo, o que a Emilly Calçados faz em cada caso e como pedir pelo WhatsApp.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/trocas.css">
+<script type="module" blocking="render" src="js/trocas.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main" class="tr">
+
+  <!-- ===== ESCOLHA O SEU CASO: as três linhas são o menu; a etiqueta mostra o caso escolhido ===== -->
+  <header class="tr-hero">
+    <h1>O que aconteceu com o seu par?</h1>
+    <p class="tr-hero__sub">Toque no seu caso para ver o prazo, o que a loja faz e como pedir.</p>
+
+    <div class="tr-casos" role="tablist" aria-label="O que aconteceu com o seu par">
+      <button class="tr-caso" role="tab" id="caso-numero" data-caso="numero" aria-controls="p-numero" aria-selected="true" type="button">
+        <i class="tr-caso__pe" aria-hidden="true"></i>
+        <span class="tr-caso__t">Não serviu.</span>
+        <span class="tr-caso__prazo"><span data-troca="numeracaoDias">7</span> dias</span>
+      </button>
+      <button class="tr-caso" role="tab" id="caso-defeito" data-caso="defeito" aria-controls="p-defeito" aria-selected="false" tabindex="-1" type="button">
+        <i class="tr-caso__pe" aria-hidden="true"></i>
+        <span class="tr-caso__t">Veio com defeito.</span>
+        <span class="tr-caso__prazo"><span data-troca="defeitoDias">30</span> dias</span>
+      </button>
+      <button class="tr-caso" role="tab" id="caso-desistir" data-caso="desistir" aria-controls="p-desistir" aria-selected="false" tabindex="-1" type="button">
+        <i class="tr-caso__pe" aria-hidden="true"></i>
+        <span class="tr-caso__t">Desisti da compra.</span>
+        <span class="tr-caso__prazo"><span data-troca="arrependimentoDias">7</span> dias</span>
+      </button>
+    </div>
+
+    <!-- etiqueta: à esquerda o prazo (a parte amarela), à direita o que acontece -->
+    <section class="tr-etiqueta" id="p-numero" role="tabpanel" aria-labelledby="caso-numero">
+      <div class="tr-etiqueta__prazo">
+        <small>Você tem</small>
+        <b><span data-troca="numeracaoDias">7</span></b>
+        <span>dias, contados do dia em que você recebe ou retira o par.</span>
+      </div>
+      <div class="tr-etiqueta__corpo">
+        <dl>
+          <div><dt>A loja faz</dt><dd>Troca por outro número ou modelo que esteja em estoque.</dd></div>
+          <div><dt>Se o preço mudar</dt><dd>Você paga a diferença ou fica com crédito para usar na loja.</dd></div>
+          <div><dt>Frete</dt><dd>Combinado pelo WhatsApp. Indo até a loja, não tem frete.</dd></div>
+        </dl>
+        <p class="tr-etiqueta__nota">Essa troca é uma facilidade da loja, não uma obrigação da lei. O par precisa estar como a seção “Volta do jeito que chegou” descreve.</p>
+        <div class="tr-etiqueta__pe">
+          <a class="btn" data-pedido="Quero trocar o meu par por outro número ou modelo." href="#" target="_blank" rel="noopener"><span class="btn__corte"><span class="btn__txt" data-txt="Pedir a troca">Pedir a troca</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tr-etiqueta" id="p-defeito" role="tabpanel" aria-labelledby="caso-defeito" hidden>
+      <div class="tr-etiqueta__prazo">
+        <small>Você tem</small>
+        <b><span data-troca="defeitoDias">30</span></b>
+        <span>dias, contados do dia em que você recebe ou retira o par. Se o defeito só aparece com o uso, conta do dia em que você nota.</span>
+      </div>
+      <div class="tr-etiqueta__corpo">
+        <dl>
+          <div><dt>A loja faz</dt><dd>Conserta ou troca por um par igual, em até 30 dias.</dd></div>
+          <div><dt>Se não resolver</dt><dd>Você escolhe: outro par, o dinheiro de volta ou um abatimento no preço.</dd></div>
+          <div><dt>Frete</dt><dd>Por conta da loja.</dd></div>
+        </dl>
+        <p class="tr-etiqueta__nota">Descolando, costura aberta e sola solta são defeito. Desgaste normal, manchas e danos de mau uso ou de lavagem errada não são. Mande fotos na conversa.</p>
+        <div class="tr-etiqueta__pe">
+          <a class="btn" data-pedido="Meu par chegou com defeito." href="#" target="_blank" rel="noopener"><span class="btn__corte"><span class="btn__txt" data-txt="Avisar do defeito">Avisar do defeito</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tr-etiqueta" id="p-desistir" role="tabpanel" aria-labelledby="caso-desistir" hidden>
+      <div class="tr-etiqueta__prazo">
+        <small>Você tem</small>
+        <b><span data-troca="arrependimentoDias">7</span></b>
+        <span>dias corridos, contados do dia em que você recebe o pedido em casa. Não precisa dar motivo.</span>
+      </div>
+      <div class="tr-etiqueta__corpo">
+        <dl>
+          <div><dt>A loja faz</dt><dd>Devolve o valor pago, incluindo o frete que você pagou na ida.</dd></div>
+          <div><dt>Vale para</dt><dd>Compras com entrega, feitas pelo site (artigo 49 do Código de Defesa do Consumidor).</dd></div>
+          <div><dt>E a reserva na loja?</dt><dd>É compra de balcão e não tem esse prazo. Ainda vale troca por defeito ou por outro número.</dd></div>
+        </dl>
+        <div class="tr-etiqueta__pe">
+          <a class="btn" data-pedido="Quero desistir da compra e devolver o meu pedido." href="#" target="_blank" rel="noopener"><span class="btn__corte"><span class="btn__txt" data-txt="Desistir da compra">Desistir da compra</span></span></a>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- ===== COMO PEDIR: um caminho de quatro passos ===== -->
+  <section class="tr-como" id="como" aria-labelledby="t-como">
+    <h2 id="t-como">Como pedir</h2>
+    <ol class="tr-passos">
+      <li><i aria-hidden="true"></i><h3>Avise a loja</h3><p>Use o botão do seu caso. A conversa abre no WhatsApp com a mensagem pronta. Diga o código do pedido (como EC-1042), que está na aba Pedidos da sua conta.</p></li>
+      <li><i aria-hidden="true"></i><h3>Combine a volta</h3><p>A loja confirma o pedido e diz como devolver: levando até a loja ou enviando pelo correio.</p></li>
+      <li><i aria-hidden="true"></i><h3>Mande o par</h3><p>Na caixa original, com tudo o que veio junto. Guarde o comprovante de envio.</p></li>
+      <li><i aria-hidden="true"></i><h3>Pronto</h3><p>Quando o par chega, a loja confere e conclui a troca ou o reembolso.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== CONDIÇÕES ===== -->
+  <section class="tr-volta" id="condicoes" aria-labelledby="t-volta">
+    <h2 id="t-volta">Volta do jeito que chegou.</h2>
+    <ul class="tr-checks">
+      <li><b>Sem sinais de uso</b><span>Sola limpa, sem marcas de rua, sem cheiro, sujeira ou riscos.</span></li>
+      <li><b>Na caixa original</b><span>Com as etiquetas, o papel de enchimento e os acessórios.</span></li>
+      <li><b>Com o código do pedido</b><span>Pode ser o código (como EC-1042) ou a nota fiscal.</span></li>
+    </ul>
+    <p class="tr-volta__nota">Isso vale para troca de número ou modelo e para desistência. Em caso de defeito, a embalagem não precisa estar perfeita: o importante é mostrar o problema.</p>
+  </section>
+
+  <!-- ===== REEMBOLSO ===== -->
+  <section class="tr-dinheiro" id="reembolso" aria-labelledby="t-din">
+    <h2 id="t-din" class="tr-dinheiro__n"><span data-troca="reembolsoDiasUteis">7</span><small>dias úteis</small></h2>
+    <div class="tr-dinheiro__txt">
+      <p><strong>É o prazo para o dinheiro voltar.</strong> Quando a devolução é aprovada, o valor volta por Pix, para a chave que você informar na conversa, depois que a loja receber e conferir o par.</p>
+      <p>Se você usou cupom, devolvemos o que você realmente pagou. Os pontos do Passos ligados ao pedido devolvido são ajustados.</p>
+    </div>
+  </section>
+
+  <!-- ===== DÚVIDA ===== -->
+  <section class="tr-duvida" aria-labelledby="t-duvida">
+    <h2 id="t-duvida">Não sabe em qual caso o seu se encaixa?</h2>
+    <p>Chame a loja e conte o que houve. A gente diz o que dá para fazer.</p>
+    <a class="btn" data-pedido="Tenho uma dúvida sobre troca ou devolução." href="#" target="_blank" rel="noopener"><span class="btn__corte"><span class="btn__txt" data-txt="Falar com a loja">Falar com a loja</span></span></a>
+  </section>
+
+</main>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

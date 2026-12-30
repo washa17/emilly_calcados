@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finalizar compra — Emilly Calçados</title>
+<meta name="description" content="Confira os itens, escolha como receber e finalize pelo WhatsApp da Emilly Calçados.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/pagamento.css">
+<link rel="stylesheet" href="css/transicao.css">
+<script defer src="js/gsap.min.js"></script>
+<script type="module" blocking="render" src="js/pagamento.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main" class="pag">
+
+  <!-- ===== TOPO: voltar, título e passos ===== -->
+  <header class="pag__topo">
+    <button class="pag__voltar" id="voltar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Voltar</span></button>
+    <h1 id="titulo">Finalizar compra</h1>
+    <ol class="pag__passos" id="passos" aria-label="Etapas da compra">
+      <li data-passo="itens"><svg viewBox="6.5 2.8 8 17.5" aria-hidden="true"><use href="#pegada-forma"/></svg><span>Itens</span></li>
+      <li data-passo="forma"><svg viewBox="6.5 2.8 8 17.5" aria-hidden="true"><use href="#pegada-forma"/></svg><span>Entrega</span></li>
+      <li data-passo="meio"><svg viewBox="6.5 2.8 8 17.5" aria-hidden="true"><use href="#pegada-forma"/></svg><span id="passo-meio">Endereço</span></li>
+      <li data-passo="revisao"><svg viewBox="6.5 2.8 8 17.5" aria-hidden="true"><use href="#pegada-forma"/></svg><span>Confirmar</span></li>
+    </ol>
+  </header>
+
+  <div class="pag__corpo" id="corpo" aria-busy="true">
+
+    <!-- ===== 1. ITENS ===== -->
+    <section class="painel" id="p-itens" aria-labelledby="t-itens" hidden>
+      <h2 id="t-itens" tabindex="-1">Confira os seus itens</h2>
+      <ul class="itens" id="itens-lista"></ul>
+      <p class="rev-pontos" id="itens-pontos" hidden></p>
+      <p class="pag__nota" id="itens-reserva"></p>
+    </section>
+
+    <!-- ===== 2. COMO RECEBER ===== -->
+    <section class="painel" id="p-forma" aria-labelledby="t-forma" hidden>
+      <h2 id="t-forma" tabindex="-1">Como você quer receber?</h2>
+      <div class="opcoes" role="radiogroup" aria-labelledby="t-forma">
+        <label class="opcao">
+          <input type="radio" name="tipo" value="entrega">
+          <span class="opcao__txt"><b>Pix pelo WhatsApp, receber em casa</b><small>A loja envia o Pix e combina o frete com você pela conversa.</small></span>
+          <span class="opcao__marca" aria-hidden="true"></span>
+        </label>
+        <label class="opcao">
+          <input type="radio" name="tipo" value="retirada">
+          <span class="opcao__txt"><b>Reservar e retirar na loja</b><small>Separamos o seu par e você passa na loja no dia que escolher.</small></span>
+          <span class="opcao__marca" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ===== 3. ENDEREÇO (entrega) ===== -->
+    <section class="painel" id="p-endereco" aria-labelledby="t-end" hidden>
+      <h2 id="t-end" tabindex="-1">Onde entregamos?</h2>
+      <p class="pag__nota" id="nota-frete"></p>
+      <div class="opcoes" id="lista-end" role="radiogroup" aria-labelledby="t-end"></div>
+      <button class="btn btn--contorno pag__novo" id="novo-end" type="button" aria-expanded="false" aria-controls="end-form"><span class="btn__corte"><span class="btn__txt" data-txt="Adicionar outro endereço">Adicionar outro endereço</span></span></button>
+
+      <form class="end-form" id="end-form" novalidate hidden aria-labelledby="end-form-t">
+        <h3 id="end-form-t">Novo endereço</h3>
+        <div class="campo" id="c-p-apelido"><label for="p-apelido">Nome do endereço</label><input id="p-apelido" name="apelido" type="text" maxlength="30" placeholder="Casa, Trabalho..." aria-describedby="e-p-apelido"><small class="erro" id="e-p-apelido" role="alert"></small></div>
+        <div class="campo" id="c-p-cep"><label for="p-cep">CEP</label><input id="p-cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" aria-describedby="d-p-cep e-p-cep"><small class="dica dica--cep" id="d-p-cep" aria-live="polite"></small><small class="erro" id="e-p-cep" role="alert"></small></div>
+        <div class="campo" id="c-p-rua"><label for="p-rua">Rua</label><input id="p-rua" name="rua" type="text" maxlength="100" autocomplete="address-line1" aria-describedby="e-p-rua"><small class="erro" id="e-p-rua" role="alert"></small></div>
+        <div class="linha-campos">
+          <div class="campo" id="c-p-numero"><label for="p-numero">Número</label><input id="p-numero" name="numero" type="text" maxlength="10" placeholder="123 ou S/N" aria-describedby="e-p-numero"><small class="erro" id="e-p-numero" role="alert"></small></div>
+          <div class="campo" id="c-p-complemento"><label for="p-complemento">Complemento <span class="opcional">(opcional)</span></label><input id="p-complemento" name="complemento" type="text" maxlength="60" autocomplete="address-line2" placeholder="Apto, bloco..." aria-describedby="e-p-complemento"><small class="erro" id="e-p-complemento" role="alert"></small></div>
+        </div>
+        <div class="campo" id="c-p-bairro"><label for="p-bairro">Bairro</label><input id="p-bairro" name="bairro" type="text" maxlength="60" aria-describedby="e-p-bairro"><small class="erro" id="e-p-bairro" role="alert"></small></div>
+        <div class="linha-campos linha-campos--uf">
+          <div class="campo" id="c-p-cidade"><label for="p-cidade">Cidade</label><input id="p-cidade" name="cidade" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="e-p-cidade"><small class="erro" id="e-p-cidade" role="alert"></small></div>
+          <div class="campo" id="c-p-uf"><label for="p-uf">UF</label><input id="p-uf" name="uf" type="text" maxlength="2" autocomplete="address-level1" placeholder="SP" aria-describedby="e-p-uf"><small class="erro" id="e-p-uf" role="alert"></small></div>
+        </div>
+        <button class="btn" id="end-salvar" type="submit"><span class="btn__corte"><span class="btn__txt" data-txt="Salvar e usar este endereço">Salvar e usar este endereço</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+        <div class="end-form__cancelar"><button class="lnk" id="end-cancelar" type="button">Cancelar</button></div>
+        <p class="status" id="end-status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ===== 2. DATA DA RETIRADA (retirada na loja) ===== -->
+    <section class="painel" id="p-data" aria-labelledby="t-data" hidden>
+      <h2 id="t-data" tabindex="-1">Quando você retira?</h2>
+      <a class="local-retirada" href="#loja" data-abrir-loja>
+        <span class="local-retirada__selo" aria-hidden="true"><svg class="ico-pin" viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span class="local-retirada__txt"><small>Você retira aqui</small><b id="local-end"></b><em>Ver no mapa</em></span>
+      </a>
+      <p class="pag__nota" id="data-nota"></p>
+
+      <div class="cal" id="cal">
+        <div class="cal__topo">
+          <button class="cal__nav" id="cal-ant" type="button" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3 id="cal-mes" aria-live="polite"></h3>
+          <button class="cal__nav" id="cal-prox" type="button" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal__semana" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+        <div class="cal__grade" id="cal-grade" role="group" aria-label="Dias do mês"></div>
+        <ul class="cal__legenda" aria-hidden="true">
+          <li><i class="leg leg--livre"></i>Livre</li>
+          <li><i class="leg leg--fechado"></i>Loja fechada</li>
+          <li><i class="leg leg--alem"></i>Depois do prazo</li>
+        </ul>
+      </div>
+
+      <div class="data-info" id="data-info" role="status"></div>
+
+      <button class="btn btn--reservar" id="confirmar-reserva" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Confirmar reserva">Confirmar reserva</span></span></button>
+      <p class="pag__nota reservar__nota" id="reservar-nota">Escolha um dia livre para confirmar a reserva. Depois do prazo, a única opção é pedir mais prazo à loja.</p>
+
+      <div class="estender" id="estender">
+        <p><b>Precisa de mais prazo?</b> Fale com a loja. Para estender é cobrado um sinal. O valor é combinado na conversa.</p>
+        <button class="btn btn--contorno" id="estender-whats" type="button"><span class="btn__corte"><span class="btn__txt" data-txt="Pedir mais prazo no WhatsApp">Pedir mais prazo no WhatsApp</span></span></button>
+      </div>
+    </section>
+
+    <!-- ===== 3. REVISÃO ===== -->
+    <section class="painel" id="p-revisao" aria-labelledby="t-rev" hidden>
+      <h2 id="t-rev" tabindex="-1">Confira o seu pedido</h2>
+      <ul class="rev-itens" id="rev-itens"></ul>
+
+      <div class="rev-entrega" id="rev-entrega"></div>
+
+      <!-- cupom: um por pedido, só sobre os produtos -->
+      <section class="cupom" id="cupom" aria-label="Cupom de desconto">
+        <button class="cupom__abrir" id="cupom-abrir" type="button" aria-expanded="false" aria-controls="cupom-corpo"><span>Usar cupom</span><small id="cupom-info"></small></button>
+        <div class="cupom__corpo" id="cupom-corpo" hidden>
+          <ul class="cupom__lista" id="cupom-lista"></ul>
+          <form class="cupom__form" id="cupom-form" novalidate>
+            <label for="cupom-codigo">Tenho um código</label>
+            <div class="cupom__campo">
+              <input id="cupom-codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cupom-erro">
+              <button class="btn btn--tinta" type="submit"><span class="btn__corte"><span class="btn__txt" data-txt="Aplicar">Aplicar</span></span></button>
+            </div>
+            <small class="erro" id="cupom-erro" role="alert"></small>
+          </form>
+        </div>
+        <div class="cupom__aplicado" id="cupom-aplicado" hidden>
+          <p><b id="cupom-nome"></b><span id="cupom-valor"></span></p>
+          <button class="lnk" id="cupom-remover" type="button">Remover</button>
+        </div>
+      </section>
+
+      <dl class="rev-totais" id="rev-totais"></dl>
+      <p class="rev-pontos" id="rev-pontos"></p>
+      <p class="pag__nota" id="rev-prazo"></p>
+    </section>
+
+    <!-- ===== PEDIDO FEITO ===== -->
+    <section class="painel" id="p-pronto" aria-labelledby="t-pronto" hidden>
+      <div class="pronto__cartao">
+        <div class="pronto__trilha" id="pronto-trilha" aria-hidden="true"></div>
+        <h2 id="t-pronto" tabindex="-1">Pedido <span class="pronto__codigo" id="pronto-codigo"></span></h2>
+        <p class="pronto__status" id="pronto-status"></p>
+      </div>
+      <p class="pronto__aviso" id="pronto-aviso"></p>
+      <div class="pronto__acoes">
+        <button class="btn" id="whats-de-novo" type="button"><span class="btn__corte"><span class="btn__txt" data-txt="Abrir o WhatsApp de novo">Abrir o WhatsApp de novo</span></span></button>
+        <a class="btn btn--contorno" href="conta.html#pedidos"><span class="btn__corte"><span class="btn__txt" data-txt="Ver meus pedidos">Ver meus pedidos</span></span></a>
+        <a class="lnk" href="loja.html">Continuar comprando</a>
+      </div>
+      <p class="rev-pontos" id="pronto-pontos"></p>
+    </section>
+
+    <!-- ===== ALGO MUDOU NO CARRINHO ===== -->
+    <section class="painel" id="p-problema" aria-labelledby="t-prob" hidden>
+      <h2 id="t-prob" tabindex="-1">Antes de pagar, confira o carrinho</h2>
+      <p class="pag__nota" id="prob-texto"></p>
+      <a class="btn" id="prob-link" href="carrinho.html"><span class="btn__corte"><span class="btn__txt" data-txt="Voltar ao carrinho">Voltar ao carrinho</span></span></a>
+    </section>
+  </div>
+
+  <!-- ===== BOTÃO DE AVANÇAR (fixo no celular) ===== -->
+  <div class="pag-acao" id="acao" hidden>
+    <div class="pag-acao__texto"><small id="acao-rotulo">Total dos produtos</small><b id="acao-total">R$ 0,00</b></div>
+    <button class="btn" id="avancar" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Continuar">Continuar</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+  </div>
+</main>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

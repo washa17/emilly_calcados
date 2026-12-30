@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minha conta — Emilly Calçados</title>
+<meta name="description" content="Sua conta na Emilly Calçados: seu número, pontos, pedidos e dados.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/conta.css">
+<link rel="stylesheet" href="css/conta-pedidos.css">
+<link rel="stylesheet" href="css/transicao.css">
+<script>
+  /* Quem não está logado volta para a tela de entrar antes mesmo de a página aparecer. */
+  try {
+    var s = localStorage.getItem("emilly-sessao");
+    if (!s || s === "null") location.replace("entrar.html");
+  } catch (e) {}
+  /* Animações ligadas, a menos que a pessoa tenha pedido para reduzir movimento.
+     Se o GSAP não carregar, a página remove esta marca e mostra tudo. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/ScrollTrigger.min.js"></script>
+<link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
+<script type="module" blocking="render" src="js/barra-cliente.js"></script>
+<script type="module" blocking="render" src="js/conta.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body data-aba="perfil" data-menu="conta">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main" class="conta">
+
+  <!-- ===== TOPO (compacto): saudação + atalho do número ===== -->
+  <section class="c-hero" aria-labelledby="c-titulo">
+    <div class="c-hero__num" id="c-num" aria-hidden="true" data-entra><span id="c-num-t"></span></div>
+    <div class="c-hero__trilha" id="c-trilha" aria-hidden="true" data-entra></div>
+
+    <div class="c-hero__texto" data-entra>
+      <p class="c-hero__olho" id="c-olho">Sua conta</p>
+      <h1 id="c-titulo"><span class="l">Oi,</span><span class="l" id="c-nome"></span></h1>
+      <p class="c-hero__sub" id="c-sub"></p>
+      <button class="c-chip" id="c-chip" type="button" data-sem>
+        <span id="c-chip-l">Escolher meu número</span><b id="c-chip-n"></b>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== RESUMO: três atalhos ===== -->
+  <nav class="c-stats" aria-label="Resumo da conta">
+    <a class="c-stat" href="passos.html"><b data-stat="pontos">0</b><span>Pontos</span></a>
+    <a class="c-stat" href="carrinho.html"><b data-stat="carrinho">0</b><span>No carrinho</span></a>
+    <a class="c-stat" href="#pedidos"><b data-stat="pedidos">0</b><span>Pedidos</span></a>
+  </nav>
+
+  <!-- ===== ABAS: cada assunto numa tela curta, sem rolar a conta inteira ===== -->
+  <div class="c-abas" role="tablist" aria-label="Seções da conta">
+    <i class="c-abas__ind" aria-hidden="true"></i>
+    <button class="c-aba" role="tab" id="aba-numero" data-aba="numero" aria-controls="p-numero" aria-selected="true" type="button">Meu número</button>
+    <button class="c-aba" role="tab" id="aba-pedidos" data-aba="pedidos" aria-controls="p-pedidos" aria-selected="false" tabindex="-1" type="button">Pedidos</button>
+    <button class="c-aba" role="tab" id="aba-perfil" data-aba="perfil" aria-controls="p-perfil" aria-selected="false" tabindex="-1" type="button">Perfil</button>
+  </div>
+
+  <div class="c-paineis" id="c-paineis">
+
+    <!-- ===== ABA: MEU NÚMERO (régua + modelos) ===== -->
+    <section class="c-painel" id="p-numero" role="tabpanel" aria-labelledby="aba-numero">
+      <div class="c-num" role="group" aria-labelledby="c-num-titulo">
+        <div class="c-num__topo">
+          <h2 id="c-num-titulo">Seu número</h2>
+          <p class="c-num__nota">Deslize a régua e veja só os modelos que têm o seu número em estoque.</p>
+        </div>
+
+        <div class="c-num__palco" id="c-palco">
+          <div class="c-num__linha">
+            <button class="c-num__passo c-num__passo--menos" id="c-menos" type="button" aria-label="Número anterior"></button>
+            <div class="c-num__grande" aria-hidden="true"><span id="c-num-v">–</span></div>
+            <button class="c-num__passo c-num__passo--mais" id="c-mais" type="button" aria-label="Próximo número"></button>
+          </div>
+          <i class="c-num__marca" aria-hidden="true"></i>
+          <div class="c-num__pista" id="c-pista" role="group" aria-label="Escolha seu número"></div>
+          <div class="c-num__acao">
+            <button class="btn" id="c-guardar" type="button" hidden><span class="btn__corte"><span class="btn__txt" id="c-guardar-t" data-txt="Guardar como meu número">Guardar como meu número</span></span></button>
+            <p class="c-num__ok" id="c-ok" hidden>Este é o seu número</p>
+          </div>
+          <p class="sr-only" id="c-num-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="c-modelos">
+        <div class="sh"><h2 id="c-mod-titulo">No seu número</h2><a class="sh__link" id="c-ver" href="loja.html">Ver todos</a></div>
+        <p class="c-nota" id="c-nota" role="status"></p>
+        <div class="grade" id="c-grade" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABA: PEDIDOS (os de verdade, de pedidos.js) ===== -->
+    <section class="c-painel" id="p-pedidos" role="tabpanel" aria-labelledby="aba-pedidos" hidden>
+      <div class="c-grupos" id="c-ped-grupos" role="group" aria-label="Grupos de pedidos" hidden>
+        <button type="button" data-grupo="andamento" aria-pressed="true"><b data-n="andamento">0</b><span>Em andamento</span></button>
+        <button type="button" data-grupo="concluido" aria-pressed="false"><b data-n="concluido">0</b><span>Concluídos</span></button>
+        <button type="button" data-grupo="cancelado" aria-pressed="false"><b data-n="cancelado">0</b><span>Cancelados</span></button>
+      </div>
+      <ul class="pedidos" id="c-ped-lista" aria-label="Pedidos em andamento" hidden></ul>
+      <div class="c-ped__vazio" id="c-ped-grupo-vazio" hidden>
+        <h3 id="c-ped-gv-t"></h3>
+        <p id="c-ped-gv-p"></p>
+      </div>
+      <div class="c-ped__vazio" id="c-ped-vazio" hidden>
+        <h3>Nenhum pedido ainda.</h3>
+        <p>Quando você comprar, o pedido aparece aqui com o status e o código de rastreio.</p>
+        <a class="btn" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Escolher um modelo">Escolher um modelo</span></span></a>
+      </div>
+      <div class="c-ped__como" id="c-ped-como">
+        <h3>Como o seu pedido anda</h3>
+        <ol class="c-trilha" id="c-trilha-ped" aria-label="Como o seu pedido anda">
+          <li><i data-pegada></i><div><b>Aguardando pagamento</b><span>Você paga por Pix em até 24 horas.</span></div></li>
+          <li><i data-pegada></i><div><b>Pago</b><span>A loja confere o Pix e separa o seu par.</span></div></li>
+          <li><i data-pegada></i><div><b>Enviado</b><span>Você recebe o código de rastreio.</span></div></li>
+          <li><i data-pegada></i><div><b>Entregue</b><span>O novo passo chegou.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== ABA: PERFIL (dados, endereços, ajuda, sair) ===== -->
+    <section class="c-painel c-perfil" id="p-perfil" role="tabpanel" aria-labelledby="aba-perfil" hidden>
+
+      <!-- dados -->
+      <div class="c-acc" id="acc-dados">
+        <button class="c-acc__cab" id="cab-dados" type="button" aria-expanded="false" aria-controls="corpo-dados">
+          <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+          <span class="c-acc__tit">Dados pessoais<small id="c-dados-resumo"></small></span>
+          <i class="c-acc__seta" aria-hidden="true"></i>
+        </button>
+        <div class="c-acc__corpo" id="corpo-dados" role="region" aria-labelledby="cab-dados">
+          <div class="c-acc__ov"><div class="c-acc__int">
+            <div class="c-acc__barra"><button class="lnk" id="c-editar" type="button" aria-expanded="false" aria-controls="c-form">Editar</button></div>
+            <dl class="c-lista" id="c-lista"></dl>
+            <form class="c-form" id="c-form" novalidate hidden>
+              <div class="campo" id="c-d-nome"><label for="d-nome">Nome completo</label><input id="d-nome" name="nome" type="text" autocomplete="name" aria-describedby="e-d-nome"><small class="erro" id="e-d-nome" role="alert"></small></div>
+              <div class="campo" id="c-d-telefone"><label for="d-telefone">WhatsApp</label><input id="d-telefone" name="telefone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" aria-describedby="e-d-telefone"><small class="erro" id="e-d-telefone" role="alert"></small></div>
+              <small class="dica">O e-mail é o seu login e não pode ser trocado por aqui.</small>
+              <button class="btn" type="submit"><span class="btn__corte"><span class="btn__txt" data-txt="Salvar alterações">Salvar alterações</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+              <p class="status" id="c-status-dados" role="status"></p>
+            </form>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- endereços -->
+      <div class="c-acc" id="acc-enderecos">
+        <button class="c-acc__cab" id="cab-enderecos" type="button" aria-expanded="false" aria-controls="corpo-enderecos">
+          <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="c-acc__tit">Endereços<small id="c-end-resumo"></small></span>
+          <i class="c-acc__seta" aria-hidden="true"></i>
+        </button>
+        <div class="c-acc__corpo" id="corpo-enderecos" role="region" aria-labelledby="cab-enderecos">
+          <div class="c-acc__ov"><div class="c-acc__int c-end__corpo">
+            <ul class="c-end__lista" id="c-end-lista" aria-label="Endereços salvos" hidden></ul>
+            <p class="c-end__vazio" id="c-end-vazio">Nenhum endereço salvo. Salve o seu para comprar em segundos; você pode ter mais de um e dar um nome a cada um.</p>
+
+            <form class="c-form c-end__form" id="c-end-form" novalidate hidden aria-labelledby="c-end-form-t">
+              <h3 class="c-end__form-t" id="c-end-form-t">Novo endereço</h3>
+              <div class="campo" id="c-a-apelido"><label for="a-apelido">Nome do endereço</label><input id="a-apelido" name="apelido" type="text" maxlength="30" placeholder="Casa, Trabalho..." aria-describedby="e-a-apelido"><small class="erro" id="e-a-apelido" role="alert"></small></div>
+              <div class="campo" id="c-a-cep"><label for="a-cep">CEP</label><input id="a-cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" aria-describedby="d-a-cep e-a-cep"><small class="dica dica--cep" id="d-a-cep" aria-live="polite"></small><small class="erro" id="e-a-cep" role="alert"></small></div>
+              <div class="campo" id="c-a-rua"><label for="a-rua">Rua</label><input id="a-rua" name="rua" type="text" maxlength="100" autocomplete="address-line1" aria-describedby="e-a-rua"><small class="erro" id="e-a-rua" role="alert"></small></div>
+              <div class="linha-campos">
+                <div class="campo" id="c-a-numero"><label for="a-numero">Número</label><input id="a-numero" name="numero" type="text" maxlength="10" placeholder="123 ou S/N" aria-describedby="e-a-numero"><small class="erro" id="e-a-numero" role="alert"></small></div>
+                <div class="campo" id="c-a-complemento"><label for="a-complemento">Complemento <span class="opcional">(opcional)</span></label><input id="a-complemento" name="complemento" type="text" maxlength="60" autocomplete="address-line2" placeholder="Apto, bloco..." aria-describedby="e-a-complemento"><small class="erro" id="e-a-complemento" role="alert"></small></div>
+              </div>
+              <div class="campo" id="c-a-bairro"><label for="a-bairro">Bairro</label><input id="a-bairro" name="bairro" type="text" maxlength="60" aria-describedby="e-a-bairro"><small class="erro" id="e-a-bairro" role="alert"></small></div>
+              <div class="linha-campos linha-campos--uf">
+                <div class="campo" id="c-a-cidade"><label for="a-cidade">Cidade</label><input id="a-cidade" name="cidade" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="e-a-cidade"><small class="erro" id="e-a-cidade" role="alert"></small></div>
+                <div class="campo" id="c-a-uf"><label for="a-uf">UF</label><input id="a-uf" name="uf" type="text" maxlength="2" autocomplete="address-level1" placeholder="SP" aria-describedby="e-a-uf"><small class="erro" id="e-a-uf" role="alert"></small></div>
+              </div>
+              <button class="btn" type="submit"><span class="btn__corte"><span class="btn__txt" id="c-end-salvar-t" data-txt="Salvar endereço">Salvar endereço</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+              <div class="c-end__cancelar"><button class="lnk" id="c-end-cancelar" type="button">Cancelar</button></div>
+              <p class="status" id="c-end-status" role="status"></p>
+            </form>
+
+            <button class="c-add" id="c-end-novo" type="button" aria-expanded="false" aria-controls="c-end-form">+ Adicionar endereço</button>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ajuda -->
+      <a class="c-linha" id="c-whats" href="#" target="_blank" rel="noopener">
+        <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+        <span class="c-acc__tit">Falar com a loja<small>Tire dúvidas pelo WhatsApp</small></span>
+      </a>
+      <a class="c-linha" href="privacidade.html#direitos">
+        <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg></span>
+        <span class="c-acc__tit">Meus direitos (LGPD)<small>Ver, corrigir ou excluir seus dados</small></span>
+      </a>
+
+      <div class="c-sair">
+        <button class="btn btn--contorno" id="c-sair" type="button"><span class="btn__corte"><span class="btn__txt" data-txt="Sair da conta">Sair da conta</span></span><span class="btn__passos" aria-hidden="true"><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg><svg viewBox="6.5 2.8 8 17.5"><use href="#pegada-forma"/></svg></span></button>
+      </div>
+    </section>
+
+  </div>
+</main>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carrinho — Emilly Calçados</title>
+<meta name="description" content="Os modelos que você guardou na Emilly Calçados. Escolha o número, some os pares e finalize a compra.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/carrinho.css?v=2">
+<link rel="stylesheet" href="css/cupom.css?v=2">
+<link rel="stylesheet" href="css/transicao.css">
+<script defer src="js/gsap.min.js"></script>
+<link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
+<script type="module" blocking="render" src="js/barra-cliente.js"></script>
+<script type="module" src="js/carrinho-tela.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body data-aba="carrinho">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main" class="cart">
+
+  <!-- ===== TOPO ===== -->
+  <section class="cart__topo" aria-labelledby="titulo-carrinho">
+    <h1 id="titulo-carrinho">Carrinho</h1>
+  </section>
+
+  <div class="cart__corpo" id="corpo" aria-busy="true">
+
+    <!-- ===== LISTA ===== -->
+    <section class="cart__lista" aria-label="Itens do carrinho">
+      <div class="cart__barra" id="barra" hidden>
+        <label class="marca">
+          <input type="checkbox" id="todos">
+          <span class="marca__caixa" aria-hidden="true"></span>
+          <span>Selecionar todos</span>
+        </label>
+        <p class="cart__contagem" id="contagem" role="status"></p>
+      </div>
+
+      <ul class="itens" id="itens">
+        <!-- esqueleto enquanto os modelos carregam -->
+        <li class="item item--carregando"><div class="slot esqueleto"></div></li>
+        <li class="item item--carregando"><div class="slot esqueleto"></div></li>
+      </ul>
+
+      <div class="cart__vazio" id="vazio" hidden>
+        <div class="trilha" id="trilha" aria-hidden="true"></div>
+        <h2>Seu carrinho está vazio</h2>
+        <p>Toque na pegada dos modelos para guardá-los aqui. O número você escolhe depois.</p>
+        <a class="btn" href="loja.html"><span class="btn__corte"><span class="btn__txt" data-txt="Ver a loja">Ver a loja</span></span></a>
+      </div>
+    </section>
+
+    <!-- ===== RESUMO ===== -->
+    <aside class="resumo" id="resumo" aria-labelledby="t-resumo" hidden>
+      <h2 id="t-resumo">Resumo da compra</h2>
+      <dl class="resumo__linhas">
+        <dt id="r-pares">0 pares</dt><dd id="r-subtotal">R$ 0,00</dd>
+        <dt id="r-cupom-nome" hidden></dt><dd id="r-cupom" hidden></dd>
+      </dl>
+      <p class="resumo__total"><span>Total</span><b id="r-total">R$ 0,00</b></p>
+      <p class="resumo__pontos" id="r-pontos" hidden></p>
+      <p class="resumo__dica" id="r-dica" role="status"></p>
+      <button class="btn btn--tinta" id="comprar" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Comprar (0)">Comprar (0)</span></span></button>
+      <p class="resumo__nota">Entrega ou retirada você escolhe no próximo passo.</p>
+    </aside>
+  </div>
+
+  <!-- ===== BOTÃO FIXO (celular) ===== -->
+  <div class="compra-fixa" id="compra-fixa" hidden>
+    <div class="compra-fixa__texto"><small>Total</small><b id="fixa-total">R$ 0,00</b></div>
+    <button class="btn" id="comprar-fixo" type="button" aria-disabled="true"><span class="btn__corte"><span class="btn__txt" data-txt="Comprar (0)">Comprar (0)</span></span></button>
+  </div>
+</main>
+<!-- ===== POPUP: cor e número do item (abre ao tocar no botão do card) ===== -->
+<dialog class="opcoes" id="opcoes" aria-labelledby="opcoes-titulo" data-lenis-prevent>
+  <div class="opcoes__painel">
+    <span class="opcoes__alca" aria-hidden="true"></span>
+    <header class="opcoes__topo">
+      <div>
+        <h2 id="opcoes-titulo">Cor e número</h2>
+        <p class="opcoes__modelo" id="opcoes-modelo"></p>
+      </div>
+      <button class="opcoes__fechar" id="opcoes-fechar" type="button">Fechar</button>
+    </header>
+    <div class="opcoes__corpo" id="opcoes-corpo">
+      <div class="opcoes__fotos" id="opcoes-fotos"></div>
+      <div class="opcoes__ctl" id="opcoes-ctl"></div>
+    </div>
+    <footer class="opcoes__rodape">
+      <button class="btn" id="opcoes-ok" type="button"><span class="btn__corte"><span class="btn__txt" data-txt="Pronto">Pronto</span></span></button>
+    </footer>
+  </div>
+</dialog>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>

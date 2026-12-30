@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFEF04">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produto — Emilly Calçados</title>
+<meta name="description" content="Escolha a numeração e compre pelo WhatsApp na Emilly Calçados.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/produto.css?v=2">
+<link rel="stylesheet" href="css/transicao.css">
+<script>
+  /* Veio de um card? Então o primeiro quadro desta página já nasce igual ao último da tela anterior:
+     fundo da página + a foto do card no mesmo lugar (js/transicao.js continua a partir daqui). */
+  (function () {
+    try {
+      var t = JSON.parse(sessionStorage.getItem("emilly:transicao"));
+      var id = new URLSearchParams(location.search).get("id");
+      if (!t || Date.now() - t.t > 5000 || t.alvo !== id || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (Math.abs(t.vw - innerWidth) > 40 || Math.abs(t.vh - innerHeight) > 120) return;
+      sessionStorage.removeItem("emilly:transicao");
+      var h = document.documentElement, v = document.createElement("div");
+      v.id = "tr-veu"; v.className = "tr-entrada";
+      v.innerHTML = '<div class="tr-fundo"></div>' + (t.src ? '<div class="tr-foto"><img alt="" decoding="sync"></div>' : "");
+      var f = v.querySelector(".tr-foto");
+      if (f) {
+        f.style.cssText = "left:" + t.x + "px;top:" + t.y + "px;width:" + t.w + "px;height:" + t.h + "px;border-radius:" + t.raio;
+        var i = f.firstChild; i.src = t.src; if (t.tf) i.style.transform = t.tf;
+      }
+      h.classList.add("tr-entra"); h.appendChild(v);
+    } catch (e) {}
+  })();
+</script>
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/ScrollTrigger.min.js"></script>
+<link rel="modulepreload" href="js/barra-cliente.js"><link rel="modulepreload" href="js/header.js"><link rel="modulepreload" href="js/tabbar.js"><link rel="modulepreload" href="js/dom.js"><link rel="modulepreload" href="js/carrinho.js"><link rel="modulepreload" href="js/cupons.js"><link rel="modulepreload" href="js/estado.js"><link rel="modulepreload" href="js/autenticacao.js"><link rel="modulepreload" href="js/movimento.js"><link rel="modulepreload" href="js/loja-cartao.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/format.js"><link rel="modulepreload" href="js/endereco.js"><link rel="modulepreload" href="js/sincronia.js"><link rel="modulepreload" href="js/simbolos.js"><link rel="modulepreload" href="js/retirada.js"><link rel="modulepreload" href="js/whatsapp.js">
+<script type="module" blocking="render" src="js/barra-cliente.js"></script>
+<script type="module" src="js/produto.js"></script>
+<link rel="stylesheet" href="css/paginas.css">
+<script src="js/paginas.js"></script>
+</head>
+<body data-aba="buscar">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<main id="main">
+  <div class="produto" id="produto" aria-busy="true">
+    <!-- esqueleto enquanto o modelo carrega -->
+    <div class="galeria" id="galeria"><div class="galeria__palco"><div class="esqueleto" style="height:100%"></div></div></div>
+    <div class="info" id="info">
+      <div class="esqueleto" style="height:20px;width:40%;border-radius:10px"></div>
+      <div class="esqueleto" style="height:84px;border-radius:16px"></div>
+      <div class="esqueleto" style="height:36px;width:50%;border-radius:12px"></div>
+      <div class="esqueleto" style="height:120px;border-radius:16px"></div>
+    </div>
+  </div>
+
+  <section class="secao relacionados-secao" id="relacionados-secao" aria-labelledby="t-rel" hidden>
+    <div class="sh"><h2 id="t-rel">Você também pode gostar</h2></div>
+    <div class="relacionados" id="relacionados"></div>
+  </section>
+</main>
+<script type="module" src="js/bloqueio.js"></script>
+</body>
+</html>
