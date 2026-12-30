@@ -47,66 +47,22 @@ const texto = vitrines.then(v => { if (v.sobre?.texto) $("#texto-sobre").textCon
 const dados = Promise.all([...BLOCOS.map(preencher), texto]);
 
 /* ================= HERO ================= */
-const configTrilha = () => celular()
-  ? { de: [-.05, .97], para: [.95, .82], passos: 8 }
-  : { de: [-.04, .93], para: [.64, .30], passos: 10 };
-
 function montarHero() {
-  const trilha = criarTrilha($(".hero__trilha"), configTrilha());
   if (!animar) return;
-
   const letras = dividirLetras($$(".hero h1 .l"), "c");
-  const num = $("#tam-num"), alvo = Number(num.textContent), tick = { n: 34 };
 
-  /* estado inicial (os contêineres ficam escondidos pelo CSS até aqui) */
   gsap.set("[data-entra]", { autoAlpha: 1 });
   gsap.set(letras, { yPercent: 118, rotation: 5 });
   gsap.set([".hero__sub", ".hero .btn"], { autoAlpha: 0, y: 36 });
-  gsap.set(".hero__disco .slot", { clipPath: "circle(0% at 50% 50%)" });
-  gsap.set(".hero__disco img", { scale: 1.45 });
-  gsap.set(".hero__anel", { autoAlpha: 0, rotation: -100, scale: .86 });
   gsap.set(".selo", { scale: 0, rotation: -80 });
-  gsap.set(trilha.pegadas, { autoAlpha: 0 });
-  gsap.set(num, { autoAlpha: 0 });
-  num.textContent = tick.n;
 
-  /* coreografia de entrada: alguém chega andando e a frase se forma a cada passo */
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  tl.add(pisar(trilha.pegadas, { intervalo: .13, opacidadeFinal: .18 }), .15)
-    .to(num, { autoAlpha: 1, duration: .3 }, .4)
-    .to(tick, { n: alvo, duration: 1.6, ease: "power3.out", onUpdate: () => { num.textContent = Math.round(tick.n); } }, .4)
-    .to(letras, { yPercent: 0, rotation: 0, duration: 1.15, stagger: .04 }, .85)
-    .to(".hero__disco .slot", { clipPath: "circle(72% at 50% 50%)", duration: 1.3 }, 1)
-    .to(".hero__disco img", { scale: 1, duration: 1.9 }, 1)
-    .to(".hero__anel", { autoAlpha: 1, rotation: 0, scale: 1, duration: 1.5 }, 1)
-    .to(".selo", { scale: 1, rotation: 0, duration: 1.2, ease: "back.out(1.6)" }, 1.5)
-    .to([".hero__sub", ".hero .btn"], { autoAlpha: 1, y: 0, duration: .9, stagger: .12 }, 1.5)
-    .set(".hero__disco .slot", { clearProps: "clipPath" })
-    .add(() => {
-      gsap.to(".hero__anel", { rotation: "+=360", duration: 80, ease: "none", repeat: -1 });
-      gsap.to(".selo__texto", { rotation: 360, duration: 28, ease: "none", repeat: -1 });
-    });
+  tl.to(letras, { yPercent: 0, rotation: 0, duration: 1.15, stagger: .04 }, .3)
+    .to(".selo", { scale: 1, rotation: 0, duration: 1.2, ease: "back.out(1.6)" }, .9)
+    .to([".hero__sub", ".hero .btn"], { autoAlpha: 1, y: 0, duration: .9, stagger: .12 }, 1)
+    .add(() => gsap.to(".selo__texto", { rotation: 360, duration: 28, ease: "none", repeat: -1 }));
 
   if (semEntrada()) tl.progress(1);
-
-  /* o cenário se afasta devagar quando o hero sai da tela (só elementos decorativos) */
-  const rolar = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
-  gsap.to(".hero__disco", { yPercent: -10, ease: "none", scrollTrigger: rolar });
-  gsap.to(".hero__tam", { yPercent: -16, ease: "none", scrollTrigger: rolar });
-  gsap.to(".hero__trilha", { yPercent: -8, ease: "none", scrollTrigger: rolar });
-
-  /* paralaxe com o mouse */
-  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    const mover = (alvo, prop) => gsap.quickTo(alvo, prop, { duration: 1.1, ease: "power3" });
-    const discoX = mover(".hero__disco", "x"), discoY = mover(".hero__disco", "y");
-    const seloX = mover(".selo", "x"), seloY = mover(".selo", "y");
-    const trilhaX = mover(".hero__trilha", "x");
-    const hero = $(".hero");
-    hero.addEventListener("pointermove", e => {
-      const r = hero.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      discoX(px * -22); discoY(py * -16); seloX(px * 34); seloY(py * 26); trilhaX(px * 16);
-    });
-  }
 }
 
 /* ================= RÉGUA DE NUMERAÇÃO ================= */
