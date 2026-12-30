@@ -20,7 +20,7 @@ async function lista() {
   modelos = await listarModelos();
   tela.innerHTML = `<h1>Catálogo</h1><input id="busca" type="search" placeholder="Buscar modelo ou marca" aria-label="Buscar" value="${esc(busca)}">
     <div class="chips">${Object.keys(FILTROS).map(n => `<button data-f="${n}">${n}</button>`).join("")}</div><div class="g"></div>
-    ${pode("catalogo.editar") && pode("catalogo.preco") ? '<button class="btn novo">+ Novo modelo</button>' : ""}`;
+    ${pode("catalogo.editar") && pode("catalogo.preco") ? '<button type="button" class="novo" aria-label="Novo modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : ""}`;
   const desenhar = () => {
     tela.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filtro));
     tela.querySelector(".g").innerHTML = modelos.filter(m => FILTROS[filtro](m) && `${m.nome} ${m.marca}`.toLowerCase().includes(busca.toLowerCase())).map(m => {
@@ -41,7 +41,14 @@ async function lista() {
   tela.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; desenhar(); });
   tela.querySelector("#busca").oninput = e => { busca = e.target.value; desenhar(); };
   const novo = tela.querySelector(".novo");
-  if (novo) novo.onclick = () => editor({ nome: "", marca: "", categoria: "", descricao: "", preco: 0, precoAntigo: 0, publicado: false, lancamento: false, cores: [] });
+  if (novo) novo.onclick = () => {
+    if (novo.classList.contains("abrindo")) return;
+    novo.classList.add("abrindo");
+    const espera = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+    setTimeout(() => {
+      if (novo.isConnected) editor({ nome: "", marca: "", categoria: "", descricao: "", preco: 0, precoAntigo: 0, publicado: false, lancamento: false, cores: [] });
+    }, espera);
+  };
   desenhar();
 }
 
