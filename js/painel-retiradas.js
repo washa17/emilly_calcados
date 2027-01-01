@@ -32,7 +32,7 @@ const todos = () => [...new Map([...doPeriodo, ...reservados].map(p => [p.codigo
 const achar = codigo => todos().find(p => p.codigo === codigo);
 const fechado = d => !horarioDoDia(d) || fechados.includes(d);
 const resta = p => p.total - (p.sinal || 0);
-const itens = p => p.itens.map(i => `${i.quantidade}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${i.tamanho}`).join("<br>");
+const itens = p => p.itens.map(i => `${esc(i.quantidade)}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${esc(i.tamanho)}`).join("<br>");
 const porData = (a, b) => a.dataRetirada.localeCompare(b.dataRetirada);
 const GRUPO = {
   hoje: p => p.status === "reservado" && p.dataRetirada === hoje,

@@ -36,7 +36,7 @@ const achar = codigo => todos().find(p => p.codigo === codigo);
 const horarioEspecial = d => !!DATAS[d];
 const fechado = d => !horarioDoDia(d) || fechados.includes(d);
 const resta = p => p.total - (p.sinal || 0);
-const itens = p => p.itens.map(i => `${i.quantidade}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${i.tamanho}`).join("<br>");
+const itens = p => p.itens.map(i => `${esc(i.quantidade)}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${esc(i.tamanho)}`).join("<br>");
 const FIM = ["entregue", "retirado", "cancelado", "expirado"], VENDIDO = ["entregue", "retirado"];
 const PASSO = { solicitado: ["Confirmar reserva", "pedidos.ver"], aguardando: ["Marcar como pago", "pedidos.pagar"], pago: ["Marcar como enviado", "pedidos.enviar"], enviado: ["Marcar como entregue", "pedidos.entregar"], reservado: ["Cliente retirou", "pedidos.retirar"] };
 const dados = () => pode("pedidos.dados-cliente");
@@ -158,7 +158,7 @@ function folhaPedido(p) {
     <p>${esc(p.codigo)} · pedido em ${data(p.criadoEm)}${fim ? ` · encerrado em ${data(quando(p))}` : ""}</p>
     ${dados() ? `<p>${esc(p.cliente.telefone || p.cliente.email)}</p>` : ""}
     <p>${entrega ? `Entrega${dados() ? `: ${esc([e.rua || e.logradouro, e.numero, e.bairro, e.cidade].filter(Boolean).join(", "))}` : ""}` : `Retirar até ${curta(p.dataRetirada)}${p.dataAnterior ? ` · antes <s>${curta(p.dataAnterior)}</s>` : ""}`}</p>
-    <p><b>${p.itens.map(i => `${i.quantidade}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${i.tamanho} · ${brl(i.preco)}`).join("<br>")}</b></p>
+    <p><b>${p.itens.map(i => `${esc(i.quantidade)}× ${esc(i.nome)}, ${i.cor ? `${esc(i.cor)}, ` : ""}nº&nbsp;${esc(i.tamanho)} · ${brl(i.preco)}`).join("<br>")}</b></p>
     ${p.cupom ? `<p>Cupom ${esc(p.cupom.codigo)}: −${brl(p.desconto)} (confira)</p>` : ""}
     <div class="valor">${STATUS_ROTULOS[p.status]}<b>${brl(fim ? p.total : resta(p))}</b>${!fim && !entrega ? `Total ${brl(p.total)} · sinal ${p.sinal ? brl(p.sinal) : "nenhum"}` : ""}</div>
     ${fim ? "" : `<ol class="pedido__fluxo">${fluxo.map((st, i) => `<li class="${i < atual ? "feito" : i === atual ? "atual" : ""}"><i></i><span>${STATUS_ROTULOS[st]}</span></li>`).join("")}</ol>`}

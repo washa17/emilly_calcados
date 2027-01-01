@@ -1,6 +1,7 @@
 /* Muda o status de um pedido da loja. Usado em Pedidos e em Retiradas. */
 import { STATUS_ROTULOS } from "./pedidos.js";
 import { PIX_PRAZO_HORAS } from "./config.js";
+import { conferirCupom } from "./cupom-conferir.js";
 
 const SEGUINTE = { aguardando: "pago", pago: "enviado", enviado: "entregue", reservado: "retirado" };
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -9,6 +10,8 @@ const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" 
    Confirmar reserva o par (r). Pago ou retirado dá baixa (d e r). Cancelar devolve. */
 export async function mudar(fb, eu, codigo, acao, de, rastreio = "") {
   const { db, F } = fb;
+  /* o cupom do pedido vem do celular da cliente: busca o verdadeiro antes de confirmar */
+  const cupomReal = acao !== "cancelar" && de === "solicitado" ? await conferirCupom(fb, codigo) : null;
   return F.runTransaction(db, async t => {
     const ref = F.doc(db, "pedidos", codigo), p = (await t.get(ref)).data();
     if (p.status !== de) throw new Error("Esse pedido já mudou.");
@@ -39,7 +42,13 @@ export async function mudar(fb, eu, codigo, acao, de, rastreio = "") {
     /* o total vem do celular da cliente: a loja refaz a soma antes de aceitar */
     if (confirmar) {
       const soma = p.itens.reduce((v, i) => v + i.preco * i.quantidade, 0);
-      const teto = !p.cupom ? 0 : p.cupom.tipo === "percentual" ? soma * p.cupom.valor / 100 : p.cupom.valor;
+      if (![soma, p.desconto, p.total].every(Number.isFinite) || p.total < 0) throw new Error("Os valores desse pedido são inválidos. Recuse o pedido.");
+      let teto = 0;
+      if (p.cupom) {
+        if (!cupomReal || p.cupom.codigo !== cupomReal.codigo) throw new Error("O cupom desse pedido não confere. Recuse e peça um pedido novo.");
+        if (soma < cupomReal.minimo) throw new Error("A compra não atinge o mínimo do cupom. Recuse o pedido.");
+        teto = Math.min(soma, cupomReal.tipo === "percentual" ? soma * cupomReal.valor / 100 : cupomReal.valor);
+      }
       if (p.desconto < 0 || p.desconto > teto + .01 || Math.abs(soma - p.desconto - p.total) > .01)
         throw new Error("O total desse pedido não confere. Recuse e peça um pedido novo.");
     }

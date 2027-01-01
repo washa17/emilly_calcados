@@ -66,7 +66,7 @@ export function regraEm(quando = new Date().toISOString()) {
   const regra = regraCompleta(valendo || {});
   return quando < DEZ_DESDE ? { ...regra, porPar: PONTOS_POR_PAR } : regra;
 }
-async function carregarRegra() {
+export async function carregarRegra() {
   try {
     const { db, F } = await import("./firebase.js");
     const lista = (await F.getDoc(F.doc(db, "loja", "passos"))).data()?.regras || [];
